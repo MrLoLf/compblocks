@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:compressed_acacia_x1"
+  ],
+  "result": {
+    "id": "minecraft:acacia_log",
+    "count": 9
+  }
+}

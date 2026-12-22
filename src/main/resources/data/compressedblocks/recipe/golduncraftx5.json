@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:compressed_gold_x5"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_gold_x4",
+    "count": 9
+  }
+}

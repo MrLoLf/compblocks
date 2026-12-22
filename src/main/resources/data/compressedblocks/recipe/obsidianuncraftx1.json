@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:compressed_obsidian_x1"
+  ],
+  "result": {
+    "id": "minecraft:obsidian",
+    "count": 9
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "#c:compressed_gold_x4"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_gold_x5",
+    "count": 1
+  }
+}
