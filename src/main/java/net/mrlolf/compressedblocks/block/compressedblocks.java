@@ -599,7 +599,7 @@ public class compressedblocks {
         ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(),
                 Identifier.fromNamespaceAndPath(MOD_ID, name));
         return Registry.register(BuiltInRegistries.ITEM, itemKey,
-                new BlockItem(block, new Item.Properties().setId(itemKey)));
+                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
     }
 
     public static void registerBlocks() {
