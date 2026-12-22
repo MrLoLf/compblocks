@@ -11,7 +11,7 @@
     }
   },
   "result": {
-    "item": "compressedblocks:compressed_cobblestone_x2",
+    "id": "compressedblocks:compressed_cobblestone_x2",
     "count": 1
   }
 }

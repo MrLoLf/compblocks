@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_redstone_x2"
+          "id": "compressedblocks:compressed_redstone_x2"
         }
       ],
       "conditions": [

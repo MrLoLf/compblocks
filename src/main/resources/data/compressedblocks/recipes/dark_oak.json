@@ -6,11 +6,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:dark_oak_planks"
+      "id": "minecraft:dark_oak_planks"
     }
   },
   "result": {
-    "item": "minecraft:dark_oak_log",
+    "id": "minecraft:dark_oak_log",
     "count": 1
   }
 }

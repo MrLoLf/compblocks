@@ -5,13 +5,13 @@
   [
 
     {
-      "item": "minecraft:amethyst_block"
+      "id": "minecraft:amethyst_block"
     }
   ],
 
   "result":
   {
-    "item": "minecraft:amethyst_shard",
+    "id": "minecraft:amethyst_shard",
     "count": 4
   }
 }

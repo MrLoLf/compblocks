@@ -7,11 +7,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:diorite"
+      "id": "minecraft:diorite"
     }
   },
   "result": {
-    "item": "compressedblocks:compressed_diorite_x1",
+    "id": "compressedblocks:compressed_diorite_x1",
     "count": 1
   }
 }

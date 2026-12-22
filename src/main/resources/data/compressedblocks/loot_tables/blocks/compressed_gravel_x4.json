@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_gravel_x4"
+          "id": "compressedblocks:compressed_gravel_x4"
         }
       ],
       "conditions": [

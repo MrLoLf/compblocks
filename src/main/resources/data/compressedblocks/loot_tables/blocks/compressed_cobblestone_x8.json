@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_cobblestone_x8"
+          "id": "compressedblocks:compressed_cobblestone_x8"
         }
       ],
       "conditions": [

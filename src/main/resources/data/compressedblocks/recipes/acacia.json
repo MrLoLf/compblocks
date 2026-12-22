@@ -6,11 +6,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:acacia_planks"
+      "id": "minecraft:acacia_planks"
     }
   },
   "result": {
-    "item": "minecraft:acacia_log",
+    "id": "minecraft:acacia_log",
     "count": 1
   }
 }

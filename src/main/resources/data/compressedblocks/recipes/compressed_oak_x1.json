@@ -7,11 +7,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:oak_log"
+      "id": "minecraft:oak_log"
     }
   },
   "result": {
-    "item": "compressedblocks:compressed_oak_x1",
+    "id": "compressedblocks:compressed_oak_x1",
     "count": 1
   }
 }

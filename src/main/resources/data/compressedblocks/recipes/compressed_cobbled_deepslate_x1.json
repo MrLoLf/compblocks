@@ -7,11 +7,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:cobbled_deepslate"
+      "id": "minecraft:cobbled_deepslate"
     }
   },
   "result": {
-    "item": "compressedblocks:compressed_cobbled_deepslate_x1",
+    "id": "compressedblocks:compressed_cobbled_deepslate_x1",
     "count": 1
   }
 }

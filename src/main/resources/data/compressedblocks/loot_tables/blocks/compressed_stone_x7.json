@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_stone_x7"
+          "id": "compressedblocks:compressed_stone_x7"
         }
       ],
       "conditions": [

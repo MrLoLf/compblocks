@@ -5,13 +5,13 @@
   [
 
     {
-      "item": "minecraft:quartz_block"
+      "id": "minecraft:quartz_block"
     }
   ],
 
   "result":
   {
-    "item": "minecraft:quartz",
+    "id": "minecraft:quartz",
     "count": 4
   }
 }

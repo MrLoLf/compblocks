@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_netherrack_x3"
+          "id": "compressedblocks:compressed_netherrack_x3"
         }
       ],
       "conditions": [

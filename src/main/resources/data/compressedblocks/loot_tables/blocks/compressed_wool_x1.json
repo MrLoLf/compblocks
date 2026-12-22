@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_wool_x1"
+          "id": "compressedblocks:compressed_wool_x1"
         }
       ],
       "conditions": [

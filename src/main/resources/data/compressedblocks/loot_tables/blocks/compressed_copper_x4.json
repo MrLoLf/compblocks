@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_copper_x4"
+          "id": "compressedblocks:compressed_copper_x4"
         }
       ],
       "conditions": [

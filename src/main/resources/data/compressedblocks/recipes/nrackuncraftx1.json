@@ -11,7 +11,7 @@
 
   "result":
   {
-    "item": "minecraft:netherrack",
+    "id": "minecraft:netherrack",
     "count": 9
   }
 }

@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "compressedblocks:compressed_glass_x6"
+          "id": "compressedblocks:compressed_glass_x6"
         }
       ],
       "conditions": [

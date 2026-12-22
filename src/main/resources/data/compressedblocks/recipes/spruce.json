@@ -6,11 +6,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:spruce_planks"
+      "id": "minecraft:spruce_planks"
     }
   },
   "result": {
-    "item": "minecraft:spruce_log",
+    "id": "minecraft:spruce_log",
     "count": 1
   }
 }

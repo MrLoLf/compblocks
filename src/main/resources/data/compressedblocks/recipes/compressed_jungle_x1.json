@@ -7,11 +7,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:jungle_log"
+      "id": "minecraft:jungle_log"
     }
   },
   "result": {
-    "item": "compressedblocks:compressed_jungle_x1",
+    "id": "compressedblocks:compressed_jungle_x1",
     "count": 1
   }
 }

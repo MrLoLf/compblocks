@@ -6,11 +6,11 @@
   ],
   "key": {
     "W": {
-      "item": "minecraft:jungle_planks"
+      "id": "minecraft:jungle_planks"
     }
   },
   "result": {
-    "item": "minecraft:jungle_log",
+    "id": "minecraft:jungle_log",
     "count": 1
   }
 }
