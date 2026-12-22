@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_deepslate_redstone_ore_x6"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_deepslate_redstone_ore_x5",
+    "count": 9
+  }
+}

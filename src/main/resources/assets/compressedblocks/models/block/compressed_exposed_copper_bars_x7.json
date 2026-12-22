@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "compressedblocks:block/compressed_exposed_copper_bars_x7"
+  }
+}

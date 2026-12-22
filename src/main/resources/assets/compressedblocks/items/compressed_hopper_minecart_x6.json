@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "compressedblocks:item/compressed_hopper_minecart_x6"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_purple_concrete_slab_x2"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_purple_concrete_slab_x3",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_copper_sword_x1"
+  ],
+  "result": {
+    "id": "minecraft:copper_sword",
+    "count": 9
+  }
+}

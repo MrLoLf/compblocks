@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_experience_bottle_x5"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_experience_bottle_x6",
+    "count": 1
+  }
+}

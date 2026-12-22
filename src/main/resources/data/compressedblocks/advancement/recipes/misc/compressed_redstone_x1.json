@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:redstone_blocks"
+            "items": "minecraft:redstone"
           }
         ]
       },

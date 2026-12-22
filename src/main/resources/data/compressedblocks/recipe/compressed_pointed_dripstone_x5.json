@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_pointed_dripstone_x4"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_pointed_dripstone_x5",
+    "count": 1
+  }
+}

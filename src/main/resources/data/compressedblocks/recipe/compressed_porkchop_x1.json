@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:porkchop"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_porkchop_x1",
+    "count": 1
+  }
+}

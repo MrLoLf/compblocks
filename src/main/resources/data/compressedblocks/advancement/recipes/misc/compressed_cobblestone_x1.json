@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:cobblestones"
+            "items": "minecraft:cobblestone"
           }
         ]
       },

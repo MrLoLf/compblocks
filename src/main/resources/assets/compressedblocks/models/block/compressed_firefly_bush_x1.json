@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "compressedblocks:block/compressed_firefly_bush_x1"
+  }
+}

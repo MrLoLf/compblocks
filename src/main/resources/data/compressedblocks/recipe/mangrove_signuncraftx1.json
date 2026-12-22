@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_mangrove_sign_x1"
+  ],
+  "result": {
+    "id": "minecraft:mangrove_sign",
+    "count": 9
+  }
+}

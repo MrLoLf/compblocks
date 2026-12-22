@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_end_stone_x5"
+            "items": "compressedblocks:compressed_end_stone_x5"
           }
         ]
       },

@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:stone"
+    "W": "minecraft:stone"
   },
   "result": {
     "id": "compressedblocks:compressed_stone_x1",

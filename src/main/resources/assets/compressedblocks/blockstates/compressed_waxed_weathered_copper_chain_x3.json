@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "compressedblocks:block/compressed_waxed_weathered_copper_chain_x3_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "compressedblocks:block/compressed_waxed_weathered_copper_chain_x3"
+    },
+    "axis=z": {
+      "model": "compressedblocks:block/compressed_waxed_weathered_copper_chain_x3_horizontal",
+      "x": 90
+    }
+  }
+}

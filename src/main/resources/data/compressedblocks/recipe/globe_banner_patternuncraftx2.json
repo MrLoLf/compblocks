@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_globe_banner_pattern_x2"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_globe_banner_pattern_x1",
+    "count": 9
+  }
+}

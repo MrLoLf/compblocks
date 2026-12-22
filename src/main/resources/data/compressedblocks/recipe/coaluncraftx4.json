@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_coal_x4"
+    "compressedblocks:compressed_coal_x4"
   ],
   "result": {
     "id": "compressedblocks:compressed_coal_x3",

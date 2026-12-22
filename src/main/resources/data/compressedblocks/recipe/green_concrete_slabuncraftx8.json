@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_green_concrete_slab_x8"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_green_concrete_slab_x7",
+    "count": 9
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:pink_dye"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_pink_dye_x1",
+    "count": 1
+  }
+}

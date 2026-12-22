@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:dried_ghast"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_dried_ghast_x1",
+    "count": 1
+  }
+}

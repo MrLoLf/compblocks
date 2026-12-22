@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_stone_x8"
+    "compressedblocks:compressed_stone_x8"
   ],
   "result": {
     "id": "compressedblocks:compressed_stone_x7",

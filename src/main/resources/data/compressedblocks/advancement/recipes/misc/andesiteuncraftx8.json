@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_andesite_x8"
+            "items": "compressedblocks:compressed_andesite_x8"
           }
         ]
       },

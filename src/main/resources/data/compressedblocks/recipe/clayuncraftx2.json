@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_clay_x2"
+    "compressedblocks:compressed_clay_x2"
   ],
   "result": {
     "id": "compressedblocks:compressed_clay_x1",

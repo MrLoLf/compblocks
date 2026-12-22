@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "compressedblocks:block/compressed_cherry_log_x2",
+    "side": "compressedblocks:block/compressed_cherry_log_x2"
+  }
+}

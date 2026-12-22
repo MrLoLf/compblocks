@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:iron_boots"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_iron_boots_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:buried_mineshaft_map"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_buried_mineshaft_map_x1",
+    "count": 1
+  }
+}

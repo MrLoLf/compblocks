@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:copper_chain"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_copper_chain_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_suspicious_gravel_x4"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_suspicious_gravel_x3",
+    "count": 9
+  }
+}

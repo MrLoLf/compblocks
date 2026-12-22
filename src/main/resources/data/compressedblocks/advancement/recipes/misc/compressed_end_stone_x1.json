@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:end_stones"
+            "items": "minecraft:end_stone"
           }
         ]
       },

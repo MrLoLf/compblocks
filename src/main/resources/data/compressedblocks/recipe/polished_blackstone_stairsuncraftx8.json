@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_polished_blackstone_stairs_x8"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_polished_blackstone_stairs_x7",
+    "count": 9
+  }
+}

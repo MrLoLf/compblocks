@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_magenta_concrete_x3"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_magenta_concrete_x4",
+    "count": 1
+  }
+}

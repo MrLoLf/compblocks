@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:flint_and_steel"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_flint_and_steel_x1",
+    "count": 1
+  }
+}

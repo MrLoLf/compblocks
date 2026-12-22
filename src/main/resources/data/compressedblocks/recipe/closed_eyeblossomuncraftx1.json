@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_closed_eyeblossom_x1"
+  ],
+  "result": {
+    "id": "minecraft:closed_eyeblossom",
+    "count": 9
+  }
+}

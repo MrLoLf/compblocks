@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_netherrack_x6"
+            "items": "compressedblocks:compressed_netherrack_x6"
           }
         ]
       },

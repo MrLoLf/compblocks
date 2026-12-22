@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_quartz_x5"
+    "compressedblocks:compressed_quartz_x5"
   ],
   "result": {
     "id": "compressedblocks:compressed_quartz_x4",

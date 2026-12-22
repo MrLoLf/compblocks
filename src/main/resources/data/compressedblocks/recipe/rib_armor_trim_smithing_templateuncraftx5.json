@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_rib_armor_trim_smithing_template_x5"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_rib_armor_trim_smithing_template_x4",
+    "count": 9
+  }
+}

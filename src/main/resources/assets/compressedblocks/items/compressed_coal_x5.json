@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "compressedblocks:block/compressed_coal_x5"
+    "model": "compressedblocks:item/compressed_coal_x5"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_paper_x1"
+  ],
+  "result": {
+    "id": "minecraft:paper",
+    "count": 9
+  }
+}

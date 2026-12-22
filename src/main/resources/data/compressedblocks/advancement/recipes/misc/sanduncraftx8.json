@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_sand_x8"
+            "items": "compressedblocks:compressed_sand_x8"
           }
         ]
       },

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:ghast_tear"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_ghast_tear_x1",
+    "count": 1
+  }
+}

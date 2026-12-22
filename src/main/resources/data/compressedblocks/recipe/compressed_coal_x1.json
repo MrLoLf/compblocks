@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:coal_blocks"
+    "W": "minecraft:coal"
   },
   "result": {
     "id": "compressedblocks:compressed_coal_x1",

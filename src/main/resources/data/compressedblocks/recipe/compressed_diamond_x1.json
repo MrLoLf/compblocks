@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:diamond_blocks"
+    "W": "minecraft:diamond"
   },
   "result": {
     "id": "compressedblocks:compressed_diamond_x1",

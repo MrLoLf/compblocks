@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_mangrove_fence_x2"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_mangrove_fence_x3",
+    "count": 1
+  }
+}

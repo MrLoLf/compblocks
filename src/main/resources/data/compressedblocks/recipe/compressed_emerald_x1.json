@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:emerald_blocks"
+    "W": "minecraft:emerald"
   },
   "result": {
     "id": "compressedblocks:compressed_emerald_x1",

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_lily_of_the_valley_x1"
+  ],
+  "result": {
+    "id": "minecraft:lily_of_the_valley",
+    "count": 9
+  }
+}

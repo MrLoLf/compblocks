@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:gilded_blackstone"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_gilded_blackstone_x1",
+    "count": 1
+  }
+}

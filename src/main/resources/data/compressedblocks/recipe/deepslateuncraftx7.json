@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_deepslate_x7"
+    "compressedblocks:compressed_deepslate_x7"
   ],
   "result": {
     "id": "compressedblocks:compressed_deepslate_x6",

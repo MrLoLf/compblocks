@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_stone_x6"
+            "items": "compressedblocks:compressed_stone_x6"
           }
         ]
       },

@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:compressed_dirt_x4"
+    "W": "compressedblocks:compressed_dirt_x4"
   },
   "result": {
     "id": "compressedblocks:compressed_dirt_x5",

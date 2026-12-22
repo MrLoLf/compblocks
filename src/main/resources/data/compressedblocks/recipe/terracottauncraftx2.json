@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_terracotta_x2"
+    "compressedblocks:compressed_terracotta_x2"
   ],
   "result": {
     "id": "compressedblocks:compressed_terracotta_x1",

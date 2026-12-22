@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:green_harness"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_green_harness_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:nether_bricks"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_nether_bricks_x1",
+    "count": 1
+  }
+}

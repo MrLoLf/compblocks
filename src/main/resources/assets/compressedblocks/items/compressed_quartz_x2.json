@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "compressedblocks:block/compressed_quartz_x2"
+    "model": "compressedblocks:item/compressed_quartz_x2"
   }
 }

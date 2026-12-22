@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_wolf_armor_x1"
+  ],
+  "result": {
+    "id": "minecraft:wolf_armor",
+    "count": 9
+  }
+}

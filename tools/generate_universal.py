@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Generate compressed variants for every vanilla block and item.
+
+Reads the Minecraft client jar (assets only), darkens source textures per
+tier, and emits blockstates/models/textures/loot/recipes/advancements/lang
+plus an allowlist the Java side registers from.
+
+Usage: python3 tools/generate_universal.py [path/to/minecraft-client.jar]
+"""
+import json, pathlib, shutil, sys, zipfile
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "src/main/resources/assets/compressedblocks"
+DATA = ROOT / "src/main/resources/data/compressedblocks"
+MC_JAR = (pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else
+          pathlib.Path.home() / ".gradle/caches/fabric-loom/26.4.1/minecraft-client.jar")
+TIERS = range(1, 9)
+# Brightness relative to source texture, matching the old hand-made textures.
+BRIGHTNESS = {1: 1.00, 2: 0.84, 3: 0.63, 4: 0.48, 5: 0.37, 6: 0.29, 7: 0.22, 8: 0.16}
+# Extra darkening applied only to the 1px outer frame ("layer around it").
+EDGE_DARKEN = {t: 1.0 - 0.10 * t for t in TIERS}
+
+BLOCK_EXCLUDE = {"command_block", "chain_command_block", "repeating_command_block",
+                 "structure_block", "jigsaw", "spawner", "piston",
+                 # No BlockItem (asItem() == AIR): generator must mirror Java's filter.
+                 "air", "cave_air", "void_air", "bedrock", "barrier", "light",
+                 "end_portal", "end_gateway", "moving_piston", "piston_head",
+                 # Entities, not blocks in 26.4.1 (ItemFrameItem, not BlockItem).
+                 "item_frame", "glow_item_frame"}
+ITEM_EXCLUDE = {"air"}
+
+BLOCK_PREF = ["all", "side", "texture", "top", "bottom", "end", "cross", "wall", "pane", "plant"]
+
+jar = zipfile.ZipFile(MC_JAR)
+def read_json(path):
+    try:
+        return json.loads(jar.read(path))
+    except Exception:
+        return None
+def jar_exists(path):
+    return path in jar.namelist()
+
+def resolve_model(kind, name):
+    """Return merged textures dict for a model, following parent chain."""
+    merged, seen = {}, set()
+    stack = [(kind, name)]
+    while stack:
+        k, n = stack.pop()
+        if (k, n) in seen:
+            continue
+        seen.add((k, n))
+        path = f"assets/minecraft/models/{k}/{n}.json"
+        if not jar_exists(path):
+            continue
+        d = read_json(path)
+        if not d:
+            continue
+        for kk, vv in d.get("textures", {}).items():
+            if isinstance(vv, dict):
+                vv = vv.get("sprite")  # {"sprite": "block/...", ...}
+            if vv:
+                merged[kk] = vv
+        parent = d.get("parent")
+        if parent:
+            ns, _, rest = parent.partition(":")
+            if ns == "minecraft":
+                pk = "block" if rest.startswith("block/") else "item"
+                stack.append((pk, rest.split("/", 1)[1]))
+            else:  # relative path, same category
+                stack.append((k, parent.split("/")[-1]))
+    return merged
+
+def resolve_texture(tex, merged):
+    """Resolve a texture value (possibly '#key') to an assets path or None."""
+    seen = set()
+    while tex and tex.startswith("#") and tex[1:] not in seen:
+        seen.add(tex[1:])
+        tex = merged.get(tex[1:])
+    if not tex:
+        return None
+    if ":" in tex:
+        ns, _, rest = tex.partition(":")
+    else:
+        ns, rest = "", tex
+    if rest.startswith(("block/", "item/")) and ns in ("minecraft", ""):
+        return f"assets/minecraft/textures/{rest}.png"
+    return None
+
+def pick_block_texture(merged):
+    for key in BLOCK_PREF:
+        p = resolve_texture(merged.get(key), merged)
+        if p and jar_exists(p):
+            return p
+    for v in merged.values():
+        p = resolve_texture(v, merged)
+        if p and jar_exists(p):
+            return p
+    return None
+
+def pick_item_texture(merged):
+    for key in ("layer0", "layer1", "layer2", "layer3"):
+        p = resolve_texture(merged.get(key), merged)
+        if p and jar_exists(p):
+            return p
+    for v in merged.values():
+        p = resolve_texture(v, merged)
+        if p and jar_exists(p):
+            return p
+    return None
+
+def darkened(src_path, dest_path, tier):
+    im = Image.open(jar.open(src_path)).convert("RGBA")
+    f = BRIGHTNESS[tier]
+    px = im.load()
+    w, h = im.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if x in (0, w - 1) or y in (0, h - 1):
+                f2 = f * EDGE_DARKEN[tier]
+            else:
+                f2 = f
+            px[x, y] = (int(r * f2), int(g * f2), int(b * f2), a)
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest_path)
+
+def write(path, obj):
+    p = pathlib.Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, indent=2) + "\n")
+
+def recipe_compress(base, tier, source_id):
+    return {
+        "type": "minecraft:crafting_shaped",
+        "pattern": ["WWW", "WWW", "WWW"],
+        "key": {"W": source_id},
+        "result": {"id": f"compressedblocks:compressed_{base}_x{tier}", "count": 1},
+    }
+
+def recipe_uncraft(base, tier):
+    result = (f"minecraft:{base}" if tier == 1
+              else f"compressedblocks:compressed_{base}_x{tier - 1}")
+    return {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [f"compressedblocks:compressed_{base}_x{tier}"],
+        "result": {"id": result, "count": 9},
+    }
+
+def advancement(recipe_id, ingredient_id):
+    return {
+        "parent": "minecraft:recipes/root",
+        "criteria": {
+            "has_ingredient": {"conditions": {"items": [{"items": ingredient_id}]},
+                               "trigger": "minecraft:inventory_changed"},
+            "has_the_recipe": {"conditions": {"recipes": recipe_id},
+                               "trigger": "minecraft:recipe_unlocked"},
+        },
+        "requirements": [["has_the_recipe", "has_ingredient"]],
+        "rewards": {"recipes": [recipe_id]},
+    }
+
+def gen_compress_recipes(base):
+    for t in TIERS:
+        src = f"minecraft:{base}" if t == 1 else f"compressedblocks:compressed_{base}_x{t - 1}"
+        rid = f"compressed_{base}_x{t}"
+        write(DATA / f"recipe/{rid}.json", recipe_compress(base, t, src))
+        write(DATA / f"advancement/recipes/misc/{rid}.json", advancement(f"compressedblocks:{rid}", src))
+        write(DATA / f"recipe/{base}uncraftx{t}.json", recipe_uncraft(base, t))
+        write(DATA / f"advancement/recipes/misc/{base}uncraftx{t}.json",
+              advancement(f"compressedblocks:{base}uncraftx{t}", f"compressedblocks:compressed_{base}_x{t}"))
+
+en_us = read_json("assets/minecraft/lang/en_us.json") or {}
+block_ids = sorted(p.split("/")[-1][:-5] for p in jar.namelist()
+                   if p.startswith("assets/minecraft/blockstates/") and p.endswith(".json"))
+# Item definitions are the authoritative registry (models/item/ also has
+# non-registry templates like bow_pulling_0).
+item_ids = sorted(p.split("/")[-1][:-5] for p in jar.namelist()
+                  if p.startswith("assets/minecraft/items/") and p.endswith(".json"))
+
+# Clean generated dirs (lang merged separately, base-material c-tags kept).
+for d in [ASSETS / "blockstates", ASSETS / "models/block", ASSETS / "models/item",
+          ASSETS / "items", ASSETS / "textures/block", ASSETS / "textures/item",
+          DATA / "recipe", DATA / "loot_table/blocks", DATA / "advancement/recipes/misc"]:
+    if d.exists():
+        shutil.rmtree(d)
+for p in (ROOT / "src/main/resources/data/c/tags/item").glob("compressed_*.json"):
+    p.unlink()
+
+allowed_blocks, allowed_items = [], []
+new_lang = {}  # key -> English name, added to every lang file
+
+for base in block_ids:
+    if base in BLOCK_EXCLUDE or base == "air":
+        continue
+    if not jar_exists(f"assets/minecraft/items/{base}.json"):
+        continue  # No BlockItem (e.g. attached_melon_stem)
+    bs = read_json(f"assets/minecraft/blockstates/{base}.json") or {}
+    if any(k.startswith("axis=") for k in bs.get("variants", {})):
+        pillar = True
+    else:
+        pillar = False
+    bs = read_json(f"assets/minecraft/blockstates/{base}.json") or {}
+    model_name = base
+    for v in bs.get("variants", {}).values():
+        if isinstance(v, list):
+            v = v[0] if v else {}
+        if isinstance(v, dict) and v.get("model"):
+            model_name = (v["model"].partition(":")[2] or v["model"]).removeprefix("block/")
+            break
+    else:
+        for part in bs.get("multipart", []):
+            applies = part.get("apply", [])
+            if isinstance(applies, dict):
+                applies = [applies]
+            for a in applies:
+                if isinstance(a, dict) and a.get("model"):
+                    model_name = (a["model"].partition(":")[2] or a["model"]).removeprefix("block/")
+                    break
+    tex = pick_block_texture(resolve_model("block", model_name))
+    if not tex:
+        print(f"SKIP block {base}: no texture"); continue
+    allowed_blocks.append(base)
+    for t in TIERS:
+        dest = ASSETS / f"textures/block/compressed_{base}_x{t}.png"
+        darkened(tex, dest, t)
+        if pillar:
+            model = {"parent": "minecraft:block/cube_column",
+                     "textures": {"end": f"compressedblocks:block/compressed_{base}_x{t}",
+                                  "side": f"compressedblocks:block/compressed_{base}_x{t}"}}
+            write(ASSETS / f"models/block/compressed_{base}_x{t}.json", model)
+            write(ASSETS / f"models/block/compressed_{base}_x{t}_horizontal.json",
+                  {**model, "parent": "minecraft:block/cube_column_horizontal"})
+            write(ASSETS / f"blockstates/compressed_{base}_x{t}.json", {"variants": {
+                "axis=x": {"model": f"compressedblocks:block/compressed_{base}_x{t}_horizontal", "x": 90, "y": 90},
+                "axis=y": {"model": f"compressedblocks:block/compressed_{base}_x{t}"},
+                "axis=z": {"model": f"compressedblocks:block/compressed_{base}_x{t}_horizontal", "x": 90}}})
+        else:
+            write(ASSETS / f"models/block/compressed_{base}_x{t}.json",
+                  {"parent": "minecraft:block/cube_all",
+                   "textures": {"all": f"compressedblocks:block/compressed_{base}_x{t}"}})
+            write(ASSETS / f"blockstates/compressed_{base}_x{t}.json",
+                  {"variants": {"": {"model": f"compressedblocks:block/compressed_{base}_x{t}"}}})
+        write(ASSETS / f"items/compressed_{base}_x{t}.json",
+              {"model": {"type": "minecraft:model",
+                         "model": f"compressedblocks:block/compressed_{base}_x{t}"}})
+        write(DATA / f"loot_table/blocks/compressed_{base}_x{t}.json",
+              {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+               "entries": [{"type": "minecraft:item", "name": f"compressedblocks:compressed_{base}_x{t}"}],
+               "condition": {"type": "minecraft:survives_explosion"}}]})
+        name = en_us.get(f"block.minecraft.{base}", base.replace("_", " ").title())
+        new_lang[f"block.compressedblocks.compressed_{base}_x{t}"] = f"{t}x Compressed {name}"
+    gen_compress_recipes(base)
+
+for base in item_ids:
+    if base in BLOCK_EXCLUDE or base in ITEM_EXCLUDE or base in allowed_blocks:
+        continue  # BlockItem: handled as block above
+    item_def = read_json(f"assets/minecraft/items/{base}.json") or {}
+    model_ref = (item_def.get("model") or {}).get("model", "") if isinstance(item_def.get("model"), dict) else ""
+    if model_ref.startswith("minecraft:item/"):
+        model_name = model_ref.split("/", 1)[1]
+    elif model_ref.startswith("minecraft:block/"):
+        tex = pick_block_texture(resolve_model("block", model_ref.split("/", 1)[1]))
+    else:
+        tex = None
+        model_name = next((c for c in (f"{base}_16", f"{base}_00", base)
+                           if jar_exists(f"assets/minecraft/models/item/{c}.json")), base)
+    if not tex and not model_ref.startswith("minecraft:block/"):
+        tex = pick_item_texture(resolve_model("item", model_name))
+    if not tex and model_ref.startswith("minecraft:block/"):
+        pass  # tex already resolved above
+    if not tex:
+        print(f"SKIP item {base}: no texture"); continue
+    allowed_items.append(base)
+    for t in TIERS:
+        dest = ASSETS / f"textures/item/compressed_{base}_x{t}.png"
+        darkened(tex, dest, t)
+        write(ASSETS / f"models/item/compressed_{base}_x{t}.json",
+              {"parent": "minecraft:item/generated",
+               "textures": {"layer0": f"compressedblocks:item/compressed_{base}_x{t}"}})
+        write(ASSETS / f"items/compressed_{base}_x{t}.json",
+              {"model": {"type": "minecraft:model",
+                         "model": f"compressedblocks:item/compressed_{base}_x{t}"}})
+        name = en_us.get(f"item.minecraft.{base}", base.replace("_", " ").title())
+        new_lang[f"item.compressedblocks.compressed_{base}_x{t}"] = f"{t}x Compressed {name}"
+    gen_compress_recipes(base)
+
+# Mineable / needs-tool tags: vanilla membership + compressed variants of members.
+tag_files = ["tags/block/mineable/pickaxe.json", "tags/block/mineable/axe.json",
+             "tags/block/mineable/shovel.json", "tags/block/mineable/hoe.json",
+             "tags/block/needs_stone_tool.json", "tags/block/needs_iron_tool.json",
+             "tags/block/needs_diamond_tool.json"]
+for rel in tag_files:
+    src = read_json(f"data/minecraft/{rel}")
+    if not src:
+        continue
+    values = list(src.get("values", []))
+    for v in values:
+        if v.startswith("minecraft:") and v[10:] in allowed_blocks:
+            for t in TIERS:
+                values.append(f"compressedblocks:compressed_{v[10:]}_x{t}")
+    write(ROOT / f"src/main/resources/data/minecraft/{rel}", {"replace": False, "values": values})
+
+# Lang: en_us regenerated; other locales keep existing entries, new ones in English.
+lang_dir = ASSETS / "lang"
+for p in sorted(lang_dir.glob("*.json")):
+    d = json.loads(p.read_text())
+    if p.name == "en_us.json":
+        d = dict(new_lang)
+    else:
+        for k, v in new_lang.items():
+            d.setdefault(k, v)
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+write(ASSETS / "universal_allowlist.json",
+      {"blocks": allowed_blocks, "items": allowed_items})
+print(f"blocks={len(allowed_blocks)} items={len(allowed_items)} lang_keys={len(new_lang)}")

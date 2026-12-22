@@ -1,10 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_quartz_x1"
+    "compressedblocks:compressed_quartz_x1"
   ],
   "result": {
-    "id": "minecraft:quartz_block",
+    "id": "minecraft:quartz",
     "count": 9
   }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_bamboo_button_x1"
+  ],
+  "result": {
+    "id": "minecraft:bamboo_button",
+    "count": 9
+  }
+}

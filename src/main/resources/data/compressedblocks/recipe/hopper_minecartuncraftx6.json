@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_hopper_minecart_x6"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_hopper_minecart_x5",
+    "count": 9
+  }
+}

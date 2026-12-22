@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_andesite_x8"
+    "compressedblocks:compressed_andesite_x8"
   ],
   "result": {
     "id": "compressedblocks:compressed_andesite_x7",

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:crimson_shelf"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_crimson_shelf_x1",
+    "count": 1
+  }
+}

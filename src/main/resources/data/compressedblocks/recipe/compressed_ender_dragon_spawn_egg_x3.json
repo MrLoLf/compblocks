@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_ender_dragon_spawn_egg_x2"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_ender_dragon_spawn_egg_x3",
+    "count": 1
+  }
+}

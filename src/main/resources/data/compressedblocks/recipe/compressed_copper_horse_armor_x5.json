@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_copper_horse_armor_x4"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_copper_horse_armor_x5",
+    "count": 1
+  }
+}

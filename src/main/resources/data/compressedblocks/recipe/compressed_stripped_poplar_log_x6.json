@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_stripped_poplar_log_x5"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_stripped_poplar_log_x6",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_purple_harness_x3"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_purple_harness_x2",
+    "count": 9
+  }
+}

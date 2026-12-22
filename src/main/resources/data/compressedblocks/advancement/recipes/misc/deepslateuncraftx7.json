@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_deepslate_x7"
+            "items": "compressedblocks:compressed_deepslate_x7"
           }
         ]
       },

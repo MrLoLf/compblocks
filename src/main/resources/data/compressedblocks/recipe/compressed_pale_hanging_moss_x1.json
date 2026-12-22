@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:pale_hanging_moss"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_pale_hanging_moss_x1",
+    "count": 1
+  }
+}

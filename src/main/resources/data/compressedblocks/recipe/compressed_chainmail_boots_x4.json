@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_chainmail_boots_x3"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_chainmail_boots_x4",
+    "count": 1
+  }
+}

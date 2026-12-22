@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:cyan_glazed_terracotta"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_cyan_glazed_terracotta_x1",
+    "count": 1
+  }
+}

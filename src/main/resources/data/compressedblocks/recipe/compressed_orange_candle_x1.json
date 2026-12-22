@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:orange_candle"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_orange_candle_x1",
+    "count": 1
+  }
+}

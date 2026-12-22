@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:redstone_lamp"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_redstone_lamp_x1",
+    "count": 1
+  }
+}

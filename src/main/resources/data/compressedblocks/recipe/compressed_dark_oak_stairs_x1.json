@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:dark_oak_stairs"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_dark_oak_stairs_x1",
+    "count": 1
+  }
+}

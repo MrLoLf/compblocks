@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:leather_helmet"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_leather_helmet_x1",
+    "count": 1
+  }
+}

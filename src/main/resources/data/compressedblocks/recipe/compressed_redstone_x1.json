@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:redstone_blocks"
+    "W": "minecraft:redstone"
   },
   "result": {
     "id": "compressedblocks:compressed_redstone_x1",

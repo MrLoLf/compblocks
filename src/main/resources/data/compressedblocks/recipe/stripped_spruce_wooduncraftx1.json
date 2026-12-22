@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_stripped_spruce_wood_x1"
+  ],
+  "result": {
+    "id": "minecraft:stripped_spruce_wood",
+    "count": 9
+  }
+}

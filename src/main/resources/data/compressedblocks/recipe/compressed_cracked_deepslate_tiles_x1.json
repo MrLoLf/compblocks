@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:cracked_deepslate_tiles"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_cracked_deepslate_tiles_x1",
+    "count": 1
+  }
+}

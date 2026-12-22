@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "compressedblocks:block/compressed_diamond_x3"
+    "model": "compressedblocks:item/compressed_diamond_x3"
   }
 }

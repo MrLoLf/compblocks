@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:snow_brick_stairs"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_snow_brick_stairs_x1",
+    "count": 1
+  }
+}

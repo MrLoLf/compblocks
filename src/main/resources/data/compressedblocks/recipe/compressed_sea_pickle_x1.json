@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:sea_pickle"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_sea_pickle_x1",
+    "count": 1
+  }
+}

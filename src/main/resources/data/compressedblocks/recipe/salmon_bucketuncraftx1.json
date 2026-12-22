@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_salmon_bucket_x1"
+  ],
+  "result": {
+    "id": "minecraft:salmon_bucket",
+    "count": 9
+  }
+}

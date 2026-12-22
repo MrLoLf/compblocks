@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_emerald_x3"
+            "items": "compressedblocks:compressed_emerald_x3"
           }
         ]
       },

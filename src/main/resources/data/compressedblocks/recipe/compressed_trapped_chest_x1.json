@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:trapped_chest"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_trapped_chest_x1",
+    "count": 1
+  }
+}

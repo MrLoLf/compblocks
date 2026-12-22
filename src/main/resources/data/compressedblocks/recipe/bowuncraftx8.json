@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_bow_x8"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_bow_x7",
+    "count": 9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_stripped_warped_hyphae_x4"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_stripped_warped_hyphae_x3",
+    "count": 9
+  }
+}

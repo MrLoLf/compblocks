@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:leather_chestplate"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_leather_chestplate_x1",
+    "count": 1
+  }
+}

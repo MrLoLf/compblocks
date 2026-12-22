@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:quartz_bricks"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_quartz_bricks_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_black_cushion_x1"
+  ],
+  "result": {
+    "id": "minecraft:black_cushion",
+    "count": 9
+  }
+}

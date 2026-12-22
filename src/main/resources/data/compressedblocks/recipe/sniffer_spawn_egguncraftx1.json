@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_sniffer_spawn_egg_x1"
+  ],
+  "result": {
+    "id": "minecraft:sniffer_spawn_egg",
+    "count": 9
+  }
+}

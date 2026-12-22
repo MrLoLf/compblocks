@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_leather_helmet_x1"
+  ],
+  "result": {
+    "id": "minecraft:leather_helmet",
+    "count": 9
+  }
+}

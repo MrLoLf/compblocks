@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_diamond_pickaxe_x8"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_diamond_pickaxe_x7",
+    "count": 9
+  }
+}

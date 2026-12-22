@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_mangrove_chest_boat_x6"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_mangrove_chest_boat_x5",
+    "count": 9
+  }
+}

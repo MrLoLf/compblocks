@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_filled_map_x1"
+  ],
+  "result": {
+    "id": "minecraft:filled_map",
+    "count": 9
+  }
+}

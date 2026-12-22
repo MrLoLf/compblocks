@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_crossbow_x1"
+  ],
+  "result": {
+    "id": "minecraft:crossbow",
+    "count": 9
+  }
+}

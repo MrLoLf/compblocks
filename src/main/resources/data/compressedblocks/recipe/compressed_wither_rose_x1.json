@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:wither_rose"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_wither_rose_x1",
+    "count": 1
+  }
+}

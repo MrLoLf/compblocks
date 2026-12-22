@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_orange_cushion_x7"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_orange_cushion_x8",
+    "count": 1
+  }
+}

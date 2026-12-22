@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:compressed_netherrack_x1"
+    "W": "compressedblocks:compressed_netherrack_x1"
   },
   "result": {
     "id": "compressedblocks:compressed_netherrack_x2",

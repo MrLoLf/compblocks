@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_coal_x7"
+            "items": "compressedblocks:compressed_coal_x7"
           }
         ]
       },

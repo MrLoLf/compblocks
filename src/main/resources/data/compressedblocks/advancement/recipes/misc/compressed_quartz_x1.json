@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:quartz_blocks"
+            "items": "minecraft:quartz"
           }
         ]
       },

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:warped_button"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_warped_button_x1",
+    "count": 1
+  }
+}

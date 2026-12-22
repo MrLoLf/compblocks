@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_light_blue_bundle_x4"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_light_blue_bundle_x5",
+    "count": 1
+  }
+}

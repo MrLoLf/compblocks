@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "compressedblocks:block/compressed_infested_deepslate_x2_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "compressedblocks:block/compressed_infested_deepslate_x2"
+    },
+    "axis=z": {
+      "model": "compressedblocks:block/compressed_infested_deepslate_x2_horizontal",
+      "x": 90
+    }
+  }
+}

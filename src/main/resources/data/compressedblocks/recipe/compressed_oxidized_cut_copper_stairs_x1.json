@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:oxidized_cut_copper_stairs"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_oxidized_cut_copper_stairs_x1",
+    "count": 1
+  }
+}

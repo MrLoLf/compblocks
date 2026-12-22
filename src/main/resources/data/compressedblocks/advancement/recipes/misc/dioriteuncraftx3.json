@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:compressed_diorite_x3"
+            "items": "compressedblocks:compressed_diorite_x3"
           }
         ]
       },

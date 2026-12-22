@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_chiseled_red_sandstone_x1"
+  ],
+  "result": {
+    "id": "minecraft:chiseled_red_sandstone",
+    "count": 9
+  }
+}

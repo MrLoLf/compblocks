@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_tipped_arrow_x1"
+  ],
+  "result": {
+    "id": "minecraft:tipped_arrow",
+    "count": 9
+  }
+}

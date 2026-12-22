@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:blue_carpet"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_blue_carpet_x1",
+    "count": 1
+  }
+}

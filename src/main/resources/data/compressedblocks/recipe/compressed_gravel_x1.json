@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:gravel"
+    "W": "minecraft:gravel"
   },
   "result": {
     "id": "compressedblocks:compressed_gravel_x1",

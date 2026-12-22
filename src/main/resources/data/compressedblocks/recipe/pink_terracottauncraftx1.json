@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_pink_terracotta_x1"
+  ],
+  "result": {
+    "id": "minecraft:pink_terracotta",
+    "count": 9
+  }
+}

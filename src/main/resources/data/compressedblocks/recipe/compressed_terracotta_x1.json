@@ -6,7 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": "#c:terracotta"
+    "W": "minecraft:terracotta"
   },
   "result": {
     "id": "compressedblocks:compressed_terracotta_x1",

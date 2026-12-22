@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_ominous_trial_key_x7"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_ominous_trial_key_x8",
+    "count": 1
+  }
+}

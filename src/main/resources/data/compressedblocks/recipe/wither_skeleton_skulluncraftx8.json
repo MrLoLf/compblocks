@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_wither_skeleton_skull_x8"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_wither_skeleton_skull_x7",
+    "count": 9
+  }
+}

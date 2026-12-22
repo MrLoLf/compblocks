@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_waxed_oxidized_copper_bars_x2"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_waxed_oxidized_copper_bars_x1",
+    "count": 9
+  }
+}

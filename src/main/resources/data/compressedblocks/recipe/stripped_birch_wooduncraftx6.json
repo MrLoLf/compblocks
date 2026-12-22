@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_stripped_birch_wood_x6"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_stripped_birch_wood_x5",
+    "count": 9
+  }
+}

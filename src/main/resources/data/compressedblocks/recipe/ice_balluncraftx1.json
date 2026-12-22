@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_ice_ball_x1"
+  ],
+  "result": {
+    "id": "minecraft:ice_ball",
+    "count": 9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_dead_bush_x1"
+  ],
+  "result": {
+    "id": "minecraft:dead_bush",
+    "count": 9
+  }
+}

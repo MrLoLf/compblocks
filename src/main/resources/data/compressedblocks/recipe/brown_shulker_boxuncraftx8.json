@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_brown_shulker_box_x8"
+  ],
+  "result": {
+    "id": "compressedblocks:compressed_brown_shulker_box_x7",
+    "count": 9
+  }
+}

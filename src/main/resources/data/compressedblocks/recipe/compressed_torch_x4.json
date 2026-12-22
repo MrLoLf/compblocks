@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_torch_x3"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_torch_x4",
+    "count": 1
+  }
+}

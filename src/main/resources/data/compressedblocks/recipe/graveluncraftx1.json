@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:compressed_gravel_x1"
+    "compressedblocks:compressed_gravel_x1"
   ],
   "result": {
     "id": "minecraft:gravel",

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "compressedblocks:block/compressed_copper_chain_x4",
+    "side": "compressedblocks:block/compressed_copper_chain_x4"
+  }
+}

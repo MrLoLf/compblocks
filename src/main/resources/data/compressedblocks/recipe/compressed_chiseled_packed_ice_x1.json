@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:chiseled_packed_ice"
+  },
+  "result": {
+    "id": "compressedblocks:compressed_chiseled_packed_ice_x1",
+    "count": 1
+  }
+}
