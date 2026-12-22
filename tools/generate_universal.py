@@ -302,16 +302,99 @@ for rel in tag_files:
                 values.append(f"compressedblocks:compressed_{v[10:]}_x{t}")
     write(ROOT / f"src/main/resources/data/minecraft/{rel}", {"replace": False, "values": values})
 
-# Lang: en_us regenerated; other locales keep existing entries, new ones in English.
+# Lang: official vanilla translations for 15 locales (downloaded from
+# InventivetalentDev/minecraft-assets @ 26.4.1, cached in tools/vanilla_lang/);
+# token-translated base names for bn/ur/te/mr/pa (no official Java packs).
+# Existing entries that are not English fallbacks are preserved.
+import urllib.request, urllib.error
+sys.path.insert(0, str(ROOT / "tools"))
+import lang_dict_bn, lang_dict_ur, lang_dict_te, lang_dict_mr, lang_dict_pa
+
+VANILLA_CODE = {"en_us": "en_us", "zh_cn": "zh_cn", "de_de": "de_de", "es_es": "es_es",
+                "ar_sa": "ar_sa", "fr_fr": "fr_fr", "pt_br": "pt_br", "ru_ru": "ru_ru",
+                "ja_jp": "ja_jp", "ko_kr": "ko_kr", "it_it": "it_it",
+                "hi": "hi_in", "id": "id_id", "vi": "vi_vn", "ta": "ta_in"}
+# (compressed word, position, multiplier format)
+TEMPLATES = {"en_us": ("Compressed", "prefix", "x"), "zh_cn": ("压缩的", "prefix", "x"),
+             "de_de": ("komprimierter", "prefix", "x"), "hi": ("संपीड़ित", "prefix", "x"),
+             "es_es": ("comprimido", "suffix", "x"), "ar_sa": ("مضغوط", "suffix", "x"),
+             "fr_fr": ("compressé", "suffix", "x"), "bn": ("সংকুচিত", "prefix", "x"),
+             "pt_br": ("compactado", "suffix", "x"), "ru_ru": ("Сжатый", "suffix", "x"),
+             "id": ("terkompresi", "suffix", "x"), "ur": ("کمپریسڈ", "suffix", "x"),
+             "ja_jp": ("圧縮された", "prefix", "×"), "ko_kr": ("압축된", "prefix", "배"),
+             "it_it": ("compresso", "suffix", "x"), "vi": ("đã nén", "suffix", "x"),
+             "ta": ("சுருக்கப்பட்ட", "prefix", "x"), "te": ("కుదించబడిన", "prefix", "x"),
+             "mr": ("संपीडित", "prefix", "x"), "pa": ("ਸੰਪੀੜਿਤ", "prefix", "x")}
+TOKEN_DICTS = {"bn": lang_dict_bn.DICT, "ur": lang_dict_ur.DICT, "te": lang_dict_te.DICT,
+               "mr": lang_dict_mr.DICT, "pa": lang_dict_pa.DICT}
+ALIASES = {"hi_in": "hi", "id_id": "id", "vi_vn": "vi", "ta_in": "ta"}
+
+def fetch_vanilla_lang(code):
+    cache = ROOT / "tools/vanilla_lang" / f"{code}.json"
+    if cache.exists():
+        return json.loads(cache.read_text())
+    url = f"https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4.1/assets/minecraft/lang/{code}.json"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            data = r.read()
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(data)
+        return json.loads(data)
+    except Exception as e:
+        print(f"WARN: could not fetch vanilla lang {code}: {e}; falling back to en_us")
+        return {}
+
+def translate_name(en_name, d):
+    words = en_name.lower().split()
+    out, i = [], 0
+    while i < len(words):
+        for L in (4, 3, 2, 1):
+            if i + L <= len(words) and " ".join(words[i:i + L]) in d:
+                out.append(d[" ".join(words[i:i + L])]); i += L; break
+        else:
+            out.append(words[i]); i += 1
+    return " ".join(out)
+
+def render(tier, base_name, locale):
+    word, pos, mult = TEMPLATES[locale]
+    m = f"{tier}{mult}"
+    return f"{m} {word} {base_name}" if pos == "prefix" else f"{m} {base_name} {word}"
+
 lang_dir = ASSETS / "lang"
+existing = {}
 for p in sorted(lang_dir.glob("*.json")):
-    d = json.loads(p.read_text())
-    if p.name == "en_us.json":
-        d = dict(new_lang)
-    else:
-        for k, v in new_lang.items():
-            d.setdefault(k, v)
-    p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+    existing[p.stem] = json.loads(p.read_text())
+
+def vanilla_name(vd, kind, base):
+    return vd.get(f"{kind}.minecraft.{base}") or en_us.get(f"{kind}.minecraft.{base}") \
+        or base.replace("_", " ").title()
+
+vanilla_cache = {code: fetch_vanilla_lang(code) for code in set(VANILLA_CODE.values())}
+generated = {}
+for locale in TEMPLATES:
+    vd = vanilla_cache.get(VANILLA_CODE.get(locale, ""), {})
+    out = {}
+    for base in allowed_blocks:
+        for t in TIERS:
+            key = f"block.compressedblocks.compressed_{base}_x{t}"
+            name = vanilla_name(vd, "block", base) if locale in VANILLA_CODE \
+                else translate_name(en_us.get(f"block.minecraft.{base}", base.replace("_", " ").title()), TOKEN_DICTS[locale])
+            out[key] = render(t, name, locale)
+    for base in allowed_items:
+        for t in TIERS:
+            key = f"item.compressedblocks.compressed_{base}_x{t}"
+            name = vanilla_name(vd, "item", base) if locale in VANILLA_CODE \
+                else translate_name(en_us.get(f"item.minecraft.{base}", base.replace("_", " ").title()), TOKEN_DICTS[locale])
+            out[key] = render(t, name, locale)
+    # Preserve hand-made entries: no ASCII words (old English-fallback
+    # entries from the previous generation must be replaced).
+    for k, v in existing.get(locale, {}).items():
+        if k in out and not any(w.isascii() and w.isalpha() for w in v.split()):
+            out[k] = v
+    generated[locale] = out
+    write(lang_dir / f"{locale}.json", out)
+for alias, src in ALIASES.items():
+    write(lang_dir / f"{alias}.json", generated[src])
 write(ASSETS / "universal_allowlist.json",
       {"blocks": allowed_blocks, "items": allowed_items})
 print(f"blocks={len(allowed_blocks)} items={len(allowed_items)} lang_keys={len(new_lang)}")
