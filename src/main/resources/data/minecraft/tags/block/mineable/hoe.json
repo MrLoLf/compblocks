@@ -20,7 +20,6 @@
     "minecraft:sculk_catalyst",
     "minecraft:sculk_vein",
     "minecraft:sculk_shrieker",
-    "minecraft:straw_bed",
     "compressedblocks:compressed_nether_wart_block_x1",
     "compressedblocks:compressed_nether_wart_block_x2",
     "compressedblocks:compressed_nether_wart_block_x3",
@@ -164,14 +163,6 @@
     "compressedblocks:compressed_sculk_shrieker_x5",
     "compressedblocks:compressed_sculk_shrieker_x6",
     "compressedblocks:compressed_sculk_shrieker_x7",
-    "compressedblocks:compressed_sculk_shrieker_x8",
-    "compressedblocks:compressed_straw_bed_x1",
-    "compressedblocks:compressed_straw_bed_x2",
-    "compressedblocks:compressed_straw_bed_x3",
-    "compressedblocks:compressed_straw_bed_x4",
-    "compressedblocks:compressed_straw_bed_x5",
-    "compressedblocks:compressed_straw_bed_x6",
-    "compressedblocks:compressed_straw_bed_x7",
-    "compressedblocks:compressed_straw_bed_x8"
+    "compressedblocks:compressed_sculk_shrieker_x8"
   ]
 }

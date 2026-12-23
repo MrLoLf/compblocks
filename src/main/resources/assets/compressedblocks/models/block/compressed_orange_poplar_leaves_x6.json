@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "compressedblocks:block/compressed_orange_poplar_leaves_x6"
-  }
-}

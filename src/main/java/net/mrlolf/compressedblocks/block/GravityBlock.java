@@ -1,19 +1,18 @@
 package net.mrlolf.compressedblocks.block;
-
-import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.block.FallingBlock;
+import net.minecraft.block.BlockState;
+import net.minecraft.world.BlockView;
+import net.minecraft.util.math.BlockPos;
+import com.mojang.serialization.MapCodec;
 
 public class GravityBlock extends FallingBlock {
-
-    public GravityBlock(BlockBehaviour.Properties settings) {
-        super(settings);
-    }
-
+    public GravityBlock(Settings settings) { super(settings); }
     @Override
-    public int getDustColor(BlockState state, BlockGetter world, BlockPos pos) {
-        return state.getMapColor(world, pos).col;
+    protected MapCodec<? extends FallingBlock> getCodec() {
+        throw new UnsupportedOperationException("Unimplemented method 'getCodec'");
+    }
+    @Override
+    public int getColor(BlockState state, BlockView world, BlockPos pos) {
+        return state.getMapColor(world, pos).color;
     }
 }

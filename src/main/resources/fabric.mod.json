@@ -2,7 +2,6 @@
   "schemaVersion": 1,
   "id": "compressedblocks",
   "version": "${version}",
-
   "name": "Compressed Blocks",
   "description": "Adds compressed versions of various blocks",
   "authors": [
@@ -11,10 +10,8 @@
   "contact": {
     "sources": "https://github.com/MrLoLf/compblocks"
   },
-
   "license": "MIT",
   "icon": "assets/compressedblocks/icon.png",
-
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -23,8 +20,8 @@
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": ">=26.3",
-    "java": ">=25",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "minecraft": "~1.21.5",
+    "java": ">=21"
   }
 }

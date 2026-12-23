@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "compressedblocks:item/compressed_desert_pyramid_map_x6__desert_pyramid_map"
-  }
-}

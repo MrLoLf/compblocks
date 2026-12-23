@@ -14,8 +14,18 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/compressedblocks"
 DATA = ROOT / "src/main/resources/data/compressedblocks"
-MC_JAR = (pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else
-          pathlib.Path.home() / ".gradle/caches/fabric-loom/26.4.1/minecraft-client.jar")
+# Usage: python3 tools/generate_universal.py [client.jar] [--era legacy|modern] [--mc-version X]
+# legacy = Minecraft <=1.21.4 (recipes/, loot_tables/, tags/blocks/, models/item only)
+# modern = Minecraft >=1.21.5 (recipe/, loot_table/, tags/block/, items/*.json)
+_ERA = "modern"; _MC_VERSION = "26.4.1"; _args = sys.argv[1:]
+if "--era" in _args: _ERA = _args[_args.index("--era") + 1]
+if "--mc-version" in _args: _MC_VERSION = _args[_args.index("--mc-version") + 1]
+MC_JAR = (pathlib.Path(_args[0]) if _args and not _args[0].startswith("--") else
+          pathlib.Path.home() / f".gradle/caches/fabric-loom/{_MC_VERSION}/minecraft-client.jar")
+assert _ERA in ("legacy", "modern"), _ERA
+LEGACY = _ERA == "legacy"
+def _res(key):
+    return "item" if LEGACY else "id"
 TIERS = range(1, 9)
 # Brightness relative to source texture. Gentle enough that the source
 # pattern (e.g. oxidized copper patina) stays visible at x8.
@@ -137,7 +147,7 @@ def recipe_compress(base, tier, source_id):
         "type": "minecraft:crafting_shaped",
         "pattern": ["WWW", "WWW", "WWW"],
         "key": {"W": source_id},
-        "result": {"id": f"compressedblocks:compressed_{base}_x{tier}", "count": 1},
+        "result": {_res("result"): f"compressedblocks:compressed_{base}_x{tier}", "count": 1},
     }
 
 def recipe_uncraft(base, tier):
@@ -146,7 +156,7 @@ def recipe_uncraft(base, tier):
     return {
         "type": "minecraft:crafting_shapeless",
         "ingredients": [f"compressedblocks:compressed_{base}_x{tier}"],
-        "result": {"id": result, "count": 9},
+        "result": {_res("result"): result, "count": 9},
     }
 
 def advancement(recipe_id, ingredient_id):
@@ -163,31 +173,44 @@ def advancement(recipe_id, ingredient_id):
     }
 
 def gen_compress_recipes(base):
+    recipe_dir = "recipes" if LEGACY else "recipe"
+    adv_dir = "advancements/recipes/misc" if LEGACY else "advancement/recipes/misc"
     for t in TIERS:
         src = f"minecraft:{base}" if t == 1 else f"compressedblocks:compressed_{base}_x{t - 1}"
         rid = f"compressed_{base}_x{t}"
-        write(DATA / f"recipe/{rid}.json", recipe_compress(base, t, src))
-        write(DATA / f"advancement/recipes/misc/{rid}.json", advancement(f"compressedblocks:{rid}", src))
-        write(DATA / f"recipe/{base}uncraftx{t}.json", recipe_uncraft(base, t))
-        write(DATA / f"advancement/recipes/misc/{base}uncraftx{t}.json",
+        write(DATA / f"{recipe_dir}/{rid}.json", recipe_compress(base, t, src))
+        write(DATA / f"{adv_dir}/{rid}.json", advancement(f"compressedblocks:{rid}", src))
+        write(DATA / f"{recipe_dir}/{base}uncraftx{t}.json", recipe_uncraft(base, t))
+        write(DATA / f"{adv_dir}/{base}uncraftx{t}.json",
               advancement(f"compressedblocks:{base}uncraftx{t}", f"compressedblocks:compressed_{base}_x{t}"))
 
 en_us = read_json("assets/minecraft/lang/en_us.json") or {}
 block_ids = sorted(p.split("/")[-1][:-5] for p in jar.namelist()
                    if p.startswith("assets/minecraft/blockstates/") and p.endswith(".json"))
-# Item definitions are the authoritative registry (models/item/ also has
-# non-registry templates like bow_pulling_0).
-item_ids = sorted(p.split("/")[-1][:-5] for p in jar.namelist()
-                  if p.startswith("assets/minecraft/items/") and p.endswith(".json"))
+if LEGACY:
+    # No items/*.json pre-1.21.5: en_us item.minecraft.* keys are the registry.
+    item_ids = sorted(k.rsplit(".", 1)[1] for k in en_us if k.startswith("item.minecraft."))
+else:
+    # Item definitions are the authoritative registry (models/item/ also has
+    # non-registry templates like bow_pulling_0).
+    item_ids = sorted(p.split("/")[-1][:-5] for p in jar.namelist()
+                      if p.startswith("assets/minecraft/items/") and p.endswith(".json"))
 
 # Clean generated dirs (lang merged separately, base-material c-tags kept).
-for d in [ASSETS / "blockstates", ASSETS / "models/block", ASSETS / "models/item",
-          ASSETS / "items", ASSETS / "textures/block", ASSETS / "textures/item",
-          DATA / "recipe", DATA / "loot_table/blocks", DATA / "advancement/recipes/misc"]:
+_clean = [ASSETS / "blockstates", ASSETS / "models/block", ASSETS / "models/item",
+          ASSETS / "textures/block", ASSETS / "textures/item"]
+if LEGACY:
+    _clean += [ASSETS / "items", DATA / "recipes", DATA / "loot_tables/blocks",
+               DATA / "advancements/recipes/misc"]
+else:
+    _clean += [ASSETS / "items", DATA / "recipe", DATA / "loot_table/blocks",
+               DATA / "advancement/recipes/misc"]
+for d in _clean:
     if d.exists():
         shutil.rmtree(d)
-for p in (ROOT / "src/main/resources/data/c/tags/item").glob("compressed_*.json"):
-    p.unlink()
+for _tag_dir in ("data/c/tags/item", "data/c/tags/items"):
+    for p in (ROOT / f"src/main/resources/{_tag_dir}").glob("compressed_*.json"):
+        p.unlink()
 
 allowed_blocks, allowed_items = [], []
 new_lang = {}  # key -> English name, added to every lang file
@@ -195,7 +218,12 @@ new_lang = {}  # key -> English name, added to every lang file
 for base in block_ids:
     if base in BLOCK_EXCLUDE or base == "air":
         continue
-    if not jar_exists(f"assets/minecraft/items/{base}.json"):
+    if LEGACY:
+        # 1.21.4+ has items/*.json item definitions; earlier only models/item.
+        if not (jar_exists(f"assets/minecraft/items/{base}.json")
+                or jar_exists(f"assets/minecraft/models/item/{base}.json")):
+            continue  # No BlockItem (e.g. attached_melon_stem)
+    elif not jar_exists(f"assets/minecraft/items/{base}.json"):
         continue  # No BlockItem (e.g. attached_melon_stem)
     bs = read_json(f"assets/minecraft/blockstates/{base}.json") or {}
     if any(k.startswith("axis=") for k in bs.get("variants", {})):
@@ -246,25 +274,38 @@ for base in block_ids:
         write(ASSETS / f"items/compressed_{base}_x{t}.json",
               {"model": {"type": "minecraft:model",
                          "model": f"compressedblocks:block/compressed_{base}_x{t}"}})
-        write(DATA / f"loot_table/blocks/compressed_{base}_x{t}.json",
-              {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
-               "entries": [{"type": "minecraft:item", "name": f"compressedblocks:compressed_{base}_x{t}"}],
-               "condition": {"type": "minecraft:survives_explosion"}}]})
+        _loot = {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+               "entries": [{"type": "minecraft:item", "name": f"compressedblocks:compressed_{base}_x{t}"}]}]}
+        if LEGACY:
+            _loot["pools"][0]["conditions"] = [{"condition": "minecraft:survives_explosion"}]
+        else:
+            _loot["pools"][0]["condition"] = {"type": "minecraft:survives_explosion"}
+        _loot_dir = "loot_tables/blocks" if LEGACY else "loot_table/blocks"
+        write(DATA / f"{_loot_dir}/compressed_{base}_x{t}.json", _loot)
         name = en_us.get(f"block.minecraft.{base}", base.replace("_", " ").title())
         new_lang[f"block.compressedblocks.compressed_{base}_x{t}"] = f"{t}x Compressed {name}"
+        if LEGACY:
+            write(ROOT / f"src/main/resources/data/c/tags/items/compressed_{base}_x{t}.json",
+                  {"replace": False, "values": [f"compressedblocks:compressed_{base}_x{t}"]})
     gen_compress_recipes(base)
 
 for base in item_ids:
     if base in BLOCK_EXCLUDE or base in ITEM_EXCLUDE or base in allowed_blocks:
         continue  # BlockItem: handled as block above
-    item_def = read_json(f"assets/minecraft/items/{base}.json") or {}
-    model_ref = (item_def.get("model") or {}).get("model", "") if isinstance(item_def.get("model"), dict) else ""
-    if model_ref.startswith(("minecraft:item/", "minecraft:block/")):
-        kind, leaf_name = ("item" if "item/" in model_ref else "block"), model_ref.split("/", 1)[1]
-    else:  # conditional models (compass/clock): use a concrete variant model
-        leaf_name = next((c for c in (f"{base}_16", f"{base}_00", base)
-                          if jar_exists(f"assets/minecraft/models/item/{c}.json")), None)
-        kind = "item" if leaf_name else None
+    if LEGACY:
+        if not jar_exists(f"assets/minecraft/models/item/{base}.json"):
+            continue
+        kind, leaf_name = "item", base
+        item_def = read_json(f"assets/minecraft/models/item/{base}.json") or {}
+    else:
+        item_def = read_json(f"assets/minecraft/items/{base}.json") or {}
+        model_ref = (item_def.get("model") or {}).get("model", "") if isinstance(item_def.get("model"), dict) else ""
+        if model_ref.startswith(("minecraft:item/", "minecraft:block/")):
+            kind, leaf_name = ("item" if "item/" in model_ref else "block"), model_ref.split("/", 1)[1]
+        else:  # conditional models (compass/clock): use a concrete variant model
+            leaf_name = next((c for c in (f"{base}_16", f"{base}_00", base)
+                              if jar_exists(f"assets/minecraft/models/item/{c}.json")), None)
+            kind = "item" if leaf_name else None
     leaf_model = read_json(f"assets/minecraft/models/{kind}/{leaf_name}.json") if kind else None
     if not leaf_model or not leaf_model.get("textures"):
         tex = pick_item_texture(resolve_model("item", leaf_name)) if leaf_name else None
@@ -281,7 +322,12 @@ for base in item_ids:
                                     "model": f"compressedblocks:item/compressed_{base}_x{t}"}}
             if item_def.get("tints"):
                 item_entry["tints"] = item_def["tints"]
-            write(ASSETS / f"items/compressed_{base}_x{t}.json", item_entry)
+            if LEGACY:
+                write(ASSETS / f"models/item/compressed_{base}_x{t}.json",
+                      {"parent": "minecraft:item/generated",
+                       "textures": {"layer0": f"compressedblocks:item/compressed_{base}_x{t}"}})
+            else:
+                write(ASSETS / f"items/compressed_{base}_x{t}.json", item_entry)
             name = en_us.get(f"item.minecraft.{base}", base.replace("_", " ").title())
             new_lang[f"item.compressedblocks.compressed_{base}_x{t}"] = f"{t}x Compressed {name}"
         gen_compress_recipes(base)
@@ -305,20 +351,22 @@ for base in item_ids:
             else:
                 new_model["textures"][key] = replacement
         write(ASSETS / f"models/item/compressed_{base}_x{t}.json", new_model)
-        item_entry = {"model": {"type": "minecraft:model",
-                                "model": f"compressedblocks:item/compressed_{base}_x{t}"}}
-        if item_def.get("tints"):
-            item_entry["tints"] = item_def["tints"]
-        write(ASSETS / f"items/compressed_{base}_x{t}.json", item_entry)
+        if not LEGACY:
+            item_entry = {"model": {"type": "minecraft:model",
+                                    "model": f"compressedblocks:item/compressed_{base}_x{t}"}}
+            if item_def.get("tints"):
+                item_entry["tints"] = item_def["tints"]
+            write(ASSETS / f"items/compressed_{base}_x{t}.json", item_entry)
         name = en_us.get(f"item.minecraft.{base}", base.replace("_", " ").title())
         new_lang[f"item.compressedblocks.compressed_{base}_x{t}"] = f"{t}x Compressed {name}"
     gen_compress_recipes(base)
 
 # Mineable / needs-tool tags: vanilla membership + compressed variants of members.
-tag_files = ["tags/block/mineable/pickaxe.json", "tags/block/mineable/axe.json",
-             "tags/block/mineable/shovel.json", "tags/block/mineable/hoe.json",
-             "tags/block/needs_stone_tool.json", "tags/block/needs_iron_tool.json",
-             "tags/block/needs_diamond_tool.json"]
+_tag_prefix = "tags/blocks" if LEGACY else "tags/block"
+tag_files = [f"{_tag_prefix}/mineable/pickaxe.json", f"{_tag_prefix}/mineable/axe.json",
+             f"{_tag_prefix}/mineable/shovel.json", f"{_tag_prefix}/mineable/hoe.json",
+             f"{_tag_prefix}/needs_stone_tool.json", f"{_tag_prefix}/needs_iron_tool.json",
+             f"{_tag_prefix}/needs_diamond_tool.json"]
 for rel in tag_files:
     src = read_json(f"data/minecraft/{rel}")
     if not src:
@@ -331,7 +379,7 @@ for rel in tag_files:
     write(ROOT / f"src/main/resources/data/minecraft/{rel}", {"replace": False, "values": values})
 
 # Lang: official vanilla translations for 15 locales (downloaded from
-# InventivetalentDev/minecraft-assets @ 26.4.1, cached in tools/vanilla_lang/);
+# InventivetalentDev/minecraft-assets @ target version, cached in tools/vanilla_lang/);
 # token-translated base names for bn/ur/te/mr/pa (no official Java packs).
 # Existing entries that are not English fallbacks are preserved.
 import urllib.request, urllib.error
@@ -358,10 +406,10 @@ TOKEN_DICTS = {"bn": lang_dict_bn.DICT, "ur": lang_dict_ur.DICT, "te": lang_dict
 ALIASES = {"hi_in": "hi", "id_id": "id", "vi_vn": "vi", "ta_in": "ta"}
 
 def fetch_vanilla_lang(code):
-    cache = ROOT / "tools/vanilla_lang" / f"{code}.json"
+    cache = ROOT / "tools/vanilla_lang" / _MC_VERSION / f"{code}.json"
     if cache.exists():
         return json.loads(cache.read_text())
-    url = f"https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4.1/assets/minecraft/lang/{code}.json"
+    url = f"https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/{_MC_VERSION}/assets/minecraft/lang/{code}.json"
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
             data = r.read()

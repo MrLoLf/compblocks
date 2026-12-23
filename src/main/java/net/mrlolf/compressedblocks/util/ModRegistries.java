@@ -1,6 +1,7 @@
 package net.mrlolf.compressedblocks.util;
 
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.registry.Registries;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.mrlolf.compressedblocks.block.compressedblocks;
 
@@ -15,16 +16,13 @@ public class ModRegistries {
         CompressedBlocks.LOGGER.info("Registering Flamable Blocks for " + CompressedBlocks.MOD_ID);
         FlammableBlockRegistry registry = FlammableBlockRegistry.getDefaultInstance();
         for (var entry : compressedblocks.COMPRESSED_SOURCE.entrySet()) {
-            var sourceFlammability = registry.get(entry.getValue());
-            if (sourceFlammability == null) {
-                continue;
-            }
+            if (registry.get(entry.getValue()) == null) continue;
             registry.add(entry.getKey(), IGNITE_ODDS[tierOf(entry.getKey()) - 1], 5);
         }
     }
 
-    private static int tierOf(net.minecraft.world.level.block.Block block) {
-        String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath();
+    private static int tierOf(net.minecraft.block.Block block) {
+        String path = Registries.BLOCK.getId(block).getPath();
         int idx = path.lastIndexOf("_x");
         return idx >= 0 ? Integer.parseInt(path.substring(idx + 2)) : 1;
     }
