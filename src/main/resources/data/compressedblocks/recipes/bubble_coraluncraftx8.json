@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_bubble_coral_x8"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_bubble_coral_x7",
+    "count": 9
+  }
+}

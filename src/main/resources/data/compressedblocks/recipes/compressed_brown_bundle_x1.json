@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:brown_bundle"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_brown_bundle_x1",
+    "count": 1
+  }
+}

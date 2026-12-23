@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "compressedblocks:block/compressed_respawn_anchor_x4"
+    }
+  }
+}

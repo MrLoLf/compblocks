@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:golden_apple"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_golden_apple_x1",
+    "count": 1
+  }
+}

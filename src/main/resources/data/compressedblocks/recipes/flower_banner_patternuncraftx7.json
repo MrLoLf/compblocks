@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_flower_banner_pattern_x7"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_flower_banner_pattern_x6",
+    "count": 9
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld_rod",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_fishing_rod_x5__fishing_rod"
+  }
+}

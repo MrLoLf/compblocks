@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_dirt_x5"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_dirt_x5"
   ],
-
-  "result":
-  {
+  "result": {
     "item": "compressedblocks:compressed_dirt_x4",
     "count": 9
   }

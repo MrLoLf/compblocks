@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:chorus_fruit"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_chorus_fruit_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:totem_of_undying"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_totem_of_undying_x1",
+    "count": 1
+  }
+}

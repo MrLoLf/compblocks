@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_sandstone_wall_x1"
+  ],
+  "result": {
+    "item": "minecraft:sandstone_wall",
+    "count": 9
+  }
+}

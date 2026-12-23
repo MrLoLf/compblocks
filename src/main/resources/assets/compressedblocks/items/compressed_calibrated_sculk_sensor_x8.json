@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "compressedblocks:block/compressed_calibrated_sculk_sensor_x8"
+  }
+}

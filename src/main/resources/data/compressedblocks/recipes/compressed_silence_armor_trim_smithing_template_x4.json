@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_silence_armor_trim_smithing_template_x3"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_silence_armor_trim_smithing_template_x4",
+    "count": 1
+  }
+}

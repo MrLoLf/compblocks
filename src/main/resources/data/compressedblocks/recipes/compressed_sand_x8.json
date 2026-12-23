@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_sand_x7"
-    }
+    "W": "compressedblocks:compressed_sand_x7"
   },
   "result": {
     "item": "compressedblocks:compressed_sand_x8",

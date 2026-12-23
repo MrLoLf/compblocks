@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_creaking_heart_x1"
+  ],
+  "result": {
+    "item": "minecraft:creaking_heart",
+    "count": 9
+  }
+}

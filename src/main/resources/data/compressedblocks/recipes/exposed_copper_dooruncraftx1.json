@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_exposed_copper_door_x1"
+  ],
+  "result": {
+    "item": "minecraft:exposed_copper_door",
+    "count": 9
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_tipped_arrow_x8__tipped_arrow_head",
+    "layer1": "compressedblocks:item/compressed_tipped_arrow_x8__tipped_arrow_base"
+  }
+}

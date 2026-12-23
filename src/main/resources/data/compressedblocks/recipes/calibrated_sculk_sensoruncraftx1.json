@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_calibrated_sculk_sensor_x1"
+  ],
+  "result": {
+    "item": "minecraft:calibrated_sculk_sensor",
+    "count": 9
+  }
+}

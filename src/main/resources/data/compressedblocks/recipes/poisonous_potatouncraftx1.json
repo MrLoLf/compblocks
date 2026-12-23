@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_poisonous_potato_x1"
+  ],
+  "result": {
+    "item": "minecraft:poisonous_potato",
+    "count": 9
+  }
+}

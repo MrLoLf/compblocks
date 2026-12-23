@@ -10,20 +10,20 @@ import net.mrlolf.compressedblocks.CompressedBlocks;
 public class ModTags {
     public class Blocks{
         public static final TagKey<Block> createTag(String name){
-            return TagKey.of(Registries.BLOCK.getKey(), new Identifier(CompressedBlocks.MOD_ID, name));
+            return TagKey.of(Registries.BLOCK.getKey(), Identifier.of(CompressedBlocks.MOD_ID, name));
         }
         public static final TagKey<Block> createCommonTag(String name){
-            return TagKey.of(Registries.BLOCK.getKey(), new Identifier("c", name));
+            return TagKey.of(Registries.BLOCK.getKey(), Identifier.of("c", name));
         }
     }
 
     public class Items{
 
         public static final TagKey<Item> createTag(String name){
-            return TagKey.of(Registries.ITEM.getKey(), new Identifier(CompressedBlocks.MOD_ID, name));
+            return TagKey.of(Registries.ITEM.getKey(), Identifier.of(CompressedBlocks.MOD_ID, name));
         }
         public static final TagKey<Item> createCommonTag(String name){
-            return TagKey.of(Registries.ITEM.getKey(), new Identifier("c", name));
+            return TagKey.of(Registries.ITEM.getKey(), Identifier.of("c", name));
         }
 
     }

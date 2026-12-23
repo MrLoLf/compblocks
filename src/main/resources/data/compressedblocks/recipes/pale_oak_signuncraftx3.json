@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_pale_oak_sign_x3"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_pale_oak_sign_x2",
+    "count": 9
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/template_music_disc",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_music_disc_cat_x4__music_disc_cat"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "compressedblocks:block/compressed_respawn_anchor_x5"
+  }
+}

@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_deepslate_x3"
-    }
+    "W": "compressedblocks:compressed_deepslate_x3"
   },
   "result": {
     "item": "compressedblocks:compressed_deepslate_x4",

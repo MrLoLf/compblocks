@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:yellow_bed"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_yellow_bed_x1",
+    "count": 1
+  }
+}

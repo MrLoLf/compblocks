@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:breeze_rod"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_breeze_rod_x1",
+    "count": 1
+  }
+}

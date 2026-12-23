@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:granite"
-    }
+    "W": "minecraft:granite"
   },
   "result": {
     "item": "compressedblocks:compressed_granite_x1",

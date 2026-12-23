@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_polished_tuff_slab_x3"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_polished_tuff_slab_x4",
+    "count": 1
+  }
+}

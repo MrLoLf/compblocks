@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_brown_bundle_x1"
+  ],
+  "result": {
+    "item": "minecraft:brown_bundle",
+    "count": 9
+  }
+}
