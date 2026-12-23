@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "compressedblocks:block/compressed_light_gray_wool_slab_x7"
-  }
-}

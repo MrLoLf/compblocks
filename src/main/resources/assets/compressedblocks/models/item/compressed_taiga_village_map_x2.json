@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "compressedblocks:item/compressed_taiga_village_map_x2__taiga_village_map"
-  }
-}
