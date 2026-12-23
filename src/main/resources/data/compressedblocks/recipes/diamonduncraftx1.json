@@ -1,17 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_diamond_x1"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_diamond_x1"
   ],
-
-  "result":
-  {
-    "item": "minecraft:diamond_block",
+  "result": {
+    "item": "minecraft:diamond",
     "count": 9
   }
 }

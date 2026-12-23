@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_warped_wart_block_x4"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_warped_wart_block_x3",
+    "count": 9
+  }
+}

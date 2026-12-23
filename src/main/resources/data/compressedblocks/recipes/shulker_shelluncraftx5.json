@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_shulker_shell_x5"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_shulker_shell_x4",
+    "count": 9
+  }
+}

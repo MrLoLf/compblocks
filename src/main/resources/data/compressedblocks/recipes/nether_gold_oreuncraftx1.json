@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_nether_gold_ore_x1"
+  ],
+  "result": {
+    "item": "minecraft:nether_gold_ore",
+    "count": 9
+  }
+}

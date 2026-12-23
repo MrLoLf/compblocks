@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_melon_slice_x2__melon_slice"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_chest_minecart_x5__chest_minecart"
+  }
+}

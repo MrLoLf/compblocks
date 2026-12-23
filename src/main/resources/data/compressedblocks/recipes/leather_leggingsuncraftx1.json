@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_leather_leggings_x1"
+  ],
+  "result": {
+    "item": "minecraft:leather_leggings",
+    "count": 9
+  }
+}

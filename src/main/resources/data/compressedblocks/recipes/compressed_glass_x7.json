@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_glass_x6"
-    }
+    "W": "compressedblocks:compressed_glass_x6"
   },
   "result": {
     "item": "compressedblocks:compressed_glass_x7",

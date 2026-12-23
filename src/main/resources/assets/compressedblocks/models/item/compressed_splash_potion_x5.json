@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_splash_potion_x5__potion_overlay",
+    "layer1": "compressedblocks:item/compressed_splash_potion_x5__splash_potion"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_deepslate_copper_ore_x4"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_deepslate_copper_ore_x3",
+    "count": 9
+  }
+}

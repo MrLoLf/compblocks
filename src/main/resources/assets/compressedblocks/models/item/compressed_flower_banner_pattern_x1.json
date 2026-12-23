@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_flower_banner_pattern_x1__flower_banner_pattern"
+  }
+}

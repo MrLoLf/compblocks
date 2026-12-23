@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_gray_dye_x1"
+  ],
+  "result": {
+    "item": "minecraft:gray_dye",
+    "count": 9
+  }
+}

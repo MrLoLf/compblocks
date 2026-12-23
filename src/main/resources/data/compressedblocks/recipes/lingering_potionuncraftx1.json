@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_lingering_potion_x1"
+  ],
+  "result": {
+    "item": "minecraft:lingering_potion",
+    "count": 9
+  }
+}

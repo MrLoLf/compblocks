@@ -1,17 +1,6 @@
 package net.mrlolf.compressedblocks.block;
-import net.minecraft.block.*;
-
-import com.mojang.serialization.MapCodec;
-
+import net.minecraft.block.FallingBlock;
 
 public class GravityBlock extends FallingBlock {
-
-    public GravityBlock(Settings settings) {
-        super(settings);
-    }
-
-    @Override
-    protected MapCodec<? extends FallingBlock> getCodec() {
-        throw new UnsupportedOperationException("Unimplemented method 'getCodec'");
-    }
+    public GravityBlock(Settings settings) { super(settings); }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_chorus_fruit_x1"
+  ],
+  "result": {
+    "item": "minecraft:chorus_fruit",
+    "count": 9
+  }
+}

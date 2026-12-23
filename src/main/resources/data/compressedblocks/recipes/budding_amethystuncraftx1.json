@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_budding_amethyst_x1"
+  ],
+  "result": {
+    "item": "minecraft:budding_amethyst",
+    "count": 9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_torchflower_seeds_x4"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_torchflower_seeds_x3",
+    "count": 9
+  }
+}

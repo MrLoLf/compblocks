@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_wither_skeleton_spawn_egg_x4"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_wither_skeleton_spawn_egg_x5",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld_rod",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_carrot_on_a_stick_x3__carrot_on_a_stick"
+  }
+}

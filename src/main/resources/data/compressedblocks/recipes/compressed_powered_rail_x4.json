@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_powered_rail_x3"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_powered_rail_x4",
+    "count": 1
+  }
+}

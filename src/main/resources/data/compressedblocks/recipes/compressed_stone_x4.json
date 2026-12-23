@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_stone_x3"
-    }
+    "W": "compressedblocks:compressed_stone_x3"
   },
   "result": {
     "item": "compressedblocks:compressed_stone_x4",

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:jungle_stairs"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_jungle_stairs_x1",
+    "count": 1
+  }
+}

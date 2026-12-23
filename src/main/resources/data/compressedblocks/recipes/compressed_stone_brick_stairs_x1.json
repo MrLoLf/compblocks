@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:stone_brick_stairs"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_stone_brick_stairs_x1",
+    "count": 1
+  }
+}

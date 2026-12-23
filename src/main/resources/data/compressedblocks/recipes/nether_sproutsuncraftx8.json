@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_nether_sprouts_x8"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_nether_sprouts_x7",
+    "count": 9
+  }
+}

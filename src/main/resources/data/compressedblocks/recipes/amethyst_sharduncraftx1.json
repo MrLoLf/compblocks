@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_amethyst_shard_x1"
+  ],
+  "result": {
+    "item": "minecraft:amethyst_shard",
+    "count": 9
+  }
+}

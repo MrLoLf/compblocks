@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_gravel_x2"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_gravel_x2"
   ],
-
-  "result":
-  {
+  "result": {
     "item": "compressedblocks:compressed_gravel_x1",
     "count": 9
   }

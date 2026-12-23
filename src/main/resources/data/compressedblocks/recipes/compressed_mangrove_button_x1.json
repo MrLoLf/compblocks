@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:mangrove_button"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_mangrove_button_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_birch_boat_x7"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_birch_boat_x8",
+    "count": 1
+  }
+}

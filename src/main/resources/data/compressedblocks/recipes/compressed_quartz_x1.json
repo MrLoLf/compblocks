@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:quartz_blocks"
-    }
+    "W": "minecraft:quartz"
   },
   "result": {
     "item": "compressedblocks:compressed_quartz_x1",

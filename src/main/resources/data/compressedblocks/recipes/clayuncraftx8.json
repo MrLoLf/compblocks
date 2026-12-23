@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_clay_x8"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_clay_x8"
   ],
-
-  "result":
-  {
+  "result": {
     "item": "compressedblocks:compressed_clay_x7",
     "count": 9
   }

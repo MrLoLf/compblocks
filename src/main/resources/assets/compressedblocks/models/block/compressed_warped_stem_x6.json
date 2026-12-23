@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "compressedblocks:block/compressed_warped_stem_x6",
+    "side": "compressedblocks:block/compressed_warped_stem_x6"
+  }
+}
