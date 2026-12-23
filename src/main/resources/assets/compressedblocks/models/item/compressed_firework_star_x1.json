@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_firework_star_x1__firework_star",
+    "layer1": "compressedblocks:item/compressed_firework_star_x1__firework_star_overlay"
+  }
+}

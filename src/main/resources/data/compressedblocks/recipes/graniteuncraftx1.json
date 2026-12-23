@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_granite_x1"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_granite_x1"
   ],
-
-  "result":
-  {
+  "result": {
     "item": "minecraft:granite",
     "count": 9
   }

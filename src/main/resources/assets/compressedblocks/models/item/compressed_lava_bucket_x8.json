@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_lava_bucket_x8__lava_bucket"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_stripped_dark_oak_log_x1"
+  ],
+  "result": {
+    "item": "minecraft:stripped_dark_oak_log",
+    "count": 9
+  }
+}

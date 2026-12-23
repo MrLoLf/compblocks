@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_cobblestone_x6"
-    }
+    "W": "compressedblocks:compressed_cobblestone_x6"
   },
   "result": {
     "item": "compressedblocks:compressed_cobblestone_x7",

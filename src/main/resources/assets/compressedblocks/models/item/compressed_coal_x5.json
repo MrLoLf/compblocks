@@ -1,3 +1,6 @@
 {
-  "parent": "compressedblocks:block/compressed_coal_x5"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_coal_x5__coal"
+  }
 }

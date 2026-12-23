@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:bamboo_fence"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_bamboo_fence_x1",
+    "count": 1
+  }
+}

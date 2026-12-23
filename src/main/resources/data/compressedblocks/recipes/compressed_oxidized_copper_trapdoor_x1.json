@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:oxidized_copper_trapdoor"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_oxidized_copper_trapdoor_x1",
+    "count": 1
+  }
+}

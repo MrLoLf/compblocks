@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_disc_fragment_5_x8__disc_fragment_5"
+  }
+}

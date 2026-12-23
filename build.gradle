@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version '1.5-SNAPSHOT'
+	id 'fabric-loom' version '1.6-SNAPSHOT'
 	id 'maven-publish'
 }
 
@@ -70,3 +70,4 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+tasks.withType(Zip).configureEach { it.zip64 = true }

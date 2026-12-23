@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_azure_bluet_x1"
+  ],
+  "result": {
+    "item": "minecraft:azure_bluet",
+    "count": 9
+  }
+}

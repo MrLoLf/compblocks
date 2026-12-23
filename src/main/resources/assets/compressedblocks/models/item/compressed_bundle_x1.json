@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_bundle_x1__bundle"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "filled": 1e-07
+      },
+      "model": "item/bundle_filled"
+    }
+  ]
+}

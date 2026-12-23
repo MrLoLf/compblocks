@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:end_stones"
-    }
+    "W": "minecraft:end_stone"
   },
   "result": {
     "item": "compressedblocks:compressed_end_stone_x1",

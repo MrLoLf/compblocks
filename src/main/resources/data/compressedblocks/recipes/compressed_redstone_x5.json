@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_redstone_x4"
-    }
+    "W": "compressedblocks:compressed_redstone_x4"
   },
   "result": {
     "item": "compressedblocks:compressed_redstone_x5",

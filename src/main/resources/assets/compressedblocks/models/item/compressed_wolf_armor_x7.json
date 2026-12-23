@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_wolf_armor_x7__wolf_armor",
+    "layer1": "compressedblocks:item/compressed_wolf_armor_x7__wolf_armor_overlay"
+  }
+}

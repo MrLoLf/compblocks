@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_creeper_banner_pattern_x8__creeper_banner_pattern"
+  }
+}

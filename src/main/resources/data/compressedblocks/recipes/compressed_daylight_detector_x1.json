@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:daylight_detector"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_daylight_detector_x1",
+    "count": 1
+  }
+}

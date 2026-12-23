@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_sheaf_pottery_sherd_x5"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_sheaf_pottery_sherd_x6",
+    "count": 1
+  }
+}

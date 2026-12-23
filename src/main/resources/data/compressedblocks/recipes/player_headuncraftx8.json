@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_player_head_x8"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_player_head_x7",
+    "count": 9
+  }
+}

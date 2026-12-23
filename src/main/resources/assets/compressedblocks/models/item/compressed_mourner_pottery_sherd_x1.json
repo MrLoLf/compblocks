@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_mourner_pottery_sherd_x1__mourner_pottery_sherd"
+  }
+}

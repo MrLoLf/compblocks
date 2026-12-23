@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "compressedblocks:block/compressed_stripped_acacia_wood_x8",
+    "side": "compressedblocks:block/compressed_stripped_acacia_wood_x8"
+  }
+}

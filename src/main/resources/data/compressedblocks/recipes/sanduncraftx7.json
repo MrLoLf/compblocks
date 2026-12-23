@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_sand_x7"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_sand_x7"
   ],
-
-  "result":
-  {
+  "result": {
     "item": "compressedblocks:compressed_sand_x6",
     "count": 9
   }

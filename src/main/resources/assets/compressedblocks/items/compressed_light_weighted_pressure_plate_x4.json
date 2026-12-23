@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "compressedblocks:block/compressed_light_weighted_pressure_plate_x4"
+  }
+}

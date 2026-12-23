@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_cooked_salmon_x5"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_cooked_salmon_x4",
+    "count": 9
+  }
+}

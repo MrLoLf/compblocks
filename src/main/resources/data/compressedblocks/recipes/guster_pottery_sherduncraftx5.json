@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_guster_pottery_sherd_x5"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_guster_pottery_sherd_x4",
+    "count": 9
+  }
+}

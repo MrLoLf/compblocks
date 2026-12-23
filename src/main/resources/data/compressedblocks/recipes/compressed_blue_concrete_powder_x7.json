@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_blue_concrete_powder_x6"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_blue_concrete_powder_x7",
+    "count": 1
+  }
+}

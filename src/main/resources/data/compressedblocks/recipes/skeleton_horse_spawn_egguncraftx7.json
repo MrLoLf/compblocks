@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_skeleton_horse_spawn_egg_x7"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_skeleton_horse_spawn_egg_x6",
+    "count": 9
+  }
+}
