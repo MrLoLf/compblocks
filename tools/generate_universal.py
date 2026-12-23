@@ -111,10 +111,6 @@ def pick_item_texture(merged):
             return p
     return None
 
-def is_glass_base(base):
-    return base in ("glass", "tinted_glass", "glass_pane") \
-        or base.endswith("_stained_glass") or base.endswith("_stained_glass_pane")
-
 def darkened(src_path, dest_path, tier, opaque=False):
     im = Image.open(jar.open(src_path)).convert("RGBA")
     f = BRIGHTNESS[tier]
@@ -229,7 +225,7 @@ for base in block_ids:
     allowed_blocks.append(base)
     for t in TIERS:
         dest = ASSETS / f"textures/block/compressed_{base}_x{t}.png"
-        darkened(tex, dest, t, opaque=is_glass_base(base))
+        darkened(tex, dest, t)
         if pillar:
             model = {"parent": "minecraft:block/cube_column",
                      "textures": {"end": f"compressedblocks:block/compressed_{base}_x{t}",

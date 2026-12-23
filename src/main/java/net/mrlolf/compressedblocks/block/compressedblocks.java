@@ -98,7 +98,12 @@ public class compressedblocks {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
                 .setId(blockKey(compressedName(source, tier)))
                 .strength(HARDNESS[tier - 1], RESISTANCE[tier - 1])
-                .requiresCorrectToolForDrops();
+                .requiresCorrectToolForDrops()
+                // Without this, faces between a transparent compressed block
+                // (glass, leaves, ...) and its neighbours are occlusion-culled,
+                // so looking through the transparent texture shows sky/caves
+                // instead of the block below's top face.
+                .noOcclusion();
         if (source.defaultMapColor() != null) {
             props.mapColor(source.defaultMapColor());
         }
