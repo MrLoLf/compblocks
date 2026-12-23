@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_light_blue_dye_x6"
+    "layer0": "compressedblocks:item/compressed_light_blue_dye_x6__light_blue_dye"
   }
 }

@@ -17,8 +17,9 @@ DATA = ROOT / "src/main/resources/data/compressedblocks"
 MC_JAR = (pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else
           pathlib.Path.home() / ".gradle/caches/fabric-loom/26.4.1/minecraft-client.jar")
 TIERS = range(1, 9)
-# Brightness relative to source texture, matching the old hand-made textures.
-BRIGHTNESS = {1: 1.00, 2: 0.84, 3: 0.63, 4: 0.48, 5: 0.37, 6: 0.29, 7: 0.22, 8: 0.16}
+# Brightness relative to source texture. Gentle enough that the source
+# pattern (e.g. oxidized copper patina) stays visible at x8.
+BRIGHTNESS = {1: 1.00, 2: 0.88, 3: 0.76, 4: 0.65, 5: 0.55, 6: 0.46, 7: 0.38, 8: 0.30}
 # Extra darkening applied only to the 1px outer frame ("layer around it").
 EDGE_DARKEN = {t: 1.0 - 0.10 * t for t in TIERS}
 
@@ -110,7 +111,11 @@ def pick_item_texture(merged):
             return p
     return None
 
-def darkened(src_path, dest_path, tier):
+def is_glass_base(base):
+    return base in ("glass", "tinted_glass", "glass_pane") \
+        or base.endswith("_stained_glass") or base.endswith("_stained_glass_pane")
+
+def darkened(src_path, dest_path, tier, opaque=False):
     im = Image.open(jar.open(src_path)).convert("RGBA")
     f = BRIGHTNESS[tier]
     px = im.load()
@@ -122,7 +127,7 @@ def darkened(src_path, dest_path, tier):
                 f2 = f * EDGE_DARKEN[tier]
             else:
                 f2 = f
-            px[x, y] = (int(r * f2), int(g * f2), int(b * f2), a)
+            px[x, y] = (int(r * f2), int(g * f2), int(b * f2), 255 if opaque else a)
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     im.save(dest_path)
 
@@ -224,7 +229,7 @@ for base in block_ids:
     allowed_blocks.append(base)
     for t in TIERS:
         dest = ASSETS / f"textures/block/compressed_{base}_x{t}.png"
-        darkened(tex, dest, t)
+        darkened(tex, dest, t, opaque=is_glass_base(base))
         if pillar:
             model = {"parent": "minecraft:block/cube_column",
                      "textures": {"end": f"compressedblocks:block/compressed_{base}_x{t}",
@@ -258,30 +263,57 @@ for base in item_ids:
         continue  # BlockItem: handled as block above
     item_def = read_json(f"assets/minecraft/items/{base}.json") or {}
     model_ref = (item_def.get("model") or {}).get("model", "") if isinstance(item_def.get("model"), dict) else ""
-    if model_ref.startswith("minecraft:item/"):
-        model_name = model_ref.split("/", 1)[1]
-    elif model_ref.startswith("minecraft:block/"):
-        tex = pick_block_texture(resolve_model("block", model_ref.split("/", 1)[1]))
-    else:
-        tex = None
-        model_name = next((c for c in (f"{base}_16", f"{base}_00", base)
-                           if jar_exists(f"assets/minecraft/models/item/{c}.json")), base)
-    if not tex and not model_ref.startswith("minecraft:block/"):
-        tex = pick_item_texture(resolve_model("item", model_name))
-    if not tex and model_ref.startswith("minecraft:block/"):
-        pass  # tex already resolved above
-    if not tex:
-        print(f"SKIP item {base}: no texture"); continue
+    if model_ref.startswith(("minecraft:item/", "minecraft:block/")):
+        kind, leaf_name = ("item" if "item/" in model_ref else "block"), model_ref.split("/", 1)[1]
+    else:  # conditional models (compass/clock): use a concrete variant model
+        leaf_name = next((c for c in (f"{base}_16", f"{base}_00", base)
+                          if jar_exists(f"assets/minecraft/models/item/{c}.json")), None)
+        kind = "item" if leaf_name else None
+    leaf_model = read_json(f"assets/minecraft/models/{kind}/{leaf_name}.json") if kind else None
+    if not leaf_model or not leaf_model.get("textures"):
+        tex = pick_item_texture(resolve_model("item", leaf_name)) if leaf_name else None
+        if not tex:
+            print(f"SKIP item {base}: no model/texture"); continue
+        allowed_items.append(base)
+        for t in TIERS:
+            dest = ASSETS / f"textures/item/compressed_{base}_x{t}.png"
+            darkened(tex, dest, t)
+            write(ASSETS / f"models/item/compressed_{base}_x{t}.json",
+                  {"parent": "minecraft:item/generated",
+                   "textures": {"layer0": f"compressedblocks:item/compressed_{base}_x{t}"}})
+            item_entry = {"model": {"type": "minecraft:model",
+                                    "model": f"compressedblocks:item/compressed_{base}_x{t}"}}
+            if item_def.get("tints"):
+                item_entry["tints"] = item_def["tints"]
+            write(ASSETS / f"items/compressed_{base}_x{t}.json", item_entry)
+            name = en_us.get(f"item.minecraft.{base}", base.replace("_", " ").title())
+            new_lang[f"item.compressedblocks.compressed_{base}_x{t}"] = f"{t}x Compressed {name}"
+        gen_compress_recipes(base)
+        continue
+    # Faithful copy of the vanilla model geometry (handheld, cross, custom
+    # elements, trim layers...), only the textures are darkened.
+    merged = resolve_model(kind, leaf_name)
     allowed_items.append(base)
     for t in TIERS:
-        dest = ASSETS / f"textures/item/compressed_{base}_x{t}.png"
-        darkened(tex, dest, t)
-        write(ASSETS / f"models/item/compressed_{base}_x{t}.json",
-              {"parent": "minecraft:item/generated",
-               "textures": {"layer0": f"compressedblocks:item/compressed_{base}_x{t}"}})
-        write(ASSETS / f"items/compressed_{base}_x{t}.json",
-              {"model": {"type": "minecraft:model",
-                         "model": f"compressedblocks:item/compressed_{base}_x{t}"}})
+        new_model = json.loads(json.dumps(leaf_model))
+        for key, val in list(new_model.get("textures", {}).items()):
+            src_file = resolve_texture(val if isinstance(val, str) else (val or {}).get("sprite"), merged)
+            if not src_file or not jar_exists(src_file):
+                continue
+            tex_base = pathlib.Path(src_file).name[:-4]
+            dest = ASSETS / f"textures/item/compressed_{base}_x{t}__{tex_base}.png"
+            darkened(src_file, dest, t)
+            replacement = f"compressedblocks:item/compressed_{base}_x{t}__{tex_base}"
+            if isinstance(val, dict):
+                new_model["textures"][key]["sprite"] = replacement
+            else:
+                new_model["textures"][key] = replacement
+        write(ASSETS / f"models/item/compressed_{base}_x{t}.json", new_model)
+        item_entry = {"model": {"type": "minecraft:model",
+                                "model": f"compressedblocks:item/compressed_{base}_x{t}"}}
+        if item_def.get("tints"):
+            item_entry["tints"] = item_def["tints"]
+        write(ASSETS / f"items/compressed_{base}_x{t}.json", item_entry)
         name = en_us.get(f"item.minecraft.{base}", base.replace("_", " ").title())
         new_lang[f"item.compressedblocks.compressed_{base}_x{t}"] = f"{t}x Compressed {name}"
     gen_compress_recipes(base)

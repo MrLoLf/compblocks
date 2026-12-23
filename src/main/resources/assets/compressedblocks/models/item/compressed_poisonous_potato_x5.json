@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_poisonous_potato_x5"
+    "layer0": "compressedblocks:item/compressed_poisonous_potato_x5__poisonous_potato"
   }
 }

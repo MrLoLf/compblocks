@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_golden_sword_x8"
+    "layer0": "compressedblocks:item/compressed_golden_sword_x8__golden_sword"
   }
 }

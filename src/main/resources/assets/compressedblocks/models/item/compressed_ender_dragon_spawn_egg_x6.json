@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_ender_dragon_spawn_egg_x6"
+    "layer0": "compressedblocks:item/compressed_ender_dragon_spawn_egg_x6__ender_dragon_spawn_egg"
   }
 }

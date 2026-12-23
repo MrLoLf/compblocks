@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_netherite_boots_x3"
+    "layer0": "compressedblocks:item/compressed_netherite_boots_x3__netherite_boots"
   }
 }

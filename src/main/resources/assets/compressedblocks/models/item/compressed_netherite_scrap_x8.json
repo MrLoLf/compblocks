@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_netherite_scrap_x8"
+    "layer0": "compressedblocks:item/compressed_netherite_scrap_x8__netherite_scrap"
   }
 }

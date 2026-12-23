@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_beef_x5"
+    "layer0": "compressedblocks:item/compressed_beef_x5__beef"
   }
 }

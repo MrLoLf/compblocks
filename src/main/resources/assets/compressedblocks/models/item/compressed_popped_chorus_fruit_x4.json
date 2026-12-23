@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_popped_chorus_fruit_x4"
+    "layer0": "compressedblocks:item/compressed_popped_chorus_fruit_x4__popped_chorus_fruit"
   }
 }

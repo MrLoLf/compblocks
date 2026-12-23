@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_plenty_pottery_sherd_x8"
+    "layer0": "compressedblocks:item/compressed_plenty_pottery_sherd_x8__plenty_pottery_sherd"
   }
 }

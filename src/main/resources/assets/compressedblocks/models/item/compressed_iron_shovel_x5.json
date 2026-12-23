@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_iron_shovel_x5"
+    "layer0": "compressedblocks:item/compressed_iron_shovel_x5__iron_shovel"
   }
 }

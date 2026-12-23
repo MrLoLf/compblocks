@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_spectral_arrow_x2"
+    "layer0": "compressedblocks:item/compressed_spectral_arrow_x2__spectral_arrow"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_leather_horse_armor_x6"
+    "layer0": "compressedblocks:item/compressed_leather_horse_armor_x6__leather_horse_armor",
+    "layer1": "compressedblocks:item/compressed_leather_horse_armor_x6__leather_horse_armor_overlay"
   }
 }

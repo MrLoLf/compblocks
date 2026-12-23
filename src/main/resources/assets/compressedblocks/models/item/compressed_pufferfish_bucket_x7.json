@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_pufferfish_bucket_x7"
+    "layer0": "compressedblocks:item/compressed_pufferfish_bucket_x7__pufferfish_bucket"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_yellow_bundle_x7"
+    "layer0": "compressedblocks:item/compressed_yellow_bundle_x7__yellow_bundle"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_poplar_boat_x2"
+    "layer0": "compressedblocks:item/compressed_poplar_boat_x2__poplar_boat"
   }
 }

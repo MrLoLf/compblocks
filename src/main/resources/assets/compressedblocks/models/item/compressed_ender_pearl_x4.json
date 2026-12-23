@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_ender_pearl_x4"
+    "layer0": "compressedblocks:item/compressed_ender_pearl_x4__ender_pearl"
   }
 }

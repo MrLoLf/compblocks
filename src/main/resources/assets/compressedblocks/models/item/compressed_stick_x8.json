@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_stick_x8"
+    "layer0": "compressedblocks:item/compressed_stick_x8__stick"
   }
 }

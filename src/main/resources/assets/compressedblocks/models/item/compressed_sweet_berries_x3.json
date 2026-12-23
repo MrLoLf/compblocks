@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_sweet_berries_x3"
+    "layer0": "compressedblocks:item/compressed_sweet_berries_x3__sweet_berries"
   }
 }

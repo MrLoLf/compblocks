@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_mushroom_stew_x6"
+    "layer0": "compressedblocks:item/compressed_mushroom_stew_x6__mushroom_stew"
   }
 }

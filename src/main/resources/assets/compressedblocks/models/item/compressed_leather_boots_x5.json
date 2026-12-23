@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_leather_boots_x5"
+    "layer0": "compressedblocks:item/compressed_leather_boots_x5__leather_boots",
+    "layer1": "compressedblocks:item/compressed_leather_boots_x5__leather_boots_overlay"
   }
 }

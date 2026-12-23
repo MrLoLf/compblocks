@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_spruce_chest_boat_x2"
+    "layer0": "compressedblocks:item/compressed_spruce_chest_boat_x2__spruce_chest_boat"
   }
 }

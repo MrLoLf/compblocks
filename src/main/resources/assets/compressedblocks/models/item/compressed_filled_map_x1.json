@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_filled_map_x1"
+    "layer0": "compressedblocks:item/compressed_filled_map_x1__filled_map"
   }
 }

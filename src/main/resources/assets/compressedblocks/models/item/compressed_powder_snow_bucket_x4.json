@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_powder_snow_bucket_x4"
+    "layer0": "compressedblocks:item/compressed_powder_snow_bucket_x4__powder_snow_bucket"
   }
 }

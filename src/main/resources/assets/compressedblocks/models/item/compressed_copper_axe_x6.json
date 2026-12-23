@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_copper_axe_x6"
+    "layer0": "compressedblocks:item/compressed_copper_axe_x6__copper_axe"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_trader_llama_spawn_egg_x8"
+    "layer0": "compressedblocks:item/compressed_trader_llama_spawn_egg_x8__trader_llama_spawn_egg"
   }
 }

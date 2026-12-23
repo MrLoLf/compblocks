@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_writable_book_x3"
+    "layer0": "compressedblocks:item/compressed_writable_book_x3__writable_book"
   }
 }

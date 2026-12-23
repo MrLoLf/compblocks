@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_copper_nautilus_armor_x5"
+    "layer0": "compressedblocks:item/compressed_copper_nautilus_armor_x5__copper_nautilus_armor"
   }
 }

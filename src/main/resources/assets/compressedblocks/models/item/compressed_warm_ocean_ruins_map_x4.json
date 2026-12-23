@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_warm_ocean_ruins_map_x4"
+    "layer0": "compressedblocks:item/compressed_warm_ocean_ruins_map_x4__warm_ocean_ruins_map"
   }
 }

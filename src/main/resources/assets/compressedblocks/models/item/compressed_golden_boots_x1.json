@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_golden_boots_x1"
+    "layer0": "compressedblocks:item/compressed_golden_boots_x1__golden_boots"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_flow_banner_pattern_x5"
+    "layer0": "compressedblocks:item/compressed_flow_banner_pattern_x5__flow_banner_pattern"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_flint_and_steel_x7"
+    "layer0": "compressedblocks:item/compressed_flint_and_steel_x7__flint_and_steel"
   }
 }

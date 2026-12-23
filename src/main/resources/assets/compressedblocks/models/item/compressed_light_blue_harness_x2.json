@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_light_blue_harness_x2"
+    "layer0": "compressedblocks:item/compressed_light_blue_harness_x2__light_blue_harness"
   }
 }

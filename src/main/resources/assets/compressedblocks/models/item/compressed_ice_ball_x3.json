@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_ice_ball_x3"
+    "layer0": "compressedblocks:item/compressed_ice_ball_x3__ice_ball"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_wooden_hoe_x2"
+    "layer0": "compressedblocks:item/compressed_wooden_hoe_x2__wooden_hoe"
   }
 }

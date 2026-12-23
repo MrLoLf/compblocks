@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_horse_spawn_egg_x1"
+    "layer0": "compressedblocks:item/compressed_horse_spawn_egg_x1__horse_spawn_egg"
   }
 }

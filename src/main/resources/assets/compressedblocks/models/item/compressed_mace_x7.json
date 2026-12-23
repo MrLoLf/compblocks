@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld_mace",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_mace_x7"
+    "layer0": "compressedblocks:item/compressed_mace_x7__mace"
   }
 }

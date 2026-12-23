@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_buried_ancient_city_map_x1"
+    "layer0": "compressedblocks:item/compressed_buried_ancient_city_map_x1__buried_ancient_city_map"
   }
 }

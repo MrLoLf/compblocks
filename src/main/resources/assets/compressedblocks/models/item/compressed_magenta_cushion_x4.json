@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_magenta_cushion_x4"
+    "layer0": "compressedblocks:item/compressed_magenta_cushion_x4__magenta_cushion"
   }
 }

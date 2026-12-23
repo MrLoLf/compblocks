@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_saddle_x4"
+    "layer0": "compressedblocks:item/compressed_saddle_x4__saddle"
   }
 }

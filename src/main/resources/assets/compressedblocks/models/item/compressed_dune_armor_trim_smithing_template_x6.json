@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_dune_armor_trim_smithing_template_x6"
+    "layer0": "compressedblocks:item/compressed_dune_armor_trim_smithing_template_x6__dune_armor_trim_smithing_template"
   }
 }

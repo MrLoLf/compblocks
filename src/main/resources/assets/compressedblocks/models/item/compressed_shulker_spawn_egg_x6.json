@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_shulker_spawn_egg_x6"
+    "layer0": "compressedblocks:item/compressed_shulker_spawn_egg_x6__shulker_spawn_egg"
   }
 }

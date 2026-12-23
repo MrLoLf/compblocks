@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_recovery_compass_x1"
+    "layer0": "compressedblocks:item/compressed_recovery_compass_x1__recovery_compass_16"
   }
 }

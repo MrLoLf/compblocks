@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_tnt_minecart_x7"
+    "layer0": "compressedblocks:item/compressed_tnt_minecart_x7__tnt_minecart"
   }
 }

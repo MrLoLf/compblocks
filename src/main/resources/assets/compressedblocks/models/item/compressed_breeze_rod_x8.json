@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_breeze_rod_x8"
+    "layer0": "compressedblocks:item/compressed_breeze_rod_x8__breeze_rod"
   }
 }

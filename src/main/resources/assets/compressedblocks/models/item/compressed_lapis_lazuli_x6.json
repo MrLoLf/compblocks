@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_lapis_lazuli_x6"
+    "layer0": "compressedblocks:item/compressed_lapis_lazuli_x6__lapis_lazuli"
   }
 }

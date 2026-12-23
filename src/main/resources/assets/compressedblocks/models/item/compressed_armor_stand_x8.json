@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_armor_stand_x8"
+    "layer0": "compressedblocks:item/compressed_armor_stand_x8__armor_stand"
   }
 }

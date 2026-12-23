@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_iron_spear_x3"
+    "layer0": "compressedblocks:item/compressed_iron_spear_x3__iron_spear"
   }
 }

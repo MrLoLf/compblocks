@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_copper_shovel_x7"
+    "layer0": "compressedblocks:item/compressed_copper_shovel_x7__copper_shovel"
   }
 }

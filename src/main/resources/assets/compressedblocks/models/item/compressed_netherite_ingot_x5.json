@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_netherite_ingot_x5"
+    "layer0": "compressedblocks:item/compressed_netherite_ingot_x5__netherite_ingot"
   }
 }

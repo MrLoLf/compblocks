@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_buried_treasure_map_x5"
+    "layer0": "compressedblocks:item/compressed_buried_treasure_map_x5__buried_treasure_map"
   }
 }

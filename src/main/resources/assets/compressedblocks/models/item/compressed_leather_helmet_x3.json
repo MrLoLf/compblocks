@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_leather_helmet_x3"
+    "layer0": "compressedblocks:item/compressed_leather_helmet_x3__leather_helmet",
+    "layer1": "compressedblocks:item/compressed_leather_helmet_x3__leather_helmet_overlay"
   }
 }

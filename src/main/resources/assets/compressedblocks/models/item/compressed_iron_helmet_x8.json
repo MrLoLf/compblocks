@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_iron_helmet_x8"
+    "layer0": "compressedblocks:item/compressed_iron_helmet_x8__iron_helmet"
   }
 }

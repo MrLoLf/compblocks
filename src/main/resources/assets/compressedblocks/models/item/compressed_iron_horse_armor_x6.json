@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_iron_horse_armor_x6"
+    "layer0": "compressedblocks:item/compressed_iron_horse_armor_x6__iron_horse_armor"
   }
 }

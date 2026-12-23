@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_firework_star_x8"
+    "layer0": "compressedblocks:item/compressed_firework_star_x8__firework_star",
+    "layer1": "compressedblocks:item/compressed_firework_star_x8__firework_star_overlay"
   }
 }

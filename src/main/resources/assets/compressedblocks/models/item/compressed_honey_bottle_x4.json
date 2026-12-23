@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_honey_bottle_x4"
+    "layer0": "compressedblocks:item/compressed_honey_bottle_x4__honey_bottle"
   }
 }

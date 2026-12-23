@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_light_gray_bundle_x5"
+    "layer0": "compressedblocks:item/compressed_light_gray_bundle_x5__light_gray_bundle"
   }
 }

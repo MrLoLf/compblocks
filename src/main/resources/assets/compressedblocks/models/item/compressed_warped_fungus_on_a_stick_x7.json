@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld_rod",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_warped_fungus_on_a_stick_x7"
+    "layer0": "compressedblocks:item/compressed_warped_fungus_on_a_stick_x7__warped_fungus_on_a_stick"
   }
 }

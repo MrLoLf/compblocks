@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_abandoned_camp_map_x4"
+    "layer0": "compressedblocks:item/compressed_abandoned_camp_map_x4__abandoned_camp_map"
   }
 }

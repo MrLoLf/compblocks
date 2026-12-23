@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_guardian_spawn_egg_x5"
+    "layer0": "compressedblocks:item/compressed_guardian_spawn_egg_x5__guardian_spawn_egg"
   }
 }

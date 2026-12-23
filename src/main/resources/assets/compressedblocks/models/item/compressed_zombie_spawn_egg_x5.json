@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_zombie_spawn_egg_x5"
+    "layer0": "compressedblocks:item/compressed_zombie_spawn_egg_x5__zombie_spawn_egg"
   }
 }

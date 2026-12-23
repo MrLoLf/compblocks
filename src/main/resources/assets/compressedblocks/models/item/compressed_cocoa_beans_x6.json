@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_cocoa_beans_x6"
+    "layer0": "compressedblocks:item/compressed_cocoa_beans_x6__cocoa_beans"
   }
 }

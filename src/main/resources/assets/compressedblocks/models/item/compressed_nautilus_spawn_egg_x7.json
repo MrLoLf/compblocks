@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_nautilus_spawn_egg_x7"
+    "layer0": "compressedblocks:item/compressed_nautilus_spawn_egg_x7__nautilus_spawn_egg"
   }
 }

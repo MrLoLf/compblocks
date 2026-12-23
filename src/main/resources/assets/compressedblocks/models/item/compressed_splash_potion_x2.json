@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_splash_potion_x2"
+    "layer0": "compressedblocks:item/compressed_splash_potion_x2__potion_overlay",
+    "layer1": "compressedblocks:item/compressed_splash_potion_x2__splash_potion"
   }
 }

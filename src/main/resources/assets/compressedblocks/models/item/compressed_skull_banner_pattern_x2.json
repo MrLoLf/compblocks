@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_skull_banner_pattern_x2"
+    "layer0": "compressedblocks:item/compressed_skull_banner_pattern_x2__skull_banner_pattern"
   }
 }

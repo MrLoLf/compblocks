@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_netherite_axe_x4"
+    "layer0": "compressedblocks:item/compressed_netherite_axe_x4__netherite_axe"
   }
 }

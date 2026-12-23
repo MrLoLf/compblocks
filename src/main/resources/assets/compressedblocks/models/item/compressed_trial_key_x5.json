@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "compressedblocks:item/compressed_trial_key_x5"
+    "layer0": "compressedblocks:item/compressed_trial_key_x5__trial_key"
   }
 }
