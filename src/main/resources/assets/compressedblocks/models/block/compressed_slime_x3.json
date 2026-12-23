@@ -1,6 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "compressedblocks:block/compressed_slime_x3"
-  }
-}

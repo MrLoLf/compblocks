@@ -1,20 +1,7 @@
 {
   "variants": {
-    "": [
-      {
-        "model": "compressedblocks:block/compressed_stone_x1"
-      },
-      {
-        "model": "compressedblocks:block/compressed_stone_x1_mirrored"
-      },
-      {
-        "model": "compressedblocks:block/compressed_stone_x1",
-        "y": 180
-      },
-      {
-        "model": "compressedblocks:block/compressed_stone_x1_mirrored",
-        "y": 180
-      }
-    ]
+    "": {
+      "model": "compressedblocks:block/compressed_stone_x1"
+    }
   }
 }

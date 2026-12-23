@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_diamond_helmet_x1"
+  ],
+  "result": {
+    "item": "minecraft:diamond_helmet",
+    "count": 9
+  }
+}

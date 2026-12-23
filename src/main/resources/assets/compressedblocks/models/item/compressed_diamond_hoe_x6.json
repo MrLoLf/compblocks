@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_diamond_hoe_x6__diamond_hoe"
+  }
+}

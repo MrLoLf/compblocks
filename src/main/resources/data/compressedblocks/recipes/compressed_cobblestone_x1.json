@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:cobblestones"
-    }
+    "W": "minecraft:cobblestone"
   },
   "result": {
     "item": "compressedblocks:compressed_cobblestone_x1",

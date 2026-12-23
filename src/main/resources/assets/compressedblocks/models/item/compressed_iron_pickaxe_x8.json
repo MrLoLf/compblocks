@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_iron_pickaxe_x8__iron_pickaxe"
+  }
+}

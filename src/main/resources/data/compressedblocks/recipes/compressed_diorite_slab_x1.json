@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:diorite_slab"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_diorite_slab_x1",
+    "count": 1
+  }
+}

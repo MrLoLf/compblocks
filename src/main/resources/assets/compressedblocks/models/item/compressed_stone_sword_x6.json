@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_stone_sword_x6__stone_sword"
+  }
+}

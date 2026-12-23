@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_chiseled_nether_bricks_x2"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_chiseled_nether_bricks_x3",
+    "count": 1
+  }
+}

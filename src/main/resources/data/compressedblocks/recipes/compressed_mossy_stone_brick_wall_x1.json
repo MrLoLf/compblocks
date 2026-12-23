@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:mossy_stone_brick_wall"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_mossy_stone_brick_wall_x1",
+    "count": 1
+  }
+}

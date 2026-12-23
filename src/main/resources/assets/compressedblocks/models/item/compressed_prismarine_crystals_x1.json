@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_prismarine_crystals_x1__prismarine_crystals"
+  }
+}

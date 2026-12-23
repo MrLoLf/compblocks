@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_diamond_ore_x1"
+  ],
+  "result": {
+    "item": "minecraft:diamond_ore",
+    "count": 9
+  }
+}

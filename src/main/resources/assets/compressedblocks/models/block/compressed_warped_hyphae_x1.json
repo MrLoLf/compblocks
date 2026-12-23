@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "compressedblocks:block/compressed_warped_hyphae_x1",
+    "side": "compressedblocks:block/compressed_warped_hyphae_x1"
+  }
+}

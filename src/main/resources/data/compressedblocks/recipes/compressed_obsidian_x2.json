@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_obsidian_x1"
-    }
+    "W": "compressedblocks:compressed_obsidian_x1"
   },
   "result": {
     "item": "compressedblocks:compressed_obsidian_x2",

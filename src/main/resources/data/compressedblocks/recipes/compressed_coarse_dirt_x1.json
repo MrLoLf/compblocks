@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:coarse_dirt"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_coarse_dirt_x1",
+    "count": 1
+  }
+}

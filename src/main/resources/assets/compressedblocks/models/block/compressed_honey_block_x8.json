@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "compressedblocks:block/compressed_honey_block_x8"
+  }
+}

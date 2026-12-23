@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_coal_x4"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_coal_x4"
   ],
-
-  "result":
-  {
+  "result": {
     "item": "compressedblocks:compressed_coal_x3",
     "count": 9
   }

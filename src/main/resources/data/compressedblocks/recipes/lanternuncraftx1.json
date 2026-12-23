@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_lantern_x1"
+  ],
+  "result": {
+    "item": "minecraft:lantern",
+    "count": 9
+  }
+}

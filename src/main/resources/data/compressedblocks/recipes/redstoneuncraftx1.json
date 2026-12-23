@@ -1,17 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_redstone_x1"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_redstone_x1"
   ],
-
-  "result":
-  {
-    "item": "minecraft:redstone_block",
+  "result": {
+    "item": "minecraft:redstone",
     "count": 9
   }
 }

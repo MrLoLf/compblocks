@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
-
-  "ingredients":
-  [
-
-    {
-      "tag": "c:compressed_deepslate_x1"
-    }
+  "ingredients": [
+    "compressedblocks:compressed_deepslate_x1"
   ],
-
-  "result":
-  {
+  "result": {
     "item": "minecraft:deepslate",
     "count": 9
   }
