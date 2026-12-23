@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.15.1 — Minecraft 26.3 / 26.4 / 26.4.1
+
+- Fix: `compressed_creaking_heart_x1`–`x8` and
+  `compressed_infested_deepslate_x1`–`x8` failed to load, producing 48
+  "Exception loading blockstate definition" and 16 "Missing model for
+  variant" warnings. Both source blocks have an `axis` property but do
+  not extend `RotatedPillarBlock`, so they were registered as plain
+  `Block`. They are now registered as `RotatedPillarBlock`, matching
+  their axis blockstates.
+
 ## 1.15 — Minecraft 26.3 / 26.4 / 26.4.1
 
 - Universal compression: compressed variants (x1–x8) for every vanilla

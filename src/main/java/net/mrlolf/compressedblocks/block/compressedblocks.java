@@ -10,7 +10,9 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CreakingHeartBlock;
 import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.InfestedRotatedPillarBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.mrlolf.compressedblocks.CompressedBlocks;
@@ -110,7 +112,14 @@ public class compressedblocks {
         if (source instanceof FallingBlock) {
             return new GravityBlock(props);
         }
-        if (source instanceof RotatedPillarBlock) {
+        // CreakingHeartBlock (axis + creaking_heart_state + natural) and
+        // InfestedRotatedPillarBlock (axis, via InfestedBlock) do not extend
+        // RotatedPillarBlock, but their generated blockstates use `axis`.
+        // Without this they fell through to plain Block and every axis
+        // variant failed to load.
+        if (source instanceof RotatedPillarBlock
+                || source instanceof CreakingHeartBlock
+                || source instanceof InfestedRotatedPillarBlock) {
             return new RotatedPillarBlock(props);
         }
         return new Block(props);
