@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "compressedblocks",
-  "version": "1.13",
-
+  "version": "${version}",
   "name": "Compressed Blocks",
   "description": "Adds compressed versions of various blocks",
   "authors": [
@@ -11,23 +10,18 @@
   "contact": {
     "sources": "https://github.com/MrLoLf/compblocks"
   },
-
   "license": "MIT",
   "icon": "assets/compressedblocks/icon.png",
-
   "environment": "*",
   "entrypoints": {
     "main": [
       "net.mrlolf.compressedblocks.CompressedBlocks"
-    ],
-    "client": [
-      "net.mrlolf.compressedblocks.ClientCompressedBlocks"
     ]
   },
   "depends": {
     "fabricloader": ">=0.14.11",
     "fabric": "*",
-    "minecraft": "1.17.x",
+    "minecraft": "~1.17",
     "java": ">=16"
   }
 }

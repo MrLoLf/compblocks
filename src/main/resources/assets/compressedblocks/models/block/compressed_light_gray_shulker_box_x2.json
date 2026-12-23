@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "compressedblocks:block/compressed_light_gray_shulker_box_x2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:yellow_stained_glass"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_yellow_stained_glass_x1",
+    "count": 1
+  }
+}

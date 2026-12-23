@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_netherrack_x7"
-    }
+    "W": "compressedblocks:compressed_netherrack_x7"
   },
   "result": {
     "item": "compressedblocks:compressed_netherrack_x8",

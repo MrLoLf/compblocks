@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_crimson_door_x1"
+  ],
+  "result": {
+    "item": "minecraft:crimson_door",
+    "count": 9
+  }
+}

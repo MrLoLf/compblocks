@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:lightning_rod"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_lightning_rod_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_stone_brick_wall_x1"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_stone_brick_wall_x2",
+    "count": 1
+  }
+}

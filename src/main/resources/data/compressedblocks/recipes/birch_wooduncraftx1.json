@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_birch_wood_x1"
+  ],
+  "result": {
+    "item": "minecraft:birch_wood",
+    "count": 9
+  }
+}

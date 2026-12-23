@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_cornflower_x4"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_cornflower_x3",
+    "count": 9
+  }
+}

@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_end_stone_x4"
-    }
+    "W": "compressedblocks:compressed_end_stone_x4"
   },
   "result": {
     "item": "compressedblocks:compressed_end_stone_x5",

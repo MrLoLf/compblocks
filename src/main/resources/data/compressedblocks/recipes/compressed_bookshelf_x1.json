@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:bookshelf"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_bookshelf_x1",
+    "count": 1
+  }
+}

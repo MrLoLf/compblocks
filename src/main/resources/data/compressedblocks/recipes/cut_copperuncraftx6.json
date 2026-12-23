@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_cut_copper_x6"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_cut_copper_x5",
+    "count": 9
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "compressedblocks:block/compressed_flowering_azalea_leaves_x7"
+  }
+}

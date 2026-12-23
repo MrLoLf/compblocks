@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_gravel_x5"
-    }
+    "W": "compressedblocks:compressed_gravel_x5"
   },
   "result": {
     "item": "compressedblocks:compressed_gravel_x6",

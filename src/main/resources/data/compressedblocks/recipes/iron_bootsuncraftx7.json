@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_iron_boots_x7"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_iron_boots_x6",
+    "count": 9
+  }
+}

@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft:block/deepslate_top",
+    "end": "compressedblocks:block/compressed_deepslate_x3",
     "side": "compressedblocks:block/compressed_deepslate_x3"
   }
 }

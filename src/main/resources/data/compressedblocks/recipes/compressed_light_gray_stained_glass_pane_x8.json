@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_light_gray_stained_glass_pane_x7"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_light_gray_stained_glass_pane_x8",
+    "count": 1
+  }
+}

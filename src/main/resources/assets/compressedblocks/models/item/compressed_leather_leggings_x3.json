@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_leather_leggings_x3__leather_leggings",
+    "layer1": "compressedblocks:item/compressed_leather_leggings_x3__leather_leggings_overlay"
+  }
+}

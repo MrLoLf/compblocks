@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:diamond_ore"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_diamond_ore_x1",
+    "count": 1
+  }
+}

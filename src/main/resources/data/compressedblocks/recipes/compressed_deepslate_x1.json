@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:deepslate"
-    }
+    "W": "minecraft:deepslate"
   },
   "result": {
     "item": "compressedblocks:compressed_deepslate_x1",

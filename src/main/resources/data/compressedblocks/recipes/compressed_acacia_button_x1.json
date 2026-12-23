@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:acacia_button"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_acacia_button_x1",
+    "count": 1
+  }
+}

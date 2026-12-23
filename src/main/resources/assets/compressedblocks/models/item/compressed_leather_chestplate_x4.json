@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_leather_chestplate_x4__leather_chestplate",
+    "layer1": "compressedblocks:item/compressed_leather_chestplate_x4__leather_chestplate_overlay"
+  }
+}

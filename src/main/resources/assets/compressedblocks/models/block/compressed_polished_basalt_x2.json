@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "compressedblocks:block/compressed_polished_basalt_x2",
+    "side": "compressedblocks:block/compressed_polished_basalt_x2"
+  }
+}

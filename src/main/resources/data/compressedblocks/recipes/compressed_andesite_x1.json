@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:andesite"
-    }
+    "W": "minecraft:andesite"
   },
   "result": {
     "item": "compressedblocks:compressed_andesite_x1",
