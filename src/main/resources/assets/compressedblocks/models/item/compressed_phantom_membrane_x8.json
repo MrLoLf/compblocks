@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_phantom_membrane_x8__phantom_membrane"
+  }
+}

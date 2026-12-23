@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "compressedblocks:compressed_fishing_rod_x7"
+  ],
+  "result": {
+    "item": "compressedblocks:compressed_fishing_rod_x6",
+    "count": 9
+  }
+}

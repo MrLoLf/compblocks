@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:prismarine_crystals"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_prismarine_crystals_x1",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:disc_fragment_5"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_disc_fragment_5_x1",
+    "count": 1
+  }
+}

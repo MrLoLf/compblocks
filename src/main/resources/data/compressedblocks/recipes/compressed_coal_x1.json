@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:coal_blocks"
-    }
+    "W": "minecraft:coal"
   },
   "result": {
     "item": "compressedblocks:compressed_coal_x1",

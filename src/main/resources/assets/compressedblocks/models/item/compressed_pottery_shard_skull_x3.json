@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_pottery_shard_skull_x3__pottery_shard_skull"
+  }
+}

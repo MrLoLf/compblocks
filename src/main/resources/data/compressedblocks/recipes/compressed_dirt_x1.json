@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:dirt"
-    }
+    "W": "minecraft:dirt"
   },
   "result": {
     "item": "compressedblocks:compressed_dirt_x1",

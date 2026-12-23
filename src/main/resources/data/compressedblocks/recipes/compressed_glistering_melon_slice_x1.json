@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:glistering_melon_slice"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_glistering_melon_slice_x1",
+    "count": 1
+  }
+}

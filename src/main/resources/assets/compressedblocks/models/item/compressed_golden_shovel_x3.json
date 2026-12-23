@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_golden_shovel_x3__golden_shovel"
+  }
+}

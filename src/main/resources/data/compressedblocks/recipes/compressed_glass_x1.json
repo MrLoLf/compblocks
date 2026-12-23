@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:glass_blocks"
-    }
+    "W": "minecraft:glass"
   },
   "result": {
     "item": "compressedblocks:compressed_glass_x1",

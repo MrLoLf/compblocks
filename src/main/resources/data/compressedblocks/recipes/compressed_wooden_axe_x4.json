@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_wooden_axe_x3"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_wooden_axe_x4",
+    "count": 1
+  }
+}

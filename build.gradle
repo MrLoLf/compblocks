@@ -70,3 +70,4 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+tasks.withType(Zip).configureEach { it.zip64 = true }

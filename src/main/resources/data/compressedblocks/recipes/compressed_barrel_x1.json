@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:barrel"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_barrel_x1",
+    "count": 1
+  }
+}

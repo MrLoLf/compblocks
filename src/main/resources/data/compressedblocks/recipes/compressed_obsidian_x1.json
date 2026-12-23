@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:obsidian"
-    }
+    "W": "minecraft:obsidian"
   },
   "result": {
     "item": "compressedblocks:compressed_obsidian_x1",

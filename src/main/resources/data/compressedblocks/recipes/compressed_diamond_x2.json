@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:compressed_diamond_x1"
-    }
+    "W": "compressedblocks:compressed_diamond_x1"
   },
   "result": {
     "item": "compressedblocks:compressed_diamond_x2",

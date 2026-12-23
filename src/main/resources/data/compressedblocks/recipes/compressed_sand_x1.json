@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "tag": "c:sand"
-    }
+    "W": "minecraft:sand"
   },
   "result": {
     "item": "compressedblocks:compressed_sand_x1",

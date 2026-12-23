@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_heart_of_the_sea_x7__heart_of_the_sea"
+  }
+}

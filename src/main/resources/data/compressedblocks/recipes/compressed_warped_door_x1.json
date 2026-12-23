@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:warped_door"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_warped_door_x1",
+    "count": 1
+  }
+}

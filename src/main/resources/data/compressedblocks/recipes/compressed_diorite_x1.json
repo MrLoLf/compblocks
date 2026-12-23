@@ -6,9 +6,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:diorite"
-    }
+    "W": "minecraft:diorite"
   },
   "result": {
     "item": "compressedblocks:compressed_diorite_x1",

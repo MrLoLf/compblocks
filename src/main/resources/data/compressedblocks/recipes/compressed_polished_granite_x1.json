@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:polished_granite"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_polished_granite_x1",
+    "count": 1
+  }
+}

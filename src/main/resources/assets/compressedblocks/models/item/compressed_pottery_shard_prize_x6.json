@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_pottery_shard_prize_x6__pottery_shard_prize"
+  }
+}

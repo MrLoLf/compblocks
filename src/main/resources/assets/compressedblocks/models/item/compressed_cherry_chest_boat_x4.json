@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_cherry_chest_boat_x4__cherry_chest_boat"
+  }
+}

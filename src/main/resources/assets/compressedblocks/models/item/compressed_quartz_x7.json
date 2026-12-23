@@ -1,3 +1,6 @@
 {
-  "parent": "compressedblocks:block/compressed_quartz_x7"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "compressedblocks:item/compressed_quartz_x7__quartz"
+  }
 }

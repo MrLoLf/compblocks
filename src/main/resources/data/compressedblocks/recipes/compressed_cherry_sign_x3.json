@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_cherry_sign_x2"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_cherry_sign_x3",
+    "count": 1
+  }
+}

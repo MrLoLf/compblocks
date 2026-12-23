@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:sandstone_wall"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_sandstone_wall_x1",
+    "count": 1
+  }
+}

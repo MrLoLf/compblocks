@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "compressedblocks:compressed_dead_bubble_coral_x4"
+  },
+  "result": {
+    "item": "compressedblocks:compressed_dead_bubble_coral_x5",
+    "count": 1
+  }
+}
