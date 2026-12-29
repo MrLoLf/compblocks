@@ -1,17 +1,29 @@
 package net.mrlolf.compressedblocks;
 
-import net.fabricmc.api.ModInitializer;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.mrlolf.compressedblocks.block.compressedblocks;
-import net.mrlolf.compressedblocks.util.ModRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-public class CompressedBlocks implements ModInitializer {
+@Mod(CompressedBlocks.MOD_ID)
+public class CompressedBlocks {
     public static final String MOD_ID = "compressedblocks";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
-    @Override
-    public void onInitialize(){
+
+    public CompressedBlocks(IEventBus modBus) {
+        compressedblocks.BLOCKS.register(modBus);
+        compressedblocks.ITEMS.register(modBus);
         compressedblocks.registerBlocks();
-        ModRegistries.registerModStuffs();
+        modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
+            if (!event.getTabKey().equals(compressedblocks.CREATIVE_TAB)) {
+                return;
+            }
+            for (var holder : compressedblocks.CREATIVE_TAB_HOLDERS) {
+                event.accept(new ItemStack(holder.get()));
+            }
+        });
     }
 }
