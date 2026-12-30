@@ -100,3 +100,36 @@ resources only cover vanilla content.
   (e.g. NeoForge 20.6.x only runs on 1.20.6), so NeoForge builds are
   single-MC-version jars. Fabric builds combine MC ranges.
 - **Fabric**: combined branches cover ranges (e.g. `1.21.5-1.21.11`).
+
+## Preset datapacks
+
+`datapacks/` ships drop-in packs that disable high-tier recipes:
+`tiers-1-4` (only x1–x4), `no-high-tiers` (only x1–x6), and
+`vanilla-only` (disable non-minecraft sources). Enable via world →
+Data Packs. See `datapacks/README.md`.
+
+## KubeJS helpers
+
+`examples/kubejs/server/compressedblocks_helper.js` provides
+`removeCompressedTiers([7, 8])`, `addCompressedToTag(tag, material, tiers)`,
+and `blacklistCompressed(material)`. `compressedblocks_config.js` writes
+`config/compressedblocks_override.json`, which overrides the main config
+(creative tab / gravity / flammability / blacklist) on the next restart.
+
+## Storage tags
+
+`compressedblocks:storage` (block and item) aggregates every compressed
+variant of every source (all tiers) for storage mods / datapacks keyed
+off a single storage tag.
+
+## Modded content (build-time)
+
+To compress blocks/items from other mods, edit
+`tools/modded_allowlist.txt` (one `namespace:path` per line) and run:
+
+```
+python3 tools/generate_universal.py <minecraft-client.jar> <mod-jar>...
+```
+
+The generator supports modded content on all versions; shipped resources
+only cover vanilla content until regeneration.
