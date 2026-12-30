@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_ladder_x1",
+    "compressedblocks:compressed_ladder_x2",
+    "compressedblocks:compressed_ladder_x3",
+    "compressedblocks:compressed_ladder_x4",
+    "compressedblocks:compressed_ladder_x5",
+    "compressedblocks:compressed_ladder_x6",
+    "compressedblocks:compressed_ladder_x7",
+    "compressedblocks:compressed_ladder_x8"
+  ]
+}

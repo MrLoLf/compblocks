@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_jungle_wood_x1",
+    "compressedblocks:compressed_jungle_wood_x2",
+    "compressedblocks:compressed_jungle_wood_x3",
+    "compressedblocks:compressed_jungle_wood_x4",
+    "compressedblocks:compressed_jungle_wood_x5",
+    "compressedblocks:compressed_jungle_wood_x6",
+    "compressedblocks:compressed_jungle_wood_x7",
+    "compressedblocks:compressed_jungle_wood_x8"
+  ]
+}

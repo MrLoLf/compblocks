@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_golden_carrot_x1",
+    "compressedblocks:compressed_golden_carrot_x2",
+    "compressedblocks:compressed_golden_carrot_x3",
+    "compressedblocks:compressed_golden_carrot_x4",
+    "compressedblocks:compressed_golden_carrot_x5",
+    "compressedblocks:compressed_golden_carrot_x6",
+    "compressedblocks:compressed_golden_carrot_x7",
+    "compressedblocks:compressed_golden_carrot_x8"
+  ]
+}

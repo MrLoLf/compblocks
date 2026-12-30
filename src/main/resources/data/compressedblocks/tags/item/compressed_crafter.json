@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_crafter_x1",
+    "compressedblocks:compressed_crafter_x2",
+    "compressedblocks:compressed_crafter_x3",
+    "compressedblocks:compressed_crafter_x4",
+    "compressedblocks:compressed_crafter_x5",
+    "compressedblocks:compressed_crafter_x6",
+    "compressedblocks:compressed_crafter_x7",
+    "compressedblocks:compressed_crafter_x8"
+  ]
+}

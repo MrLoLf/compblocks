@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_iron_trapdoor_x1",
+    "compressedblocks:compressed_iron_trapdoor_x2",
+    "compressedblocks:compressed_iron_trapdoor_x3",
+    "compressedblocks:compressed_iron_trapdoor_x4",
+    "compressedblocks:compressed_iron_trapdoor_x5",
+    "compressedblocks:compressed_iron_trapdoor_x6",
+    "compressedblocks:compressed_iron_trapdoor_x7",
+    "compressedblocks:compressed_iron_trapdoor_x8"
+  ]
+}
