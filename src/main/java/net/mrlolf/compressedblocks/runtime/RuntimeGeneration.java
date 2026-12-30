@@ -289,7 +289,8 @@ public final class RuntimeGeneration {
 
     private static void genModdedBlock(ModJarAccess jars, Path root, String ns, String base) throws IOException {
         JsonObject bs = jars.readJson("assets/" + ns + "/blockstates/" + base + ".json");
-        if (bs == null || !jars.exists("assets/" + ns + "/items/" + base + ".json")) return;
+        if (bs == null || (!jars.exists("assets/" + ns + "/items/" + base + ".json")
+                && !jars.exists("assets/" + ns + "/models/item/" + base + ".json"))) return;
         boolean pillar = false;
         String modelRef = null;
         if (bs.has("variants")) {
