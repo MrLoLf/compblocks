@@ -98,7 +98,7 @@ public class compressedblocks {
                         new Item(new Item.Settings().registryKey(
                                 net.minecraft.registry.RegistryKey.of(
                                         net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "item")),
-                                        Identifier.of(MOD_ID, name)))))
+                                        Identifier.of(MOD_ID, name))))))
             if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                 CREATIVE_TAB_ITEMS.add(item);
             }
@@ -126,7 +126,7 @@ public class compressedblocks {
                 new BlockItem(block, new Item.Settings().useBlockPrefixedTranslationKey().registryKey(
                         net.minecraft.registry.RegistryKey.of(
                                 net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "item")),
-                                Identifier.of(MOD_ID, name)))));
+                                Identifier.of(MOD_ID, name))))));
         if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
             CREATIVE_TAB_ITEMS.add(item);
         }
