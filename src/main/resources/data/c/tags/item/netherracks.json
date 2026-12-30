@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "minecraft:netherrack"
+    "minecraft:netherrack",
+    "compressedblocks:compressed_netherrack_x1",
+    "compressedblocks:compressed_netherrack_x2",
+    "compressedblocks:compressed_netherrack_x3",
+    "compressedblocks:compressed_netherrack_x4",
+    "compressedblocks:compressed_netherrack_x5",
+    "compressedblocks:compressed_netherrack_x6",
+    "compressedblocks:compressed_netherrack_x7",
+    "compressedblocks:compressed_netherrack_x8"
   ]
 }

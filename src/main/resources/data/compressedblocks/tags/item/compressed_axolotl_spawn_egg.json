@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_axolotl_spawn_egg_x1",
+    "compressedblocks:compressed_axolotl_spawn_egg_x2",
+    "compressedblocks:compressed_axolotl_spawn_egg_x3",
+    "compressedblocks:compressed_axolotl_spawn_egg_x4",
+    "compressedblocks:compressed_axolotl_spawn_egg_x5",
+    "compressedblocks:compressed_axolotl_spawn_egg_x6",
+    "compressedblocks:compressed_axolotl_spawn_egg_x7",
+    "compressedblocks:compressed_axolotl_spawn_egg_x8"
+  ]
+}

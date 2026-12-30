@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_ice_ball_x1",
+    "compressedblocks:compressed_ice_ball_x2",
+    "compressedblocks:compressed_ice_ball_x3",
+    "compressedblocks:compressed_ice_ball_x4",
+    "compressedblocks:compressed_ice_ball_x5",
+    "compressedblocks:compressed_ice_ball_x6",
+    "compressedblocks:compressed_ice_ball_x7",
+    "compressedblocks:compressed_ice_ball_x8"
+  ]
+}

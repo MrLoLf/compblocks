@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_frogspawn_x1",
+    "compressedblocks:compressed_frogspawn_x2",
+    "compressedblocks:compressed_frogspawn_x3",
+    "compressedblocks:compressed_frogspawn_x4",
+    "compressedblocks:compressed_frogspawn_x5",
+    "compressedblocks:compressed_frogspawn_x6",
+    "compressedblocks:compressed_frogspawn_x7",
+    "compressedblocks:compressed_frogspawn_x8"
+  ]
+}

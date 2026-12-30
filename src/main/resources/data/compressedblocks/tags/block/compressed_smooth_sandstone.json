@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_smooth_sandstone_x1",
+    "compressedblocks:compressed_smooth_sandstone_x2",
+    "compressedblocks:compressed_smooth_sandstone_x3",
+    "compressedblocks:compressed_smooth_sandstone_x4",
+    "compressedblocks:compressed_smooth_sandstone_x5",
+    "compressedblocks:compressed_smooth_sandstone_x6",
+    "compressedblocks:compressed_smooth_sandstone_x7",
+    "compressedblocks:compressed_smooth_sandstone_x8"
+  ]
+}
