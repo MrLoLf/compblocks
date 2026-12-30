@@ -87,7 +87,7 @@ public class compressedblocks {
                     baseProps.mapColor(source.defaultMapColor());
                 }
                 Block block = createCompressedBlock(source, flammable, tier, baseProps);
-                event.register(BuiltInRegistries.BLOCK.key(), new ResourceLocation(MOD_ID, name), () -> block);
+                event.register(BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(MOD_ID, name), () -> block);
                 COMPRESSED_BLOCKS.put(name, block);
                 blockCount++;
             }
@@ -113,7 +113,7 @@ public class compressedblocks {
                     continue;
                 }
                 Item item = new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix());
-                event.register(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, name), () -> item);
+                event.register(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath(MOD_ID, name), () -> item);
                 if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                     CREATIVE_TAB_HOLDERS.add(item);
                 }
@@ -133,7 +133,7 @@ public class compressedblocks {
             for (int tier = 1; tier <= 8; tier++) {
                 String name = compressedName(key, tier);
                 Item item = new Item(new Item.Properties());
-                event.register(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, name), () -> item);
+                event.register(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath(MOD_ID, name), () -> item);
                 if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                     CREATIVE_TAB_HOLDERS.add(item);
                 }
