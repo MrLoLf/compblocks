@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_grass_x1",
+    "compressedblocks:compressed_grass_x2",
+    "compressedblocks:compressed_grass_x3",
+    "compressedblocks:compressed_grass_x4",
+    "compressedblocks:compressed_grass_x5",
+    "compressedblocks:compressed_grass_x6",
+    "compressedblocks:compressed_grass_x7",
+    "compressedblocks:compressed_grass_x8"
+  ]
+}

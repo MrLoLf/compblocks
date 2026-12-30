@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_big_dripleaf_x1",
+    "compressedblocks:compressed_big_dripleaf_x2",
+    "compressedblocks:compressed_big_dripleaf_x3",
+    "compressedblocks:compressed_big_dripleaf_x4",
+    "compressedblocks:compressed_big_dripleaf_x5",
+    "compressedblocks:compressed_big_dripleaf_x6",
+    "compressedblocks:compressed_big_dripleaf_x7",
+    "compressedblocks:compressed_big_dripleaf_x8"
+  ]
+}

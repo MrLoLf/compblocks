@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_calcite_x1",
+    "compressedblocks:compressed_calcite_x2",
+    "compressedblocks:compressed_calcite_x3",
+    "compressedblocks:compressed_calcite_x4",
+    "compressedblocks:compressed_calcite_x5",
+    "compressedblocks:compressed_calcite_x6",
+    "compressedblocks:compressed_calcite_x7",
+    "compressedblocks:compressed_calcite_x8"
+  ]
+}
