@@ -92,11 +92,6 @@ public final class CompressedConfig {
         }
     }
 
-        } catch (Exception e) {
-            CompressedBlocks.LOGGER.warn("Failed to read config {}, using defaults", file, e);
-        }
-    }
-
     public static boolean isCreativeBlacklisted(String namespace, String path) {
         return creativeBlacklist.contains(namespace + ":" + path) || creativeBlacklist.contains(path);
     }
