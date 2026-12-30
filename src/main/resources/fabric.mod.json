@@ -19,6 +19,9 @@
     ],
     "main": [
       "net.mrlolf.compressedblocks.CompressedBlocks"
+    ],
+    "client": [
+      "net.mrlolf.compressedblocks.ClientInit"
     ]
   },
   "depends": {
@@ -26,8 +29,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.1",
     "java": ">=25"
-  }
-,
+  },
   "recommends": {
     "jei": ">=0.0.0"
   }
