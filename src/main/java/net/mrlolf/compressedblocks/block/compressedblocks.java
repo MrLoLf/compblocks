@@ -19,10 +19,12 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
+import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -54,6 +56,9 @@ public class compressedblocks {
 
     /** Compressed block -> source block (for flammability inheritance). */
     public static final Map<Block, Block> COMPRESSED_SOURCE = new LinkedHashMap<>();
+    private static final Set<String> blockItemHandled = new HashSet<>();
+    public static final Set<String> HANDLED_MODDED_BLOCKS = new LinkedHashSet<>();
+    public static final Set<String> HANDLED_MODDED_ITEMS = new LinkedHashSet<>();
     private static final Set<String> handledBlocks = new HashSet<>();
     private static final Set<String> handledItems = new HashSet<>();
 
@@ -101,12 +106,16 @@ public class compressedblocks {
             COMPRESSED_SOURCE.put(compressed, source);
             count++;
         }
+        blockItemHandled.add(fullId(key));
+        if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
+            HANDLED_MODDED_BLOCKS.add(fullId(key));
+        }
         return count;
     }
 
     private static int handleItemEntry(Identifier key, Item source, Allowlist allowlist) {
         if (key.getNamespace().equals(MOD_ID) || !allowlist.items.contains(fullId(key))
-                || source == Items.AIR || allowlist.blocks.contains(fullId(key)) || !handledItems.add(fullId(key))) {
+                || source == Items.AIR || blockItemHandled.contains(fullId(key)) || !handledItems.add(fullId(key))) {
             return 0;
         }
         int count = 0;
@@ -119,6 +128,9 @@ public class compressedblocks {
                 CREATIVE_TAB_ITEMS.add(item);
             }
             count++;
+        }
+        if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
+            HANDLED_MODDED_ITEMS.add(fullId(key));
         }
         return count;
     }
@@ -218,7 +230,14 @@ public class compressedblocks {
                 throw new IllegalStateException("universal_allowlist.json missing; run tools/generate_universal.py");
             }
             String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return new Allowlist(normalize(extractArray(json, "blocks")), normalize(extractArray(json, "items")));
+            List<String> blocks = normalize(extractArray(json, "blocks"));
+            List<String> items = normalize(extractArray(json, "items"));
+            for (String entry : CompressedConfig.moddedAllowlist) {
+                String normalized = entry.contains(":") ? entry : "minecraft:" + entry;
+                if (!blocks.contains(normalized)) blocks.add(normalized);
+                if (!items.contains(normalized)) items.add(normalized);
+            }
+            return new Allowlist(blocks, items);
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load universal_allowlist.json", e);
         }

@@ -2,7 +2,6 @@
   "schemaVersion": 1,
   "id": "compressedblocks",
   "version": "${version}",
-
   "name": "Compressed Blocks",
   "description": "Adds compressed versions of various blocks",
   "authors": [
@@ -11,10 +10,8 @@
   "contact": {
     "sources": "https://github.com/MrLoLf/compblocks"
   },
-
   "license": "MIT",
   "icon": "assets/compressedblocks/icon.png",
-
   "environment": "*",
   "entrypoints": {
     "jei_mod_plugin": [
@@ -22,6 +19,9 @@
     ],
     "main": [
       "net.mrlolf.compressedblocks.CompressedBlocks"
+    ],
+    "client": [
+      "net.mrlolf.compressedblocks.ClientInit"
     ]
   },
   "depends": {
@@ -29,8 +29,7 @@
     "minecraft": ">=26.3",
     "java": ">=25",
     "fabric-api": "*"
-  }
-,
+  },
   "recommends": {
     "jei": ">=0.0.0"
   }
