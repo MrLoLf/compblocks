@@ -38,3 +38,5 @@ This mod allows you to compress the following blocks into condensed versions to 
 - **Stone**
 - **Glass**
 - **Terracotta**
+
+Modpack authors: see [MODPACK.md](MODPACK.md) and preset datapack zips on the [GitHub release](https://github.com/MrLoLf/compblocks/releases/tag/v1.17).
