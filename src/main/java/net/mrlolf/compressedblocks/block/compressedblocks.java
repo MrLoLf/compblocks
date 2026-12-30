@@ -1,6 +1,7 @@
 package net.mrlolf.compressedblocks.block;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -22,6 +23,8 @@ import net.mrlolf.compressedblocks.config.CompressedConfig;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,6 +54,8 @@ public class compressedblocks {
 
     /** Compressed block -> source block (for flammability inheritance). */
     public static final Map<Block, Block> COMPRESSED_SOURCE = new LinkedHashMap<>();
+    private static final Set<String> handledBlocks = new HashSet<>();
+    private static final Set<String> handledItems = new HashSet<>();
 
     /** Items to show in the creative tab (filtered by config). */
     public static final List<Item> CREATIVE_TAB_ITEMS = new ArrayList<>();
@@ -60,45 +65,62 @@ public class compressedblocks {
     public static void registerBlocks() {
         CompressedBlocks.LOGGER.info("Registering Blocks for " + MOD_ID);
         Allowlist allowlist = loadAllowlist();
+        handledBlocks.clear();
+        handledItems.clear();
+        // Content from mods initializing after us: register callbacks first,
+        // then scan what is already registered.
+        RegistryEntryAddedCallback.event(BuiltInRegistries.BLOCK)
+                .register((int id, Identifier key, Block source) -> handleBlockEntry(key, source, allowlist));
+        RegistryEntryAddedCallback.event(BuiltInRegistries.ITEM)
+                .register((int id, Identifier key, Item source) -> handleItemEntry(key, source, allowlist));
         int blockCount = 0, itemCount = 0;
-
         for (Identifier key : new ArrayList<>(BuiltInRegistries.BLOCK.keySet())) {
-            if (!allowlist.blocks.contains(fullId(key))) {
-                continue;
-            }
             Block source = BuiltInRegistries.BLOCK.get(key).map(net.minecraft.core.Holder.Reference::value).orElse(null);
-            if (source == null) {
-                continue;
-            }
-            for (int tier = 1; tier <= 8; tier++) {
-                String name = compressedName(key, tier);
-                Block compressed = createCompressedBlock(source, name, tier);
-                registerBlockItem(name, compressed, key, tier);
-                COMPRESSED_SOURCE.put(compressed, source);
-                blockCount++;
+            if (source != null) {
+                blockCount += handleBlockEntry(key, source, allowlist);
             }
         }
-
         for (Identifier key : new ArrayList<>(BuiltInRegistries.ITEM.keySet())) {
-            if (!allowlist.items.contains(fullId(key))) {
-                continue;
-            }
             Item source = BuiltInRegistries.ITEM.get(key).map(net.minecraft.core.Holder.Reference::value).orElse(null);
-            if (source == null || source == Items.AIR || allowlist.blocks.contains(fullId(key))) {
-                continue;  // BlockItem already handled as a block above
-            }
-            for (int tier = 1; tier <= 8; tier++) {
-                String name = compressedName(key, tier);
-                ResourceKey<Item> itemKey = itemKey(name);
-                Item item = Registry.register(BuiltInRegistries.ITEM, itemKey,
-                        new Item(new Item.Properties().setId(itemKey)));
-                if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
-                    CREATIVE_TAB_ITEMS.add(item);
-                }
-                itemCount++;
+            if (source != null) {
+                itemCount += handleItemEntry(key, source, allowlist);
             }
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
+    }
+
+    private static int handleBlockEntry(Identifier key, Block source, Allowlist allowlist) {
+        if (key.getNamespace().equals(MOD_ID) || !allowlist.blocks.contains(fullId(key)) || !handledBlocks.add(fullId(key))) {
+            return 0;
+        }
+        int count = 0;
+        for (int tier = 1; tier <= 8; tier++) {
+            String name = compressedName(key, tier);
+            Block compressed = createCompressedBlock(source, name, tier);
+            registerBlockItem(name, compressed, key, tier);
+            COMPRESSED_SOURCE.put(compressed, source);
+            count++;
+        }
+        return count;
+    }
+
+    private static int handleItemEntry(Identifier key, Item source, Allowlist allowlist) {
+        if (key.getNamespace().equals(MOD_ID) || !allowlist.items.contains(fullId(key))
+                || source == Items.AIR || allowlist.blocks.contains(fullId(key)) || !handledItems.add(fullId(key))) {
+            return 0;
+        }
+        int count = 0;
+        for (int tier = 1; tier <= 8; tier++) {
+            String name = compressedName(key, tier);
+            ResourceKey<Item> itemKey = itemKey(name);
+            Item item = Registry.register(BuiltInRegistries.ITEM, itemKey,
+                    new Item(new Item.Properties().setId(itemKey)));
+            if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
+                CREATIVE_TAB_ITEMS.add(item);
+            }
+            count++;
+        }
+        return count;
     }
 
     private static Block createCompressedBlock(Block source, String name, int tier) {
