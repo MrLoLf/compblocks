@@ -158,6 +158,15 @@ public class compressedblocks {
         }
     }
 
+    private static boolean isClient() {
+        try {
+            Class.forName("net.minecraft.client.Minecraft", false, compressedblocks.class.getClassLoader());
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     private static ResourceLocation parseId(String entry) {
         String[] parts = entry.split(":", 2);
         return parts.length == 2 ? ResourceLocation.fromNamespaceAndPath(parts[0], parts[1]) : null;
