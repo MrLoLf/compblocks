@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "net.mrlolf.compressedblocks.mixin",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "RegistryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
