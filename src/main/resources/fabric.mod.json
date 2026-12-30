@@ -14,6 +14,9 @@
   "icon": "assets/compressedblocks/icon.png",
   "environment": "*",
   "entrypoints": {
+    "jei_mod_plugin": [
+      "net.mrlolf.compressedblocks.integration.jei.CompressedBlocksJeiPlugin"
+    ],
     "main": [
       "net.mrlolf.compressedblocks.CompressedBlocks"
     ]
@@ -23,5 +26,9 @@
     "fabric": "*",
     "minecraft": ">=1.20 <=1.20.1",
     "java": ">=17"
+  }
+,
+  "recommends": {
+    "jei": ">=0.0.0"
   }
 }
