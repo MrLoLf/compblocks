@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_white_candle_x1",
+    "compressedblocks:compressed_white_candle_x2",
+    "compressedblocks:compressed_white_candle_x3",
+    "compressedblocks:compressed_white_candle_x4",
+    "compressedblocks:compressed_white_candle_x5",
+    "compressedblocks:compressed_white_candle_x6",
+    "compressedblocks:compressed_white_candle_x7",
+    "compressedblocks:compressed_white_candle_x8"
+  ]
+}

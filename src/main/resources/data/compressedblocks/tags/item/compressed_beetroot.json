@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_beetroot_x1",
+    "compressedblocks:compressed_beetroot_x2",
+    "compressedblocks:compressed_beetroot_x3",
+    "compressedblocks:compressed_beetroot_x4",
+    "compressedblocks:compressed_beetroot_x5",
+    "compressedblocks:compressed_beetroot_x6",
+    "compressedblocks:compressed_beetroot_x7",
+    "compressedblocks:compressed_beetroot_x8"
+  ]
+}

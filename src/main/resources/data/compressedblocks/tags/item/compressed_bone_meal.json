@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_bone_meal_x1",
+    "compressedblocks:compressed_bone_meal_x2",
+    "compressedblocks:compressed_bone_meal_x3",
+    "compressedblocks:compressed_bone_meal_x4",
+    "compressedblocks:compressed_bone_meal_x5",
+    "compressedblocks:compressed_bone_meal_x6",
+    "compressedblocks:compressed_bone_meal_x7",
+    "compressedblocks:compressed_bone_meal_x8"
+  ]
+}
