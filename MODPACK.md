@@ -79,6 +79,16 @@ Compressed blocks/items are ordinary blocks/items, so AE2,
 Sophisticated Storage, Shulker Boxonator, Storage Drawers, etc. handle
 them without integration code.
 
+## Runtime generation (modded_allowlist)
+
+List modded sources in the config (`modded_allowlist` in
+`compressedblocks.json` / NeoForge TOML config, `namespace:path` per
+entry). Compressed variants are registered and recipes/loot/advancements
++ client assets are generated at runtime — only for sources that are
+actually installed (presence-gated). No custom build needed; restart the
+server to apply. Blocks need a blockstate plus an item definition
+(modern) or legacy item model; first-variant models must be `block/...`.
+
 ## Modded content (build-time)
 
 To compress blocks/items from other mods, edit
