@@ -1,6 +1,6 @@
-# Compressed blocks mod for fabric mod loader
+# Compressed blocks mod for Fabric and NeoForge
 
-[Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api "Fabric API") required
+Fabric API required on Fabric. NeoForge builds need only NeoForge.
 
 I got inspired by [Compressed Blocks for Fabric](https://www.curseforge.com/minecraft/mc-mods/compressed-blocks-for-fabric "Compressed Blocks for Fabric") so check it out if you need this mod for an older Minecraft version.
 
