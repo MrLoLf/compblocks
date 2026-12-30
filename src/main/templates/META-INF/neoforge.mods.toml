@@ -91,3 +91,10 @@ Compressed versions (x1-x8) of every vanilla block and item, for storage.
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[${jei_version},)"
+    ordering="AFTER"
+    side="CLIENT"
