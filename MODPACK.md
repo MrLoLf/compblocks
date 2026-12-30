@@ -103,6 +103,10 @@ resources only cover vanilla content.
 
 ## Preset datapacks
 
+Preset zips are published on the
+[GitHub release](https://github.com/MrLoLf/compblocks/releases/tag/v1.17)
+(one zip per MC version × preset). In-repo copies are under `datapacks/`.
+
 `datapacks/` ships drop-in packs that disable high-tier recipes:
 `tiers-1-4` (only x1–x4), `no-high-tiers` (only x1–x6), and
 `vanilla-only` (disable non-minecraft sources). Enable via world →
