@@ -1,3 +1,8 @@
+## 1.17.1-1.17.1 — deferred registration (late mods)
+
+- NeoForge: registration moved from constructor-time registry scan to `RegisterEvent` handlers, so blocks/items from mods that load after compressedblocks are compressed too.
+- Fabric 1.19.4+: same via `RegistryEntryAddedCallback`; 1.17.1/1.18.2 via a `Registry.register` mixin.
+
 ## 1.17 — modpack integration
 
 - Preset datapacks in `datapacks/`: `tiers-1-4`, `no-high-tiers`,
