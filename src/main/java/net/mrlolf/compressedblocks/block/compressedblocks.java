@@ -98,7 +98,7 @@ public class compressedblocks {
                         new Item(new Item.Settings().registryKey(
                                 net.minecraft.registry.RegistryKey.of(
                                         net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "item")),
-                                        Identifier.of(MOD_ID, name))));
+                                        Identifier.of(MOD_ID, name)))));
             if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                 CREATIVE_TAB_ITEMS.add(item);
             }
@@ -112,7 +112,7 @@ public class compressedblocks {
                 .strength(HARDNESS[tier - 1], RESISTANCE[tier - 1]).requiresTool()
                 .registryKey(net.minecraft.registry.RegistryKey.of(
                         net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "block")),
-                        Identifier.of(MOD_ID, name)))
+                                Identifier.of(MOD_ID, name)))));
                 .lootTable(java.util.Optional.of(net.minecraft.registry.RegistryKey.of(
                         net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "loot_table")),
                         Identifier.of(MOD_ID, "blocks/" + name))));
@@ -126,7 +126,7 @@ public class compressedblocks {
                 new BlockItem(block, new Item.Settings().useBlockPrefixedTranslationKey().registryKey(
                         net.minecraft.registry.RegistryKey.of(
                                 net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "item")),
-                                Identifier.of(MOD_ID, name))));;
+                                Identifier.of(MOD_ID, name)))));
         if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
             CREATIVE_TAB_ITEMS.add(item);
         }
