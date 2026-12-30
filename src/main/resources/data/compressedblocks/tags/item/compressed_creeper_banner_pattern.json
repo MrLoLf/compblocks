@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_creeper_banner_pattern_x1",
+    "compressedblocks:compressed_creeper_banner_pattern_x2",
+    "compressedblocks:compressed_creeper_banner_pattern_x3",
+    "compressedblocks:compressed_creeper_banner_pattern_x4",
+    "compressedblocks:compressed_creeper_banner_pattern_x5",
+    "compressedblocks:compressed_creeper_banner_pattern_x6",
+    "compressedblocks:compressed_creeper_banner_pattern_x7",
+    "compressedblocks:compressed_creeper_banner_pattern_x8"
+  ]
+}

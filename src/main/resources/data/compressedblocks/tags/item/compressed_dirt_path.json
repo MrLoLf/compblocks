@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_dirt_path_x1",
+    "compressedblocks:compressed_dirt_path_x2",
+    "compressedblocks:compressed_dirt_path_x3",
+    "compressedblocks:compressed_dirt_path_x4",
+    "compressedblocks:compressed_dirt_path_x5",
+    "compressedblocks:compressed_dirt_path_x6",
+    "compressedblocks:compressed_dirt_path_x7",
+    "compressedblocks:compressed_dirt_path_x8"
+  ]
+}

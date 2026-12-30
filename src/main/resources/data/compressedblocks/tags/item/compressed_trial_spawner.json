@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_trial_spawner_x1",
+    "compressedblocks:compressed_trial_spawner_x2",
+    "compressedblocks:compressed_trial_spawner_x3",
+    "compressedblocks:compressed_trial_spawner_x4",
+    "compressedblocks:compressed_trial_spawner_x5",
+    "compressedblocks:compressed_trial_spawner_x6",
+    "compressedblocks:compressed_trial_spawner_x7",
+    "compressedblocks:compressed_trial_spawner_x8"
+  ]
+}
