@@ -81,4 +81,11 @@ for e in blocks + items:
     write_tag(DATA / f"compressedblocks/tags/item/{tag}.json",
               [compressed_name(ns, path, t) for t in range(1, 9)])
 
+# --- compressedblocks: storage aggregate (all tiers of every source) ---
+# Single tag for storage mods / datapacks that key off one "storage" tag.
+write_tag(DATA / "compressedblocks/tags/block/storage.json",
+          [compressed_name(*split_entry(e), t) for e in blocks for t in range(1, 9)])
+write_tag(DATA / "compressedblocks/tags/item/storage.json",
+          [compressed_name(*split_entry(e), t) for e in blocks + items for t in range(1, 9)])
+
 print(f"blocks={len(blocks)} items={len(items)} tags updated")

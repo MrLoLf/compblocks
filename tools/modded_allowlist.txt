@@ -1,0 +1,9 @@
+# Modded content allowlist for tools/generate_universal.py.
+# One "namespace:path" per line. Pass the mod jar(s) as extra arguments:
+#   python3 tools/generate_universal.py [minecraft-client.jar] [mod-jar ...]
+# Block entries need a blockstate and an item definition (modern) or item
+# model (legacy); item entries need an item definition (modern) or item
+# model (legacy). Uncomment to enable:
+#create:crusher
+#create:crushing_wheel
+#mekanism:steel_block
