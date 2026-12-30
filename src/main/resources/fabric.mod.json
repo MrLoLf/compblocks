@@ -16,9 +16,6 @@
   "entrypoints": {
     "main": [
       "net.mrlolf.compressedblocks.CompressedBlocks"
-    ],
-    "jei_mod_plugin": [
-      "net.mrlolf.compressedblocks.integration.jei.CompressedBlocksJeiPlugin"
     ]
   },
   "depends": {
@@ -26,8 +23,5 @@
     "fabric": "*",
     "minecraft": "~1.19",
     "java": ">=17"
-  },
-  "recommends": {
-    "jei": ">=0.0.0"
   }
 }
