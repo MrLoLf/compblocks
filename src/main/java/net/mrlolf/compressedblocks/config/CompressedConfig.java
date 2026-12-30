@@ -41,31 +41,21 @@ public final class CompressedConfig {
             """;
 
     public static void load() {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("compressedblocks.json");
+        Path dir = FabricLoader.getInstance().getConfigDir();
+        Path file = dir.resolve("compressedblocks.json");
         try {
             if (!Files.exists(file)) {
                 Files.createDirectories(file.getParent());
                 Files.writeString(file, DEFAULT_CONFIG);
             }
-            JsonObject obj = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
-            if (obj.has("creative_max_tiers")) {
-                creativeMaxTiers = Math.max(1, Math.min(8, obj.get("creative_max_tiers").getAsInt()));
-            }
-            if (obj.has("creative_tab")) {
-                creativeTab = obj.get("creative_tab").getAsString();
-            }
-            if (obj.has("gravity_blocks")) {
-                gravityBlocks = obj.get("gravity_blocks").getAsBoolean();
-            }
-            if (obj.has("flammability")) {
-                flammability = obj.get("flammability").getAsBoolean();
-            }
-            if (obj.has("creative_blacklist") && obj.get("creative_blacklist").isJsonArray()) {
-                List<String> out = new ArrayList<>();
-                for (JsonElement e : obj.getAsJsonArray("creative_blacklist")) {
-                    out.add(e.getAsString());
-                }
-                creativeBlacklist = out;
+            applyConfig(parseJson(file));
+            // KubeJS override (examples/kubejs/server/compressedblocks_config.js):
+            // written by scripts at server start; takes precedence over the
+            // main config and applies on the next restart.
+            Path override = dir.resolve("compressedblocks_override.json");
+            if (Files.exists(override)) {
+                applyConfig(parseJson(override));
+                CompressedBlocks.LOGGER.info("Applied config override {}", override);
             }
             if (!creativeTab.equals("building_blocks") && !creativeTab.equals("own")
                     && !creativeTab.equals("hidden")) {
@@ -73,6 +63,32 @@ public final class CompressedConfig {
             }
         } catch (Exception e) {
             CompressedBlocks.LOGGER.warn("Failed to read config {}, using defaults", file, e);
+        }
+    }
+
+    private static JsonObject parseJson(Path file) throws IOException {
+        return JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+    }
+
+    private static void applyConfig(JsonObject obj) {
+        if (obj.has("creative_max_tiers")) {
+            creativeMaxTiers = Math.max(1, Math.min(8, obj.get("creative_max_tiers").getAsInt()));
+        }
+        if (obj.has("creative_tab")) {
+            creativeTab = obj.get("creative_tab").getAsString();
+        }
+        if (obj.has("gravity_blocks")) {
+            gravityBlocks = obj.get("gravity_blocks").getAsBoolean();
+        }
+        if (obj.has("flammability")) {
+            flammability = obj.get("flammability").getAsBoolean();
+        }
+        if (obj.has("creative_blacklist") && obj.get("creative_blacklist").isJsonArray()) {
+            List<String> out = new ArrayList<>();
+            for (JsonElement e : obj.getAsJsonArray("creative_blacklist")) {
+                out.add(e.getAsString());
+            }
+            creativeBlacklist = out;
         }
     }
 

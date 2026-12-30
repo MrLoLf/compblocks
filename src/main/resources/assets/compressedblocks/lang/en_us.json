@@ -11934,5 +11934,6 @@
   "item.compressedblocks.compressed_zombified_piglin_spawn_egg_x5": "5x Compressed Zombified Piglin Spawn Egg",
   "item.compressedblocks.compressed_zombified_piglin_spawn_egg_x6": "6x Compressed Zombified Piglin Spawn Egg",
   "item.compressedblocks.compressed_zombified_piglin_spawn_egg_x7": "7x Compressed Zombified Piglin Spawn Egg",
-  "item.compressedblocks.compressed_zombified_piglin_spawn_egg_x8": "8x Compressed Zombified Piglin Spawn Egg"
+  "item.compressedblocks.compressed_zombified_piglin_spawn_egg_x8": "8x Compressed Zombified Piglin Spawn Egg",
+  "jei.compressedblocks.compression_chain": "Compressed (chain)"
 }
