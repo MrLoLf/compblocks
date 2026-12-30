@@ -152,7 +152,7 @@ public class compressedblocks {
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed items", itemCount);
         RuntimeGeneration.generateServerDatapack(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("world").resolve("datapacks"));
-        if (net.neoforged.fml.loading.FMLLoader.getCurrent().getDist() == net.neoforged.api.distmarker.Dist.CLIENT) {
+        if (isClient()) {
             RuntimeGeneration.generateClientResourcepack(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get());
             // Pack enablement happens on ClientStarted (see CompressedBlocks).
         }
