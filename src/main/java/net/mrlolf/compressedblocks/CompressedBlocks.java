@@ -1,5 +1,6 @@
 package net.mrlolf.compressedblocks;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -21,20 +22,19 @@ public class CompressedBlocks {
         container.registerConfig(ModConfig.Type.COMMON, CompressedConfig.SPEC);
         CompressedConfig.configFileName = "compressedblocks-common.toml";
         CompressedConfig.loadFromFile(FMLPaths.CONFIGDIR.get());
-        compressedblocks.BLOCKS.register(modBus);
-        compressedblocks.ITEMS.register(modBus);
+        modBus.addListener(compressedblocks::onRegisterBlocks);
+        modBus.addListener(compressedblocks::onRegisterItems);
         if (CompressedConfig.creativeTab.equals("own")) {
             compressedblocks.TABS.register("compressedblocks", compressedblocks::createOwnTab);
             compressedblocks.TABS.register(modBus);
         }
-        compressedblocks.registerBlocks();
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (!CompressedConfig.creativeTab.equals("building_blocks")
                     || !event.getTabKey().equals(compressedblocks.CREATIVE_TAB)) {
                 return;
             }
-            for (var holder : compressedblocks.CREATIVE_TAB_HOLDERS) {
-                event.accept(new ItemStack(holder.get()));
+            for (Item holder : compressedblocks.CREATIVE_TAB_HOLDERS) {
+                event.accept(new ItemStack(holder));
             }
         });
     }
