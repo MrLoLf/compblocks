@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_bread_x1",
+    "compressedblocks:compressed_bread_x2",
+    "compressedblocks:compressed_bread_x3",
+    "compressedblocks:compressed_bread_x4",
+    "compressedblocks:compressed_bread_x5",
+    "compressedblocks:compressed_bread_x6",
+    "compressedblocks:compressed_bread_x7",
+    "compressedblocks:compressed_bread_x8"
+  ]
+}

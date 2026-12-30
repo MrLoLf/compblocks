@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_shroomlight_x1",
+    "compressedblocks:compressed_shroomlight_x2",
+    "compressedblocks:compressed_shroomlight_x3",
+    "compressedblocks:compressed_shroomlight_x4",
+    "compressedblocks:compressed_shroomlight_x5",
+    "compressedblocks:compressed_shroomlight_x6",
+    "compressedblocks:compressed_shroomlight_x7",
+    "compressedblocks:compressed_shroomlight_x8"
+  ]
+}

@@ -1,0 +1,88 @@
+package net.mrlolf.compressedblocks.config;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.fabricmc.loader.api.FabricLoader;
+import net.mrlolf.compressedblocks.CompressedBlocks;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Modpack author configuration in {@code config/compressedblocks.json}.
+ * Loaded at mod initialization, before registration. See {@code MODPACK.md}.
+ * Registration always covers all 8 tiers (datapack recipes/tags reference
+ * every tier); {@code creative_max_tiers} / {@code creative_blacklist}
+ * filter only the creative tab.
+ */
+public final class CompressedConfig {
+    public static int creativeMaxTiers = 8;
+    /** "building_blocks", "own", or "hidden". */
+    public static String creativeTab = "building_blocks";
+    public static boolean gravityBlocks = true;
+    public static boolean flammability = true;
+    /** Source IDs hidden from the creative tab, "namespace:path" or bare "path". */
+    public static List<String> creativeBlacklist = List.of();
+
+    private static final String DEFAULT_CONFIG = """
+            {
+              "creative_max_tiers": 8,
+              "creative_tab": "building_blocks",
+              "gravity_blocks": true,
+              "flammability": true,
+              "creative_blacklist": []
+            }
+            """;
+
+    public static void load() {
+        Path file = FabricLoader.getInstance().getConfigDir().resolve("compressedblocks.json");
+        try {
+            if (!Files.exists(file)) {
+                Files.createDirectories(file.getParent());
+                Files.writeString(file, DEFAULT_CONFIG);
+            }
+            JsonObject obj = new Gson().fromJson(Files.readString(file), JsonObject.class);
+            if (obj.has("creative_max_tiers")) {
+                creativeMaxTiers = Math.max(1, Math.min(8, obj.get("creative_max_tiers").getAsInt()));
+            }
+            if (obj.has("creative_tab")) {
+                creativeTab = obj.get("creative_tab").getAsString();
+            }
+            if (obj.has("gravity_blocks")) {
+                gravityBlocks = obj.get("gravity_blocks").getAsBoolean();
+            }
+            if (obj.has("flammability")) {
+                flammability = obj.get("flammability").getAsBoolean();
+            }
+            if (obj.has("creative_blacklist") && obj.get("creative_blacklist").isJsonArray()) {
+                List<String> out = new ArrayList<>();
+                for (JsonElement e : obj.getAsJsonArray("creative_blacklist")) {
+                    out.add(e.getAsString());
+                }
+                creativeBlacklist = out;
+            }
+            if (!creativeTab.equals("building_blocks") && !creativeTab.equals("own")
+                    && !creativeTab.equals("hidden")) {
+                creativeTab = "building_blocks";
+            }
+        } catch (Exception e) {
+            CompressedBlocks.LOGGER.warn("Failed to read config {}, using defaults", file, e);
+        }
+    }
+
+    public static boolean isCreativeBlacklisted(String namespace, String path) {
+        return creativeBlacklist.contains(namespace + ":" + path) || creativeBlacklist.contains(path);
+    }
+
+    public static boolean showInCreativeTab(String namespace, String path, int tier) {
+        return tier <= creativeMaxTiers && !isCreativeBlacklisted(namespace, path);
+    }
+
+    private CompressedConfig() {}
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_hopper_x1",
+    "compressedblocks:compressed_hopper_x2",
+    "compressedblocks:compressed_hopper_x3",
+    "compressedblocks:compressed_hopper_x4",
+    "compressedblocks:compressed_hopper_x5",
+    "compressedblocks:compressed_hopper_x6",
+    "compressedblocks:compressed_hopper_x7",
+    "compressedblocks:compressed_hopper_x8"
+  ]
+}
