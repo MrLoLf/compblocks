@@ -2,6 +2,7 @@ package net.mrlolf.compressedblocks.block;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.mrlolf.compressedblocks.CompressedBlocks;
+import net.mrlolf.compressedblocks.config.CompressedConfig;
 import net.mrlolf.compressedblocks.util.TierData;
 
 import java.io.InputStream;
@@ -46,6 +48,8 @@ public class compressedblocks {
             DeferredRegister.create(BuiltInRegistries.BLOCK, MOD_ID);
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(BuiltInRegistries.ITEM, MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB, MOD_ID);
 
     /** All registered items, for the building_blocks creative tab. */
     public static final List<DeferredHolder<Item, Item>> CREATIVE_TAB_HOLDERS = new ArrayList<>();
@@ -62,16 +66,16 @@ public class compressedblocks {
         int blockCount = 0, itemCount = 0;
 
         for (Identifier key : new ArrayList<>(BuiltInRegistries.BLOCK.keySet())) {
-            if (!key.getNamespace().equals("minecraft") || !allowlist.blocks.contains(key.getPath())) {
+            if (!allowlist.blocks.contains(fullId(key))) {
                 continue;
             }
             Block source = getBlock(key);
             if (source == null) {
                 continue;
             }
-            boolean flammable = isFlammable(source);
+            boolean flammable = CompressedConfig.flammability && isFlammable(source);
             for (int tier = 1; tier <= 8; tier++) {
-                String name = "compressed_" + key.getPath() + "_x" + tier;
+                String name = compressedName(key, tier);
                 final Block src = source;
                 final boolean flam = flammable;
                 final int t = tier;
@@ -80,24 +84,26 @@ public class compressedblocks {
                 // frozen. DeferredRegister suppliers run during RegisterEvent.
                 DeferredHolder<Block, Block> holder = BLOCKS.register(name,
                         () -> createCompressedBlock(src, name, flam, t));
-                registerBlockItem(name, holder);
+                registerBlockItem(key, name, holder, t);
                 blockCount++;
             }
         }
 
         for (Identifier key : new ArrayList<>(BuiltInRegistries.ITEM.keySet())) {
-            if (!key.getNamespace().equals("minecraft") || !allowlist.items.contains(key.getPath())) {
+            if (!allowlist.items.contains(fullId(key))) {
                 continue;
             }
             Item source = getItem(key);
-            if (source == null || source == Items.AIR || allowlist.blocks.contains(key.getPath())) {
+            if (source == null || source == Items.AIR || allowlist.blocks.contains(fullId(key))) {
                 continue;  // BlockItem already handled as a block above
             }
             for (int tier = 1; tier <= 8; tier++) {
-                String name = "compressed_" + key.getPath() + "_x" + tier;
+                String name = compressedName(key, tier);
                 DeferredHolder<Item, Item> holder = ITEMS.register(name,
                         () -> new Item(itemProperties(name)));
-                CREATIVE_TAB_HOLDERS.add(holder);
+                if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
+                    CREATIVE_TAB_HOLDERS.add(holder);
+                }
                 itemCount++;
             }
         }
@@ -120,7 +126,7 @@ public class compressedblocks {
         if (source.defaultMapColor() != null) {
             props.mapColor(source.defaultMapColor());
         }
-        if (source instanceof FallingBlock) {
+        if (source instanceof FallingBlock && CompressedConfig.gravityBlocks) {
             return new GravityBlock(props, flammable, tier);
         }
         // CreakingHeartBlock (axis + creaking_heart_state + natural) and
@@ -135,10 +141,12 @@ public class compressedblocks {
         return new CompressedBlock(props, flammable, tier);
     }
 
-    private static void registerBlockItem(String name, DeferredHolder<Block, Block> blockHolder) {
+    private static void registerBlockItem(Identifier key, String name, DeferredHolder<Block, Block> blockHolder, int tier) {
         DeferredHolder<Item, Item> holder = ITEMS.register(name,
                 () -> new BlockItem(blockHolder.get(), itemProperties(name).useBlockDescriptionPrefix()));
-        CREATIVE_TAB_HOLDERS.add(holder);
+        if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
+            CREATIVE_TAB_HOLDERS.add(holder);
+        }
     }
 
     private static boolean isFlammable(Block source) {
@@ -169,6 +177,39 @@ public class compressedblocks {
         return ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(MOD_ID, name));
     }
 
+    private static String fullId(Identifier key) {
+        return key.getNamespace() + ":" + key.getPath();
+    }
+
+    private static String compressedName(Identifier key, int tier) {
+        return key.getNamespace().equals("minecraft")
+                ? "compressed_" + key.getPath() + "_x" + tier
+                : "compressed_" + key.getNamespace() + "_" + key.getPath() + "_x" + tier;
+    }
+
+    public static CreativeModeTab createOwnTab() {
+        return CreativeModeTab.builder()
+                .title(Component.literal("Compressed Blocks"))
+                .icon(() -> new net.minecraft.world.item.ItemStack(Items.COMMAND_BLOCK))
+                .displayItems((params, output) -> {
+                    if (!CompressedConfig.creativeTab.equals("own")) {
+                        return;
+                    }
+                    for (var holder : CREATIVE_TAB_HOLDERS) {
+                        output.accept(new net.minecraft.world.item.ItemStack(holder.get()));
+                    }
+                })
+                .build();
+    }
+
+    private static List<String> normalize(List<String> entries) {
+        List<String> out = new ArrayList<>();
+        for (String e : entries) {
+            out.add(e.contains(":") ? e : "minecraft:" + e);
+        }
+        return out;
+    }
+
     private record Allowlist(List<String> blocks, List<String> items) {}
 
     private static Allowlist loadAllowlist() {
@@ -177,7 +218,7 @@ public class compressedblocks {
                 throw new IllegalStateException("universal_allowlist.json missing; run tools/generate_universal.py");
             }
             String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return new Allowlist(extractArray(json, "blocks"), extractArray(json, "items"));
+            return new Allowlist(normalize(extractArray(json, "blocks")), normalize(extractArray(json, "items")));
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load universal_allowlist.json", e);
         }

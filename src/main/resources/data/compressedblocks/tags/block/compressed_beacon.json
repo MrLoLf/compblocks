@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_beacon_x1",
+    "compressedblocks:compressed_beacon_x2",
+    "compressedblocks:compressed_beacon_x3",
+    "compressedblocks:compressed_beacon_x4",
+    "compressedblocks:compressed_beacon_x5",
+    "compressedblocks:compressed_beacon_x6",
+    "compressedblocks:compressed_beacon_x7",
+    "compressedblocks:compressed_beacon_x8"
+  ]
+}

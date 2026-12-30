@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_stone_x1",
+    "compressedblocks:compressed_stone_x2",
+    "compressedblocks:compressed_stone_x3",
+    "compressedblocks:compressed_stone_x4",
+    "compressedblocks:compressed_stone_x5",
+    "compressedblocks:compressed_stone_x6",
+    "compressedblocks:compressed_stone_x7",
+    "compressedblocks:compressed_stone_x8"
+  ]
+}

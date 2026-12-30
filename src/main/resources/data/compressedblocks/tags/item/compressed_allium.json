@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_allium_x1",
+    "compressedblocks:compressed_allium_x2",
+    "compressedblocks:compressed_allium_x3",
+    "compressedblocks:compressed_allium_x4",
+    "compressedblocks:compressed_allium_x5",
+    "compressedblocks:compressed_allium_x6",
+    "compressedblocks:compressed_allium_x7",
+    "compressedblocks:compressed_allium_x8"
+  ]
+}

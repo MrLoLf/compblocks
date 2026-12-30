@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_lapis_lazuli_x1",
+    "compressedblocks:compressed_lapis_lazuli_x2",
+    "compressedblocks:compressed_lapis_lazuli_x3",
+    "compressedblocks:compressed_lapis_lazuli_x4",
+    "compressedblocks:compressed_lapis_lazuli_x5",
+    "compressedblocks:compressed_lapis_lazuli_x6",
+    "compressedblocks:compressed_lapis_lazuli_x7",
+    "compressedblocks:compressed_lapis_lazuli_x8"
+  ]
+}

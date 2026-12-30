@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_netherite_horse_armor_x1",
+    "compressedblocks:compressed_netherite_horse_armor_x2",
+    "compressedblocks:compressed_netherite_horse_armor_x3",
+    "compressedblocks:compressed_netherite_horse_armor_x4",
+    "compressedblocks:compressed_netherite_horse_armor_x5",
+    "compressedblocks:compressed_netherite_horse_armor_x6",
+    "compressedblocks:compressed_netherite_horse_armor_x7",
+    "compressedblocks:compressed_netherite_horse_armor_x8"
+  ]
+}

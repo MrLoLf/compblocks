@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_enchanted_book_x1",
+    "compressedblocks:compressed_enchanted_book_x2",
+    "compressedblocks:compressed_enchanted_book_x3",
+    "compressedblocks:compressed_enchanted_book_x4",
+    "compressedblocks:compressed_enchanted_book_x5",
+    "compressedblocks:compressed_enchanted_book_x6",
+    "compressedblocks:compressed_enchanted_book_x7",
+    "compressedblocks:compressed_enchanted_book_x8"
+  ]
+}
