@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x1",
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x2",
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x3",
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x4",
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x5",
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x6",
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x7",
+    "compressedblocks:compressed_vex_armor_trim_smithing_template_x8"
+  ]
+}

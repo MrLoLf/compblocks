@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_weeping_vines_x1",
+    "compressedblocks:compressed_weeping_vines_x2",
+    "compressedblocks:compressed_weeping_vines_x3",
+    "compressedblocks:compressed_weeping_vines_x4",
+    "compressedblocks:compressed_weeping_vines_x5",
+    "compressedblocks:compressed_weeping_vines_x6",
+    "compressedblocks:compressed_weeping_vines_x7",
+    "compressedblocks:compressed_weeping_vines_x8"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_wooden_spear_x1",
+    "compressedblocks:compressed_wooden_spear_x2",
+    "compressedblocks:compressed_wooden_spear_x3",
+    "compressedblocks:compressed_wooden_spear_x4",
+    "compressedblocks:compressed_wooden_spear_x5",
+    "compressedblocks:compressed_wooden_spear_x6",
+    "compressedblocks:compressed_wooden_spear_x7",
+    "compressedblocks:compressed_wooden_spear_x8"
+  ]
+}

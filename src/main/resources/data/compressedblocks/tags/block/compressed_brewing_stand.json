@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_brewing_stand_x1",
+    "compressedblocks:compressed_brewing_stand_x2",
+    "compressedblocks:compressed_brewing_stand_x3",
+    "compressedblocks:compressed_brewing_stand_x4",
+    "compressedblocks:compressed_brewing_stand_x5",
+    "compressedblocks:compressed_brewing_stand_x6",
+    "compressedblocks:compressed_brewing_stand_x7",
+    "compressedblocks:compressed_brewing_stand_x8"
+  ]
+}

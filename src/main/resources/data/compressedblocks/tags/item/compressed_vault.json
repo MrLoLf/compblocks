@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_vault_x1",
+    "compressedblocks:compressed_vault_x2",
+    "compressedblocks:compressed_vault_x3",
+    "compressedblocks:compressed_vault_x4",
+    "compressedblocks:compressed_vault_x5",
+    "compressedblocks:compressed_vault_x6",
+    "compressedblocks:compressed_vault_x7",
+    "compressedblocks:compressed_vault_x8"
+  ]
+}

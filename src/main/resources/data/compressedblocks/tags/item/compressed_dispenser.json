@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_dispenser_x1",
+    "compressedblocks:compressed_dispenser_x2",
+    "compressedblocks:compressed_dispenser_x3",
+    "compressedblocks:compressed_dispenser_x4",
+    "compressedblocks:compressed_dispenser_x5",
+    "compressedblocks:compressed_dispenser_x6",
+    "compressedblocks:compressed_dispenser_x7",
+    "compressedblocks:compressed_dispenser_x8"
+  ]
+}
