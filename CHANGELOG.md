@@ -10,8 +10,9 @@
 - Modded-content generator now supports all versions
   (`tools/modded_allowlist.txt`, extra mod jars).
 - JEI compression-chain view (optional, client-side): one entry per
-  source showing source -> x1..x8. Fabric 1.21.2-1.21.4 has no JEI
-  Fabric build, so no JEI plugin there.
+  source showing source -> x1..x8. JEI plugin omitted on 1.17.1
+  (JEI 8 is Forge-only), 1.19.4 and 1.20.2-1.20.6 (JEI 13/18 fabric-api
+  not Loom-remappable), and Fabric 1.21.2-1.21.4 (no JEI Fabric build).
 
 ## 1.16 — modpack support
 
