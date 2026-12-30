@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_music_disc_relic_x1",
+    "compressedblocks:compressed_music_disc_relic_x2",
+    "compressedblocks:compressed_music_disc_relic_x3",
+    "compressedblocks:compressed_music_disc_relic_x4",
+    "compressedblocks:compressed_music_disc_relic_x5",
+    "compressedblocks:compressed_music_disc_relic_x6",
+    "compressedblocks:compressed_music_disc_relic_x7",
+    "compressedblocks:compressed_music_disc_relic_x8"
+  ]
+}

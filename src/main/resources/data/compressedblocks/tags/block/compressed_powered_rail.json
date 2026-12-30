@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_powered_rail_x1",
+    "compressedblocks:compressed_powered_rail_x2",
+    "compressedblocks:compressed_powered_rail_x3",
+    "compressedblocks:compressed_powered_rail_x4",
+    "compressedblocks:compressed_powered_rail_x5",
+    "compressedblocks:compressed_powered_rail_x6",
+    "compressedblocks:compressed_powered_rail_x7",
+    "compressedblocks:compressed_powered_rail_x8"
+  ]
+}

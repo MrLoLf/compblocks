@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_trapped_chest_x1",
+    "compressedblocks:compressed_trapped_chest_x2",
+    "compressedblocks:compressed_trapped_chest_x3",
+    "compressedblocks:compressed_trapped_chest_x4",
+    "compressedblocks:compressed_trapped_chest_x5",
+    "compressedblocks:compressed_trapped_chest_x6",
+    "compressedblocks:compressed_trapped_chest_x7",
+    "compressedblocks:compressed_trapped_chest_x8"
+  ]
+}

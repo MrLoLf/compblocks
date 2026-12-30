@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_potion_x1",
+    "compressedblocks:compressed_potion_x2",
+    "compressedblocks:compressed_potion_x3",
+    "compressedblocks:compressed_potion_x4",
+    "compressedblocks:compressed_potion_x5",
+    "compressedblocks:compressed_potion_x6",
+    "compressedblocks:compressed_potion_x7",
+    "compressedblocks:compressed_potion_x8"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_mace_x1",
+    "compressedblocks:compressed_mace_x2",
+    "compressedblocks:compressed_mace_x3",
+    "compressedblocks:compressed_mace_x4",
+    "compressedblocks:compressed_mace_x5",
+    "compressedblocks:compressed_mace_x6",
+    "compressedblocks:compressed_mace_x7",
+    "compressedblocks:compressed_mace_x8"
+  ]
+}

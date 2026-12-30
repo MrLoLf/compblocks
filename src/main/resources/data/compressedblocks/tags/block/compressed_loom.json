@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_loom_x1",
+    "compressedblocks:compressed_loom_x2",
+    "compressedblocks:compressed_loom_x3",
+    "compressedblocks:compressed_loom_x4",
+    "compressedblocks:compressed_loom_x5",
+    "compressedblocks:compressed_loom_x6",
+    "compressedblocks:compressed_loom_x7",
+    "compressedblocks:compressed_loom_x8"
+  ]
+}

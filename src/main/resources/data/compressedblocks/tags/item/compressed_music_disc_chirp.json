@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_music_disc_chirp_x1",
+    "compressedblocks:compressed_music_disc_chirp_x2",
+    "compressedblocks:compressed_music_disc_chirp_x3",
+    "compressedblocks:compressed_music_disc_chirp_x4",
+    "compressedblocks:compressed_music_disc_chirp_x5",
+    "compressedblocks:compressed_music_disc_chirp_x6",
+    "compressedblocks:compressed_music_disc_chirp_x7",
+    "compressedblocks:compressed_music_disc_chirp_x8"
+  ]
+}
