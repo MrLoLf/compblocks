@@ -282,7 +282,7 @@ public final class RuntimeGeneration {
         JsonObject readJson(String path) {
             byte[] data = read(path);
             if (data == null) return null;
-            try { return JsonParser.parse(new java.io.StringReader(new String(data, StandardCharsets.UTF_8))).getAsJsonObject(); }
+            try { return new JsonParser().parse(new java.io.StringReader(new String(data, StandardCharsets.UTF_8))).getAsJsonObject(); }
             catch (Exception e) { return null; }
         }
     }
@@ -507,7 +507,7 @@ public final class RuntimeGeneration {
                     String v = lines.get(i).substring("pack.enabled:".length()).trim();
                     JsonArray arr = new JsonArray();
                     try {
-                        for (JsonElement e : JsonParser.parse(new java.io.StringReader(v)).getAsJsonArray()) arr.add(e.getAsString());
+                        for (JsonElement e : new JsonParser().parse(new java.io.StringReader(v)).getAsJsonArray()) arr.add(e.getAsString());
                     } catch (Exception ignored) {}
                     if (!contains(arr, packId)) arr.add(packId);
                     lines.set(i, "pack.enabled:" + GSON.toJson(arr));
