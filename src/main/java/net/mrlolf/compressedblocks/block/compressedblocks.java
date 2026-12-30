@@ -18,10 +18,12 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
+import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -38,6 +40,9 @@ public class compressedblocks {
     private static final float[] HARDNESS = {2f, 2f, 2f, 2f, 3f, 3f, 4f, 4f};
     private static final float[] RESISTANCE = {40f, 100f, 200f, 1000f, 2000f, 5000f, 10000f, 100000f};
     public static final Map<Block, Block> COMPRESSED_SOURCE = new LinkedHashMap<>();
+    private static final Set<String> blockItemHandled = new HashSet<>();
+    public static final Set<String> HANDLED_MODDED_BLOCKS = new LinkedHashSet<>();
+    public static final Set<String> HANDLED_MODDED_ITEMS = new LinkedHashSet<>();
     private static final Set<String> handledBlocks = new HashSet<>();
     private static final Set<String> handledItems = new HashSet<>();
 
@@ -70,6 +75,11 @@ public class compressedblocks {
             }
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
+        RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.CLIENT) {
+            RuntimeGeneration.generateClientResourcepack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir());
+            RuntimeGeneration.enableClientPack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir());
+        }
     }
 
     private static int handleBlockEntry(Identifier key, Block source, Allowlist allowlist) {
@@ -84,12 +94,16 @@ public class compressedblocks {
             COMPRESSED_SOURCE.put(compressed, source);
             count++;
         }
+        blockItemHandled.add(fullId(key));
+        if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
+            HANDLED_MODDED_BLOCKS.add(fullId(key));
+        }
         return count;
     }
 
     private static int handleItemEntry(Identifier key, Item source, Allowlist allowlist) {
         if (key.getNamespace().equals(MOD_ID) || !allowlist.items.contains(fullId(key))
-                || source == Items.AIR || allowlist.blocks.contains(fullId(key)) || !handledItems.add(fullId(key))) {
+                || source == Items.AIR || blockItemHandled.contains(fullId(key)) || !handledItems.add(fullId(key))) {
             return 0;
         }
         int count = 0;
@@ -101,6 +115,9 @@ public class compressedblocks {
                 CREATIVE_TAB_ITEMS.add(item);
             }
             count++;
+        }
+        if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
+            HANDLED_MODDED_ITEMS.add(fullId(key));
         }
         return count;
     }
@@ -162,7 +179,14 @@ public class compressedblocks {
         try (InputStream in = compressedblocks.class.getResourceAsStream("/assets/compressedblocks/universal_allowlist.json")) {
             if (in == null) throw new IllegalStateException("universal_allowlist.json missing");
             String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return new Allowlist(normalize(extractArray(json, "blocks")), normalize(extractArray(json, "items")));
+            List<String> blocks = normalize(extractArray(json, "blocks"));
+            List<String> items = normalize(extractArray(json, "items"));
+            for (String entry : CompressedConfig.moddedAllowlist) {
+                String normalized = entry.contains(":") ? entry : "minecraft:" + entry;
+                if (!blocks.contains(normalized)) blocks.add(normalized);
+                if (!items.contains(normalized)) items.add(normalized);
+            }
+            return new Allowlist(blocks, items);
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load universal_allowlist.json", e);
         }
