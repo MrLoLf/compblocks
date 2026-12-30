@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_soul_sand_x1",
+    "compressedblocks:compressed_soul_sand_x2",
+    "compressedblocks:compressed_soul_sand_x3",
+    "compressedblocks:compressed_soul_sand_x4",
+    "compressedblocks:compressed_soul_sand_x5",
+    "compressedblocks:compressed_soul_sand_x6",
+    "compressedblocks:compressed_soul_sand_x7",
+    "compressedblocks:compressed_soul_sand_x8"
+  ]
+}

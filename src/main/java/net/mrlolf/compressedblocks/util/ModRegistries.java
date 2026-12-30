@@ -3,12 +3,16 @@ package net.mrlolf.compressedblocks.util;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.util.registry.Registry;
 import net.mrlolf.compressedblocks.CompressedBlocks;
+import net.mrlolf.compressedblocks.config.CompressedConfig;
 import net.mrlolf.compressedblocks.block.compressedblocks;
 
 public class ModRegistries {
     private static final int[] IGNITE_ODDS = {10, 10, 10, 15, 15, 20, 20, 30};
 
     public static void registerModStuffs() {
+        if (!CompressedConfig.flammability) {
+            return;
+        }
         registerFlammableBlock();
     }
 

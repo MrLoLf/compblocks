@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_ender_pearl_x1",
+    "compressedblocks:compressed_ender_pearl_x2",
+    "compressedblocks:compressed_ender_pearl_x3",
+    "compressedblocks:compressed_ender_pearl_x4",
+    "compressedblocks:compressed_ender_pearl_x5",
+    "compressedblocks:compressed_ender_pearl_x6",
+    "compressedblocks:compressed_ender_pearl_x7",
+    "compressedblocks:compressed_ender_pearl_x8"
+  ]
+}

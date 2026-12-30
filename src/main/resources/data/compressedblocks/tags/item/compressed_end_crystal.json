@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_end_crystal_x1",
+    "compressedblocks:compressed_end_crystal_x2",
+    "compressedblocks:compressed_end_crystal_x3",
+    "compressedblocks:compressed_end_crystal_x4",
+    "compressedblocks:compressed_end_crystal_x5",
+    "compressedblocks:compressed_end_crystal_x6",
+    "compressedblocks:compressed_end_crystal_x7",
+    "compressedblocks:compressed_end_crystal_x8"
+  ]
+}

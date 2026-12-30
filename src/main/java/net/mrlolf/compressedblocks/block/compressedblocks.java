@@ -9,9 +9,11 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.Items;
+import net.minecraft.text.Text;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.mrlolf.compressedblocks.CompressedBlocks;
+import net.mrlolf.compressedblocks.config.CompressedConfig;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -32,46 +34,79 @@ public class compressedblocks {
     public static final Map<Block, Block> COMPRESSED_SOURCE = new LinkedHashMap<>();
     private static final Pattern QUOTED = Pattern.compile("\"([^\"]+)\"");
 
-    public static void registerBlocks() {
+    public static void registerBlocks(ItemGroup ownTab) {
         CompressedBlocks.LOGGER.info("Registering Blocks for " + MOD_ID);
         Allowlist allowlist = loadAllowlist();
         int blockCount = 0, itemCount = 0;
         for (Identifier key : new ArrayList<>(Registry.BLOCK.getIds())) {
-            if (!key.getNamespace().equals("minecraft") || !allowlist.blocks.contains(key.getPath())) continue;
+            if (!allowlist.blocks.contains(fullId(key))) continue;
             Block source = Registry.BLOCK.get(key);
             if (source == null) continue;
             for (int tier = 1; tier <= 8; tier++) {
-                Block compressed = createCompressedBlock(source, tier);
-                registerBlockItem("compressed_" + key.getPath() + "_x" + tier, compressed);
+                String name = compressedName(key, tier);
+                Block compressed = createCompressedBlock(source, name, tier, ownTab);
+                registerBlockItem(name, compressed, key, tier, ownTab);
                 COMPRESSED_SOURCE.put(compressed, source);
                 blockCount++;
             }
         }
         for (Identifier key : new ArrayList<>(Registry.ITEM.getIds())) {
-            if (!key.getNamespace().equals("minecraft") || !allowlist.items.contains(key.getPath())) continue;
+            if (!allowlist.items.contains(fullId(key))) continue;
             Item source = Registry.ITEM.get(key);
-            if (source == null || source == Items.AIR || source instanceof BlockItem) continue;
+            if (source == null || source == Items.AIR || (source instanceof BlockItem && allowlist.blocks.contains(fullId(key)))) continue;
             for (int tier = 1; tier <= 8; tier++) {
-                Registry.register(Registry.ITEM, new Identifier(MOD_ID, "compressed_" + key.getPath() + "_x" + tier),
-                        new Item(new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS)));
+                String name = compressedName(key, tier);
+                Registry.register(Registry.ITEM, new Identifier(MOD_ID, name),
+                        new Item(new FabricItemSettings().group(ownTab != null ? ownTab : ItemGroup.BUILDING_BLOCKS)));
                 itemCount++;
             }
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
     }
 
-    private static Block createCompressedBlock(Block source, int tier) {
-        var settings = FabricBlockSettings.copy(source)
+    private static Block createCompressedBlock(Block source, String name, int tier, ItemGroup ownTab) {
+        var settings = Block.Settings.of(net.minecraft.block.Material.DECORATION,
+                net.minecraft.block.MapColor.GRAY)
                 .strength(HARDNESS[tier - 1], RESISTANCE[tier - 1]).requiresTool();
-        if (source instanceof FallingBlock) return new FallingBlock(settings);
+        if (source instanceof FallingBlock && CompressedConfig.gravityBlocks) return new FallingBlock(settings);
         if (source instanceof PillarBlock) return new PillarBlock(settings);
         return new Block(settings);
     }
 
-    private static void registerBlockItem(String name, Block block) {
+    private static void registerBlockItem(String name, Block block, Identifier key, int tier, ItemGroup ownTab) {
         Registry.register(Registry.ITEM, new Identifier(MOD_ID, name),
-                new BlockItem(block, new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS)));
+                new BlockItem(block, new FabricItemSettings().group(ownTab != null ? ownTab : ItemGroup.BUILDING_BLOCKS)));
         Registry.register(Registry.BLOCK, new Identifier(MOD_ID, name), block);
+    }
+
+    private static String fullId(Identifier key) {
+        return key.getNamespace() + ":" + key.getPath();
+    }
+
+    private static String compressedName(Identifier key, int tier) {
+        return key.getNamespace().equals("minecraft")
+                ? "compressed_" + key.getPath() + "_x" + tier
+                : "compressed_" + key.getNamespace() + "_" + key.getPath() + "_x" + tier;
+    }
+
+    public static ItemGroup createOwnTab() {
+        // 1.18.2: old-style ItemGroup(column, name); items are assigned to it
+        // via FabricItemSettings.group() at registration time. The tab appears
+        // in creative inventory from all created groups.
+        return new ItemGroup(0, "compressedblocks") {
+            @Override
+            public net.minecraft.item.ItemStack createIcon() {
+                return new net.minecraft.item.ItemStack(Items.COMMAND_BLOCK);
+            }
+        };
+    }
+
+    private static List<String> normalize(List<String> entries) {
+        List<String> out = new ArrayList<>();
+        for (String e : entries) {
+            out.add(e.contains(":") ? e : "minecraft:" + e);
+        }
+        return out;
     }
 
     private record Allowlist(List<String> blocks, List<String> items) {}
@@ -80,7 +115,7 @@ public class compressedblocks {
         try (InputStream in = compressedblocks.class.getResourceAsStream("/assets/compressedblocks/universal_allowlist.json")) {
             if (in == null) throw new IllegalStateException("universal_allowlist.json missing");
             String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return new Allowlist(extractArray(json, "blocks"), extractArray(json, "items"));
+            return new Allowlist(normalize(extractArray(json, "blocks")), normalize(extractArray(json, "items")));
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load universal_allowlist.json", e);
         }

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_rotten_flesh_x1",
+    "compressedblocks:compressed_rotten_flesh_x2",
+    "compressedblocks:compressed_rotten_flesh_x3",
+    "compressedblocks:compressed_rotten_flesh_x4",
+    "compressedblocks:compressed_rotten_flesh_x5",
+    "compressedblocks:compressed_rotten_flesh_x6",
+    "compressedblocks:compressed_rotten_flesh_x7",
+    "compressedblocks:compressed_rotten_flesh_x8"
+  ]
+}
