@@ -24,3 +24,5 @@ This mod allows you to compress **every block and item in the game** into conden
 ## Languages
 
 Full translations for 20 languages (all 13,384 entries): English, Simplified Chinese, German, Hindi, Spanish, Arabic, French, Bengali, Portuguese (Brazil), Russian, Indonesian, Urdu, Japanese, Korean, Italian, Vietnamese, Tamil, Telugu, Marathi, Punjabi.
+
+Modpack authors: see [MODPACK.md](MODPACK.md) and preset datapack zips on the [GitHub release](https://github.com/MrLoLf/compblocks/releases/tag/v1.17).
