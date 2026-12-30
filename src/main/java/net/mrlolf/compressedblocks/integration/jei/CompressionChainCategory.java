@@ -15,7 +15,7 @@ import net.minecraft.item.ItemStack;
 public final class CompressionChainCategory extends AbstractRecipeCategory<CompressionChainRecipe> {
     public CompressionChainCategory(IGuiHelper guiHelper, ItemStack icon) {
         super(CompressedBlocksJeiPlugin.COMPRESSION_CHAIN,
-              Text.translatable("jei.compressedblocks.compression_chain"),
+              Text.of("Compressed (chain)"),
               guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, icon), 180, 54);
     }
 

@@ -8,11 +8,11 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import net.minecraft.registry.Registries;
+import net.minecraft.util.registry.Registry;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -30,7 +30,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
 
     @Override
     public Identifier getPluginUid() {
-        return Identifier.of("compressedblocks", "jei_plugin");
+        return new Identifier("compressedblocks", "jei_plugin");
     }
 
     @Override
@@ -48,7 +48,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
             if (!seen.add(ns + ":" + path)) {
                 continue;
             }
-            Item source = Registries.ITEM.get(Identifier.of(ns, path));
+            Item source = Registry.ITEM.get(new Identifier(ns, path));
             if (source == null || source == Items.AIR) {
                 continue;
             }
@@ -58,7 +58,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
                 String name = ns.equals("minecraft")
                         ? "compressed_" + path + "_x" + t
                         : "compressed_" + ns + "_" + path + "_x" + t;
-                Item item = Registries.ITEM.get(Identifier.of("compressedblocks", name));
+                Item item = Registry.ITEM.get(new Identifier("compressedblocks", name));
                 if (item == null || item == Items.AIR) {
                     complete = false;
                     break;
@@ -78,7 +78,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
             String name = ns.equals("minecraft")
                     ? "compressed_" + path + "_x1"
                     : "compressed_" + ns + "_" + path + "_x1";
-            Item item = Registries.ITEM.get(Identifier.of("compressedblocks", name));
+            Item item = Registry.ITEM.get(new Identifier("compressedblocks", name));
             if (item != null && item != Items.AIR) {
                 return new ItemStack(item);
             }
