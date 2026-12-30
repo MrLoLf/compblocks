@@ -1,5 +1,8 @@
 package net.mrlolf.compressedblocks.config;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -84,6 +87,7 @@ public final class CompressedConfig {
                     default -> { /* ignore unknown keys */ }
                 }
             }
+            applyOverride(configDir);
             if (!creativeTab.equals("building_blocks") && !creativeTab.equals("own")
                     && !creativeTab.equals("hidden")) {
                 creativeTab = "building_blocks";
@@ -130,6 +134,42 @@ public final class CompressedConfig {
             }
         }
         return out;
+    }
+
+    /**
+     * KubeJS override ({@code config/compressedblocks_override.json}, same
+     * keys as the main config). Takes precedence; applies on next restart.
+     */
+    private static void applyOverride(Path configDir) {
+        Path file = configDir.resolve("compressedblocks_override.json");
+        if (!Files.exists(file)) {
+            return;
+        }
+        try {
+            JsonObject obj = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            if (obj.has("creative_max_tiers")) {
+                creativeMaxTiers = clamp(obj.get("creative_max_tiers").getAsInt(), 1, 8);
+            }
+            if (obj.has("creative_tab")) {
+                creativeTab = obj.get("creative_tab").getAsString();
+            }
+            if (obj.has("gravity_blocks")) {
+                gravityBlocks = obj.get("gravity_blocks").getAsBoolean();
+            }
+            if (obj.has("flammability")) {
+                flammability = obj.get("flammability").getAsBoolean();
+            }
+            if (obj.has("creative_blacklist") && obj.get("creative_blacklist").isJsonArray()) {
+                List<String> out = new ArrayList<>();
+                for (JsonElement e : obj.getAsJsonArray("creative_blacklist")) {
+                    out.add(e.getAsString());
+                }
+                creativeBlacklist = out;
+            }
+            CompressedBlocks.LOGGER.info("Applied config override {}", file);
+        } catch (Exception e) {
+            CompressedBlocks.LOGGER.warn("Failed to read config override {}, ignoring", file, e);
+        }
     }
 
     public static boolean isCreativeBlacklisted(String namespace, String path) {
