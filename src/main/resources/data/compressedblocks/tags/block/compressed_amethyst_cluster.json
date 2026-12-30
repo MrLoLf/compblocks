@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_amethyst_cluster_x1",
+    "compressedblocks:compressed_amethyst_cluster_x2",
+    "compressedblocks:compressed_amethyst_cluster_x3",
+    "compressedblocks:compressed_amethyst_cluster_x4",
+    "compressedblocks:compressed_amethyst_cluster_x5",
+    "compressedblocks:compressed_amethyst_cluster_x6",
+    "compressedblocks:compressed_amethyst_cluster_x7",
+    "compressedblocks:compressed_amethyst_cluster_x8"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_acacia_planks_x1",
+    "compressedblocks:compressed_acacia_planks_x2",
+    "compressedblocks:compressed_acacia_planks_x3",
+    "compressedblocks:compressed_acacia_planks_x4",
+    "compressedblocks:compressed_acacia_planks_x5",
+    "compressedblocks:compressed_acacia_planks_x6",
+    "compressedblocks:compressed_acacia_planks_x7",
+    "compressedblocks:compressed_acacia_planks_x8"
+  ]
+}

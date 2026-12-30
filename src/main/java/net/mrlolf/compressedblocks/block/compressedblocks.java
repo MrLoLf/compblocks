@@ -11,10 +11,12 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.item.Items;
+import net.minecraft.text.Text;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.mrlolf.compressedblocks.CompressedBlocks;
+import net.mrlolf.compressedblocks.config.CompressedConfig;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -33,6 +35,9 @@ public class compressedblocks {
     private static final float[] HARDNESS = {2f, 2f, 2f, 2f, 3f, 3f, 4f, 4f};
     private static final float[] RESISTANCE = {40f, 100f, 200f, 1000f, 2000f, 5000f, 10000f, 100000f};
     public static final Map<Block, Block> COMPRESSED_SOURCE = new LinkedHashMap<>();
+
+    /** Items to show in the creative tab (filtered by config). */
+    public static final List<Item> CREATIVE_TAB_ITEMS = new ArrayList<>();
     private static final Pattern QUOTED = Pattern.compile("\"([^\"]+)\"");
 
     public static void registerBlocks() {
@@ -40,44 +45,94 @@ public class compressedblocks {
         Allowlist allowlist = loadAllowlist();
         int blockCount = 0, itemCount = 0;
         for (Identifier key : new ArrayList<>(Registries.BLOCK.getIds())) {
-            if (!key.getNamespace().equals("minecraft") || !allowlist.blocks.contains(key.getPath())) continue;
+            if (!allowlist.blocks.contains(fullId(key))) continue;
             Block source = Registries.BLOCK.get(key);
             if (source == null) continue;
             for (int tier = 1; tier <= 8; tier++) {
-                Block compressed = createCompressedBlock(source, tier);
-                registerBlockItem("compressed_" + key.getPath() + "_x" + tier, compressed);
+                String name = compressedName(key, tier);
+                Block compressed = createCompressedBlock(source, name, tier);
+                registerBlockItem(name, compressed, key, tier);
                 COMPRESSED_SOURCE.put(compressed, source);
                 blockCount++;
             }
         }
         for (Identifier key : new ArrayList<>(Registries.ITEM.getIds())) {
-            if (!key.getNamespace().equals("minecraft") || !allowlist.items.contains(key.getPath())) continue;
+            if (!allowlist.items.contains(fullId(key))) continue;
             Item source = Registries.ITEM.get(key);
-            if (source == null || source == Items.AIR || source instanceof BlockItem) continue;
+            if (source == null || source == Items.AIR || (source instanceof BlockItem && allowlist.blocks.contains(fullId(key)))) continue;
             for (int tier = 1; tier <= 8; tier++) {
-                String name = "compressed_" + key.getPath() + "_x" + tier;
+                String name = compressedName(key, tier);
                 Item item = Registry.register(Registries.ITEM, new Identifier(MOD_ID, name),
                         new Item(new FabricItemSettings()));
-                ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> entries.add(item));
+                if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
+                    CREATIVE_TAB_ITEMS.add(item);
+                }
                 itemCount++;
             }
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
     }
 
-    private static Block createCompressedBlock(Block source, int tier) {
-        var settings = FabricBlockSettings.copy(source)
+    private static Block createCompressedBlock(Block source, String name, int tier) {
+        var settings = Block.Settings.of(net.minecraft.block.Material.DECORATION,
+                net.minecraft.block.MapColor.GRAY)
                 .strength(HARDNESS[tier - 1], RESISTANCE[tier - 1]).requiresTool();
-        if (source instanceof FallingBlock) return new FallingBlock(settings);
+        if (source instanceof FallingBlock && CompressedConfig.gravityBlocks) return new FallingBlock(settings);
         if (source instanceof PillarBlock) return new PillarBlock(settings);
         return new Block(settings);
     }
 
-    private static void registerBlockItem(String name, Block block) {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> entries.add(block));
-        Registry.register(Registries.ITEM, new Identifier(MOD_ID, name),
+    private static void registerBlockItem(String name, Block block, Identifier key, int tier) {
+        Item item = Registry.register(Registries.ITEM, new Identifier(MOD_ID, name),
                 new BlockItem(block, new FabricItemSettings()));
+        if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
+            CREATIVE_TAB_ITEMS.add(item);
+        }
         Registry.register(Registries.BLOCK, new Identifier(MOD_ID, name), block);
+    }
+
+    private static String fullId(Identifier key) {
+        return key.getNamespace() + ":" + key.getPath();
+    }
+
+    private static String compressedName(Identifier key, int tier) {
+        return key.getNamespace().equals("minecraft")
+                ? "compressed_" + key.getPath() + "_x" + tier
+                : "compressed_" + key.getNamespace() + "_" + key.getPath() + "_x" + tier;
+    }
+
+    public static void registerOwnTab() {
+        ItemGroup tab = ItemGroup.create(ItemGroup.Row.BOTTOM, 0)
+                .displayName(Text.literal("Compressed Blocks"))
+                .icon(() -> new net.minecraft.item.ItemStack(Items.COMMAND_BLOCK))
+                .entries((displayContext, entries) -> {
+                    if (!CompressedConfig.creativeTab.equals("own")) {
+                        return;
+                    }
+                    for (Item item : CREATIVE_TAB_ITEMS) {
+                        entries.add(new net.minecraft.item.ItemStack(item));
+                    }
+                })
+                .build();
+        // 1.19.4 has no public custom-tab registration API (no ITEM_GROUP
+        // registry, GROUPS is private). Fall back to building_blocks.
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)
+                .register(entries -> {
+                    if (!CompressedConfig.creativeTab.equals("own")) {
+                        return;
+                    }
+                    for (Item item : CREATIVE_TAB_ITEMS) {
+                        entries.add(item);
+                    }
+                });
+    }
+
+    private static List<String> normalize(List<String> entries) {
+        List<String> out = new ArrayList<>();
+        for (String e : entries) {
+            out.add(e.contains(":") ? e : "minecraft:" + e);
+        }
+        return out;
     }
 
     private record Allowlist(List<String> blocks, List<String> items) {}
@@ -86,7 +141,7 @@ public class compressedblocks {
         try (InputStream in = compressedblocks.class.getResourceAsStream("/assets/compressedblocks/universal_allowlist.json")) {
             if (in == null) throw new IllegalStateException("universal_allowlist.json missing");
             String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return new Allowlist(extractArray(json, "blocks"), extractArray(json, "items"));
+            return new Allowlist(normalize(extractArray(json, "blocks")), normalize(extractArray(json, "items")));
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load universal_allowlist.json", e);
         }

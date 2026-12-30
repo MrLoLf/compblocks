@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_comparator_x1",
+    "compressedblocks:compressed_comparator_x2",
+    "compressedblocks:compressed_comparator_x3",
+    "compressedblocks:compressed_comparator_x4",
+    "compressedblocks:compressed_comparator_x5",
+    "compressedblocks:compressed_comparator_x6",
+    "compressedblocks:compressed_comparator_x7",
+    "compressedblocks:compressed_comparator_x8"
+  ]
+}

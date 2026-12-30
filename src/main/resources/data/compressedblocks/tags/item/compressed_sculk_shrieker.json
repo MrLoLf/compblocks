@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_sculk_shrieker_x1",
+    "compressedblocks:compressed_sculk_shrieker_x2",
+    "compressedblocks:compressed_sculk_shrieker_x3",
+    "compressedblocks:compressed_sculk_shrieker_x4",
+    "compressedblocks:compressed_sculk_shrieker_x5",
+    "compressedblocks:compressed_sculk_shrieker_x6",
+    "compressedblocks:compressed_sculk_shrieker_x7",
+    "compressedblocks:compressed_sculk_shrieker_x8"
+  ]
+}

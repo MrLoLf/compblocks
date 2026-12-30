@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_prismarine_stairs_x1",
+    "compressedblocks:compressed_prismarine_stairs_x2",
+    "compressedblocks:compressed_prismarine_stairs_x3",
+    "compressedblocks:compressed_prismarine_stairs_x4",
+    "compressedblocks:compressed_prismarine_stairs_x5",
+    "compressedblocks:compressed_prismarine_stairs_x6",
+    "compressedblocks:compressed_prismarine_stairs_x7",
+    "compressedblocks:compressed_prismarine_stairs_x8"
+  ]
+}
