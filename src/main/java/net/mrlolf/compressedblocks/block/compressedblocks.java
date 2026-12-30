@@ -18,6 +18,8 @@ import net.mrlolf.compressedblocks.config.CompressedConfig;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,36 +34,77 @@ public class compressedblocks {
     private static final float[] HARDNESS = {2f, 2f, 2f, 2f, 3f, 3f, 4f, 4f};
     private static final float[] RESISTANCE = {40f, 100f, 200f, 1000f, 2000f, 5000f, 10000f, 100000f};
     public static final Map<Block, Block> COMPRESSED_SOURCE = new LinkedHashMap<>();
+    private static final Set<String> handledBlocks = new HashSet<>();
+    private static final Set<String> handledItems = new HashSet<>();
+    private static ItemGroup activeOwnTab;
+    private static Allowlist cachedAllowlist;
+    private static boolean initialized;
     private static final Pattern QUOTED = Pattern.compile("\"([^\"]+)\"");
 
     public static void registerBlocks(ItemGroup ownTab) {
         CompressedBlocks.LOGGER.info("Registering Blocks for " + MOD_ID);
         Allowlist allowlist = loadAllowlist();
+        cachedAllowlist = allowlist;
+        activeOwnTab = ownTab;
+        handledBlocks.clear();
+        handledItems.clear();
         int blockCount = 0, itemCount = 0;
         for (Identifier key : new ArrayList<>(Registry.BLOCK.getIds())) {
-            if (!allowlist.blocks.contains(fullId(key))) continue;
             Block source = Registry.BLOCK.get(key);
-            if (source == null) continue;
-            for (int tier = 1; tier <= 8; tier++) {
-                String name = compressedName(key, tier);
-                Block compressed = createCompressedBlock(source, name, tier, ownTab);
-                registerBlockItem(name, compressed, key, tier, ownTab);
-                COMPRESSED_SOURCE.put(compressed, source);
-                blockCount++;
+            if (source != null) {
+                blockCount += handleBlockEntry(key, source, allowlist, ownTab);
             }
         }
         for (Identifier key : new ArrayList<>(Registry.ITEM.getIds())) {
-            if (!allowlist.items.contains(fullId(key))) continue;
             Item source = Registry.ITEM.get(key);
-            if (source == null || source == Items.AIR || (source instanceof BlockItem && allowlist.blocks.contains(fullId(key)))) continue;
-            for (int tier = 1; tier <= 8; tier++) {
-                String name = compressedName(key, tier);
-                Registry.register(Registry.ITEM, new Identifier(MOD_ID, name),
-                        new Item(new FabricItemSettings().group(ownTab != null ? ownTab : ItemGroup.BUILDING_BLOCKS)));
-                itemCount++;
+            if (source != null) {
+                itemCount += handleItemEntry(key, source, allowlist, ownTab);
             }
         }
+        initialized = true;
         CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
+    }
+
+    public static void onRegistryRegister(Registry<?> registry, Identifier id, Object value) {
+        if (!initialized || cachedAllowlist == null || id.getNamespace().equals(MOD_ID)) {
+            return;
+        }
+        if (registry == Registry.BLOCK && value instanceof Block block) {
+            handleBlockEntry(id, block, cachedAllowlist, activeOwnTab);
+        } else if (registry == Registry.ITEM && value instanceof Item item) {
+            handleItemEntry(id, item, cachedAllowlist, activeOwnTab);
+        }
+    }
+
+    private static int handleBlockEntry(Identifier key, Block source, Allowlist allowlist, ItemGroup ownTab) {
+        if (key.getNamespace().equals(MOD_ID) || !allowlist.blocks.contains(fullId(key)) || !handledBlocks.add(fullId(key))) {
+            return 0;
+        }
+        int count = 0;
+        for (int tier = 1; tier <= 8; tier++) {
+            String name = compressedName(key, tier);
+            Block compressed = createCompressedBlock(source, name, tier, ownTab);
+            registerBlockItem(name, compressed, key, tier, ownTab);
+            COMPRESSED_SOURCE.put(compressed, source);
+            count++;
+        }
+        return count;
+    }
+
+    private static int handleItemEntry(Identifier key, Item source, Allowlist allowlist, ItemGroup ownTab) {
+        if (key.getNamespace().equals(MOD_ID) || !allowlist.items.contains(fullId(key))
+                || source == Items.AIR || (source instanceof BlockItem && allowlist.blocks.contains(fullId(key)))
+                || !handledItems.add(fullId(key))) {
+            return 0;
+        }
+        int count = 0;
+        for (int tier = 1; tier <= 8; tier++) {
+            String name = compressedName(key, tier);
+            Registry.register(Registry.ITEM, new Identifier(MOD_ID, name),
+                    new Item(new FabricItemSettings().group(ownTab != null ? ownTab : ItemGroup.BUILDING_BLOCKS)));
+            count++;
+        }
+        return count;
     }
 
     private static Block createCompressedBlock(Block source, String name, int tier, ItemGroup ownTab) {

@@ -26,9 +26,11 @@
     "fabric": "*",
     "minecraft": "~1.17",
     "java": ">=16"
-  }
-,
+  },
   "recommends": {
     "jei": ">=0.0.0"
-  }
+  },
+  "mixins": [
+    "compressedblocks.mixins.json"
+  ]
 }
