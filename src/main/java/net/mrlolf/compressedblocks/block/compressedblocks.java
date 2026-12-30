@@ -21,6 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
+import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 import net.mrlolf.compressedblocks.util.TierData;
 
 import java.io.InputStream;
@@ -28,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -52,6 +54,9 @@ public class compressedblocks {
     public static final List<Item> CREATIVE_TAB_HOLDERS = new ArrayList<>();
     /** Compressed blocks created in the BLOCK RegisterEvent, by registry path. */
     private static final Map<String, Block> COMPRESSED_BLOCKS = new java.util.LinkedHashMap<>();
+    /** Non-minecraft sources actually registered (presence-gated), for runtime datapack generation. */
+    public static final Set<String> HANDLED_MODDED_BLOCKS = new java.util.LinkedHashSet<>();
+    public static final Set<String> HANDLED_MODDED_ITEMS = new java.util.LinkedHashSet<>();
 
     public static final ResourceKey<CreativeModeTab> CREATIVE_TAB =
             ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(),
@@ -80,6 +85,9 @@ public class compressedblocks {
                 Block block = createCompressedBlock(source, name, flammable, tier);
                 event.register(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(MOD_ID, name), () -> block);
                 COMPRESSED_BLOCKS.put(name, block);
+                if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
+                    HANDLED_MODDED_BLOCKS.add(fullId(key));
+                }
                 blockCount++;
             }
         }
@@ -114,7 +122,7 @@ public class compressedblocks {
         for (String entry : allowlist.items) {
             Identifier key = parseId(entry);
             if (key == null || key.getNamespace().equals(MOD_ID)
-                    || allowlist.blocks.contains(entry)) {
+                    || COMPRESSED_BLOCKS.containsKey(compressedName(key, 1))) {
                 continue;
             }
             Item source = getItem(key);
@@ -125,6 +133,9 @@ public class compressedblocks {
                 String name = compressedName(key, tier);
                 Item item = new Item(itemProperties(name));
                 event.register(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(MOD_ID, name), () -> item);
+                if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
+                    HANDLED_MODDED_ITEMS.add(fullId(key));
+                }
                 if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                     CREATIVE_TAB_HOLDERS.add(item);
                 }
@@ -132,6 +143,11 @@ public class compressedblocks {
             }
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed items", itemCount);
+        RuntimeGeneration.generateServerDatapack(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("world").resolve("datapacks"));
+        if (net.neoforged.fml.loading.FMLLoader.getCurrent().getDist() == net.neoforged.api.distmarker.Dist.CLIENT) {
+            RuntimeGeneration.generateClientResourcepack(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get());
+            // Pack enablement happens on ClientStarted (see CompressedBlocks).
+        }
     }
 
     private static Identifier parseId(String entry) {
@@ -239,7 +255,14 @@ public class compressedblocks {
                 throw new IllegalStateException("universal_allowlist.json missing; run tools/generate_universal.py");
             }
             String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return new Allowlist(normalize(extractArray(json, "blocks")), normalize(extractArray(json, "items")));
+            List<String> blocks = normalize(extractArray(json, "blocks"));
+            List<String> items = normalize(extractArray(json, "items"));
+            for (String entry : CompressedConfig.moddedAllowlist) {
+                String normalized = entry.contains(":") ? entry : "minecraft:" + entry;
+                if (!blocks.contains(normalized)) blocks.add(normalized);
+                if (!items.contains(normalized)) items.add(normalized);
+            }
+            return new Allowlist(blocks, items);
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load universal_allowlist.json", e);
         }

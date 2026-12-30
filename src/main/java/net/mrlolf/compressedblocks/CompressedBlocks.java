@@ -7,6 +7,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLPaths;
+import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.mrlolf.compressedblocks.block.compressedblocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
@@ -22,12 +23,21 @@ public class CompressedBlocks {
         container.registerConfig(ModConfig.Type.COMMON, CompressedConfig.SPEC);
         CompressedConfig.configFileName = "compressedblocks-common.toml";
         CompressedConfig.loadFromFile(FMLPaths.CONFIGDIR.get());
-        modBus.addListener(compressedblocks::onRegisterBlocks);
-        modBus.addListener(compressedblocks::onRegisterItems);
+        modBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, compressedblocks::onRegisterBlocks);
+        modBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, compressedblocks::onRegisterItems);
         if (CompressedConfig.creativeTab.equals("own")) {
             compressedblocks.TABS.register("compressedblocks", compressedblocks::createOwnTab);
             compressedblocks.TABS.register(modBus);
         }
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent event) -> {
+            try {
+                boolean added = event.getClient().getResourcePackRepository().addPack("file/" + RuntimeGeneration.PACK_ID);
+                LOGGER.info("Runtime generation: client pack added: {} selected={}", added, event.getClient().getResourcePackRepository().getSelectedIds());
+                event.getClient().reloadResourcePacks();
+            } catch (Throwable t) {
+                LOGGER.warn("Runtime generation: failed to enable client resourcepack", t);
+            }
+        });
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (!CompressedConfig.creativeTab.equals("building_blocks")
                     || !event.getTabKey().equals(compressedblocks.CREATIVE_TAB)) {
