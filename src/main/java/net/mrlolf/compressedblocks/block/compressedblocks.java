@@ -81,6 +81,7 @@ public class compressedblocks {
             for (int tier = 1; tier <= 8; tier++) {
                 String name = compressedName(key, tier);
                 BlockBehaviour.Properties baseProps = BlockBehaviour.Properties.of()
+                        .setId(blockKey(name))
                         .strength(TierData.HARDNESS[tier - 1], TierData.RESISTANCE[tier - 1])
                         .requiresCorrectToolForDrops()
                         .noOcclusion();
@@ -113,7 +114,7 @@ public class compressedblocks {
                 if (block == null) {
                     continue;
                 }
-                Item item = new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix());
+                Item item = new BlockItem(block, new Item.Properties().setId(itemKey(name)).useBlockDescriptionPrefix());
                 event.register(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath(MOD_ID, name), () -> item);
                 if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                     CREATIVE_TAB_HOLDERS.add(item);
@@ -133,7 +134,7 @@ public class compressedblocks {
             }
             for (int tier = 1; tier <= 8; tier++) {
                 String name = compressedName(key, tier);
-                Item item = new Item(new Item.Properties());
+                Item item = new Item(new Item.Properties().setId(itemKey(name)));
                 event.register(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath(MOD_ID, name), () -> item);
                 if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                     CREATIVE_TAB_HOLDERS.add(item);
@@ -165,6 +166,14 @@ public class compressedblocks {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    private static ResourceKey<Block> blockKey(String name) {
+        return ResourceKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(MOD_ID, name));
+    }
+
+    private static ResourceKey<Item> itemKey(String name) {
+        return ResourceKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath(MOD_ID, name));
     }
 
     private static Block getBlock(ResourceLocation key) {
