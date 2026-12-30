@@ -1,3 +1,18 @@
+## Unreleased — modpack integration
+
+- Preset datapacks in `datapacks/`: `tiers-1-4`, `no-high-tiers`,
+  `vanilla-only` (disable high-tier / modded crafting recipes).
+- KubeJS helpers (`examples/kubejs/server/compressedblocks_helper.js`):
+  `removeCompressedTiers`, `addCompressedToTag`, `blacklistCompressed`.
+- KubeJS config override: `compressedblocks_config.js` writes
+  `config/compressedblocks_override.json`, applied on next restart.
+- Storage tag: `compressedblocks:storage` (block + item, all tiers).
+- Modded-content generator now supports all versions
+  (`tools/modded_allowlist.txt`, extra mod jars).
+- JEI compression-chain view (optional, client-side): one entry per
+  source showing source -> x1..x8. Fabric 1.21.2-1.21.4 has no JEI
+  Fabric build, so no JEI plugin there.
+
 # Changelog
 
 ## 1.16 — modpack support
