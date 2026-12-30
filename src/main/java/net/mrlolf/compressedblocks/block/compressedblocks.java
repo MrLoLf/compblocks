@@ -112,7 +112,7 @@ public class compressedblocks {
                 .strength(HARDNESS[tier - 1], RESISTANCE[tier - 1]).requiresTool()
                 .registryKey(net.minecraft.registry.RegistryKey.of(
                         net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "block")),
-                                Identifier.of(MOD_ID, name)))));
+                                Identifier.of(MOD_ID, name)))
                 .lootTable(java.util.Optional.of(net.minecraft.registry.RegistryKey.of(
                         net.minecraft.registry.RegistryKey.ofRegistry(Identifier.of("minecraft", "loot_table")),
                         Identifier.of(MOD_ID, "blocks/" + name))));
