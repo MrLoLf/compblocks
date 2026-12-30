@@ -1,6 +1,6 @@
 package net.mrlolf.compressedblocks.integration.jei;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
