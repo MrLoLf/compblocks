@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_pointed_dripstone_x1",
+    "compressedblocks:compressed_pointed_dripstone_x2",
+    "compressedblocks:compressed_pointed_dripstone_x3",
+    "compressedblocks:compressed_pointed_dripstone_x4",
+    "compressedblocks:compressed_pointed_dripstone_x5",
+    "compressedblocks:compressed_pointed_dripstone_x6",
+    "compressedblocks:compressed_pointed_dripstone_x7",
+    "compressedblocks:compressed_pointed_dripstone_x8"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_stonecutter_x1",
+    "compressedblocks:compressed_stonecutter_x2",
+    "compressedblocks:compressed_stonecutter_x3",
+    "compressedblocks:compressed_stonecutter_x4",
+    "compressedblocks:compressed_stonecutter_x5",
+    "compressedblocks:compressed_stonecutter_x6",
+    "compressedblocks:compressed_stonecutter_x7",
+    "compressedblocks:compressed_stonecutter_x8"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_ancient_debris_x1",
+    "compressedblocks:compressed_ancient_debris_x2",
+    "compressedblocks:compressed_ancient_debris_x3",
+    "compressedblocks:compressed_ancient_debris_x4",
+    "compressedblocks:compressed_ancient_debris_x5",
+    "compressedblocks:compressed_ancient_debris_x6",
+    "compressedblocks:compressed_ancient_debris_x7",
+    "compressedblocks:compressed_ancient_debris_x8"
+  ]
+}

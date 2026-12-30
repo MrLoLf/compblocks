@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_gold_ingot_x1",
+    "compressedblocks:compressed_gold_ingot_x2",
+    "compressedblocks:compressed_gold_ingot_x3",
+    "compressedblocks:compressed_gold_ingot_x4",
+    "compressedblocks:compressed_gold_ingot_x5",
+    "compressedblocks:compressed_gold_ingot_x6",
+    "compressedblocks:compressed_gold_ingot_x7",
+    "compressedblocks:compressed_gold_ingot_x8"
+  ]
+}
