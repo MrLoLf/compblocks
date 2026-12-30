@@ -1,0 +1,102 @@
+# Modpack authors
+
+Compressed Blocks is designed to be a passive storage layer: compressed
+blocks and items are inert, use vanilla crafting recipes, and work with
+any mod that handles ordinary blocks/items (storage, creative tabs,
+recipe browsers). No integration code is required for most modpacks.
+
+## Config
+
+### Fabric
+`config/compressedblocks.json` (created on first run):
+
+```json
+{
+  "creative_max_tiers": 8,
+  "creative_tab": "building_blocks",
+  "gravity_blocks": true,
+  "flammability": true,
+  "creative_blacklist": []
+}
+```
+
+### NeoForge
+`config/compressedblocks-local.toml` (or `compressedblocks-common.toml`
+on older loaders), same options as TOML:
+
+```toml
+[general]
+creative_max_tiers = 8
+creative_tab = "building_blocks"
+gravity_blocks = true
+flammability = true
+creative_blacklist = []
+```
+
+| Option | Effect |
+|---|---|
+| `creative_max_tiers` (1–8) | Max tier shown in the creative tab. Registration always covers all 8 tiers (datapack recipes/tags reference every tier). |
+| `creative_tab` | `building_blocks` (default), `own` (dedicated tab), or `hidden`. On 1.18.2 and older, `own` falls back to `building_blocks`. |
+| `gravity_blocks` | `false` makes sand/gravel compressed blocks plain cubes instead of falling blocks. |
+| `flammability` | `false` disables fire inheritance from source blocks. |
+| `creative_blacklist` | Source IDs (`namespace:path` or bare `path` for minecraft) hidden from the creative tab. |
+
+Config is read at mod initialization; restart the server to apply changes.
+
+## Tags
+
+- `c:*` item tags now include compressed variants of every allowed
+  material (e.g. `c:stone` includes `compressed_stone_x1`–`x8`).
+- New `compressedblocks` tags:
+  - `compressedblocks/tags/block/x1`–`x8` and `.../tags/item/x1`–`x8`
+    (all compressed blocks/items of a tier)
+  - `compressedblocks/tags/block/compressed_<material>` and
+    `.../tags/item/compressed_<material>` (all tiers of one source)
+
+Use these in recipes/tags of other mods, or add compressed variants to
+your own tags via datapack (`"replace": false`).
+
+## Removing / changing recipes
+
+All recipes are vanilla `crafting_shaped`/`crafting_shapeless` datapack
+files under `data/compressedblocks/recipe/`. Override or remove them with
+a higher-priority datapack, or with KubeJS (see `examples/kubejs/`).
+
+## KubeJS
+
+No KubeJS binding is required: recipes and tags are plain datapack
+content. Examples in `examples/kubejs/` show removing high-tier recipes
+and adding compressed variants to custom tags.
+
+## JEI / REI / EMI
+
+No plugin needed: all recipes are vanilla crafting recipes and appear
+automatically in JEI, REI, and EMI.
+
+## Storage mods
+
+Compressed blocks/items are ordinary blocks/items, so AE2,
+Sophisticated Storage, Shulker Boxonator, Storage Drawers, etc. handle
+them without integration code.
+
+## Modded content (build-time)
+
+To compress blocks/items from other mods, edit
+`tools/modded_allowlist.txt` (one `namespace:path` per line) and run:
+
+```
+python3 tools/generate_universal.py <minecraft-client.jar> <mod-jar>...
+```
+
+This generates faithful darkened assets, recipes, loot tables, and
+language entries for the allowlisted modded content. Only the 26.4.1
+build currently ships the extended generator; other versions accept
+`namespace:path` allowlist entries in Java but their pre-generated
+resources only cover vanilla content.
+
+## Loader notes
+
+- **NeoForge**: each NeoForge version pins to a single Minecraft version
+  (e.g. NeoForge 20.6.x only runs on 1.20.6), so NeoForge builds are
+  single-MC-version jars. Fabric builds combine MC ranges.
+- **Fabric**: combined branches cover ranges (e.g. `1.21.5-1.21.11`).
