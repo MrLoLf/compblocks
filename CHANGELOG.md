@@ -1,4 +1,4 @@
-## Unreleased — modpack integration
+## 1.17 — modpack integration
 
 - Preset datapacks in `datapacks/`: `tiers-1-4`, `no-high-tiers`,
   `vanilla-only` (disable high-tier / modded crafting recipes).
