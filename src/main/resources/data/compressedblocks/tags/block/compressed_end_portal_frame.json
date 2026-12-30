@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_end_portal_frame_x1",
+    "compressedblocks:compressed_end_portal_frame_x2",
+    "compressedblocks:compressed_end_portal_frame_x3",
+    "compressedblocks:compressed_end_portal_frame_x4",
+    "compressedblocks:compressed_end_portal_frame_x5",
+    "compressedblocks:compressed_end_portal_frame_x6",
+    "compressedblocks:compressed_end_portal_frame_x7",
+    "compressedblocks:compressed_end_portal_frame_x8"
+  ]
+}

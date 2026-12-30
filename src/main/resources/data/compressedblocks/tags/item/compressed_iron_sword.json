@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_iron_sword_x1",
+    "compressedblocks:compressed_iron_sword_x2",
+    "compressedblocks:compressed_iron_sword_x3",
+    "compressedblocks:compressed_iron_sword_x4",
+    "compressedblocks:compressed_iron_sword_x5",
+    "compressedblocks:compressed_iron_sword_x6",
+    "compressedblocks:compressed_iron_sword_x7",
+    "compressedblocks:compressed_iron_sword_x8"
+  ]
+}

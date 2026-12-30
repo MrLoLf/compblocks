@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_wheat_x1",
+    "compressedblocks:compressed_wheat_x2",
+    "compressedblocks:compressed_wheat_x3",
+    "compressedblocks:compressed_wheat_x4",
+    "compressedblocks:compressed_wheat_x5",
+    "compressedblocks:compressed_wheat_x6",
+    "compressedblocks:compressed_wheat_x7",
+    "compressedblocks:compressed_wheat_x8"
+  ]
+}

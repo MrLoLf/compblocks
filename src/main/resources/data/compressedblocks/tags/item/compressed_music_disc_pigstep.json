@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_music_disc_pigstep_x1",
+    "compressedblocks:compressed_music_disc_pigstep_x2",
+    "compressedblocks:compressed_music_disc_pigstep_x3",
+    "compressedblocks:compressed_music_disc_pigstep_x4",
+    "compressedblocks:compressed_music_disc_pigstep_x5",
+    "compressedblocks:compressed_music_disc_pigstep_x6",
+    "compressedblocks:compressed_music_disc_pigstep_x7",
+    "compressedblocks:compressed_music_disc_pigstep_x8"
+  ]
+}

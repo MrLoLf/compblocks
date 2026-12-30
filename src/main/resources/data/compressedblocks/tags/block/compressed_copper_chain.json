@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_copper_chain_x1",
+    "compressedblocks:compressed_copper_chain_x2",
+    "compressedblocks:compressed_copper_chain_x3",
+    "compressedblocks:compressed_copper_chain_x4",
+    "compressedblocks:compressed_copper_chain_x5",
+    "compressedblocks:compressed_copper_chain_x6",
+    "compressedblocks:compressed_copper_chain_x7",
+    "compressedblocks:compressed_copper_chain_x8"
+  ]
+}

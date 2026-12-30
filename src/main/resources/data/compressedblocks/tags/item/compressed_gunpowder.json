@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_gunpowder_x1",
+    "compressedblocks:compressed_gunpowder_x2",
+    "compressedblocks:compressed_gunpowder_x3",
+    "compressedblocks:compressed_gunpowder_x4",
+    "compressedblocks:compressed_gunpowder_x5",
+    "compressedblocks:compressed_gunpowder_x6",
+    "compressedblocks:compressed_gunpowder_x7",
+    "compressedblocks:compressed_gunpowder_x8"
+  ]
+}

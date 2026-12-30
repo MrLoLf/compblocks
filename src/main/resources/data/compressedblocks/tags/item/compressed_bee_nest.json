@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_bee_nest_x1",
+    "compressedblocks:compressed_bee_nest_x2",
+    "compressedblocks:compressed_bee_nest_x3",
+    "compressedblocks:compressed_bee_nest_x4",
+    "compressedblocks:compressed_bee_nest_x5",
+    "compressedblocks:compressed_bee_nest_x6",
+    "compressedblocks:compressed_bee_nest_x7",
+    "compressedblocks:compressed_bee_nest_x8"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_painting_x1",
+    "compressedblocks:compressed_painting_x2",
+    "compressedblocks:compressed_painting_x3",
+    "compressedblocks:compressed_painting_x4",
+    "compressedblocks:compressed_painting_x5",
+    "compressedblocks:compressed_painting_x6",
+    "compressedblocks:compressed_painting_x7",
+    "compressedblocks:compressed_painting_x8"
+  ]
+}
