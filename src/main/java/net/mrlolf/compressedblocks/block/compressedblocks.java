@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.InfestedRotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
 import net.mrlolf.compressedblocks.util.TierData;
@@ -44,15 +45,13 @@ import static net.mrlolf.compressedblocks.CompressedBlocks.MOD_ID;
  */
 public class compressedblocks {
 
-    public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(BuiltInRegistries.BLOCK, MOD_ID);
-    public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(BuiltInRegistries.ITEM, MOD_ID);
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB, MOD_ID);
 
     /** All registered items, for the building_blocks creative tab. */
-    public static final List<DeferredHolder<Item, Item>> CREATIVE_TAB_HOLDERS = new ArrayList<>();
+    public static final List<Item> CREATIVE_TAB_HOLDERS = new ArrayList<>();
+    /** Compressed blocks created in the BLOCK RegisterEvent, by registry path. */
+    private static final Map<String, Block> COMPRESSED_BLOCKS = new java.util.LinkedHashMap<>();
 
     public static final ResourceKey<CreativeModeTab> CREATIVE_TAB =
             ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(),
@@ -60,13 +59,15 @@ public class compressedblocks {
 
     private static final Pattern QUOTED = Pattern.compile("\"([^\"]+)\"");
 
-    public static void registerBlocks() {
-        CompressedBlocks.LOGGER.info("Registering Blocks for " + MOD_ID);
+    public static void onRegisterBlocks(RegisterEvent event) {
+        if (!event.getRegistryKey().equals(BuiltInRegistries.BLOCK.key())) {
+            return;
+        }
         Allowlist allowlist = loadAllowlist();
-        int blockCount = 0, itemCount = 0;
-
-        for (Identifier key : new ArrayList<>(BuiltInRegistries.BLOCK.keySet())) {
-            if (!allowlist.blocks.contains(fullId(key))) {
+        int blockCount = 0;
+        for (String entry : allowlist.blocks) {
+            Identifier key = parseId(entry);
+            if (key == null || key.getNamespace().equals(MOD_ID)) {
                 continue;
             }
             Block source = getBlock(key);
@@ -76,38 +77,66 @@ public class compressedblocks {
             boolean flammable = CompressedConfig.flammability && isFlammable(source);
             for (int tier = 1; tier <= 8; tier++) {
                 String name = compressedName(key, tier);
-                final Block src = source;
-                final boolean flam = flammable;
-                final int t = tier;
-                // Create the Block lazily: Block's constructor registers an
-                // intrusive registry holder, which fails once registries are
-                // frozen. DeferredRegister suppliers run during RegisterEvent.
-                DeferredHolder<Block, Block> holder = BLOCKS.register(name,
-                        () -> createCompressedBlock(src, name, flam, t));
-                registerBlockItem(key, name, holder, t);
+                Block block = createCompressedBlock(source, name, flammable, tier);
+                event.register(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(MOD_ID, name), () -> block);
+                COMPRESSED_BLOCKS.put(name, block);
                 blockCount++;
             }
         }
+        CompressedBlocks.LOGGER.info("Registered {} compressed blocks", blockCount);
+    }
 
-        for (Identifier key : new ArrayList<>(BuiltInRegistries.ITEM.keySet())) {
-            if (!allowlist.items.contains(fullId(key))) {
+    public static void onRegisterItems(RegisterEvent event) {
+        if (!event.getRegistryKey().equals(BuiltInRegistries.ITEM.key())) {
+            return;
+        }
+        Allowlist allowlist = loadAllowlist();
+        int itemCount = 0;
+        for (String entry : allowlist.blocks) {
+            Identifier key = parseId(entry);
+            if (key == null || key.getNamespace().equals(MOD_ID)) {
                 continue;
-            }
-            Item source = getItem(key);
-            if (source == null || source == Items.AIR || allowlist.blocks.contains(fullId(key))) {
-                continue;  // BlockItem already handled as a block above
             }
             for (int tier = 1; tier <= 8; tier++) {
                 String name = compressedName(key, tier);
-                DeferredHolder<Item, Item> holder = ITEMS.register(name,
-                        () -> new Item(itemProperties(name)));
+                Block block = COMPRESSED_BLOCKS.get(name);
+                if (block == null) {
+                    continue;
+                }
+                Item item = new BlockItem(block, itemProperties(name).useBlockDescriptionPrefix());
+                event.register(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(MOD_ID, name), () -> item);
                 if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
-                    CREATIVE_TAB_HOLDERS.add(holder);
+                    CREATIVE_TAB_HOLDERS.add(item);
                 }
                 itemCount++;
             }
         }
-        CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
+        for (String entry : allowlist.items) {
+            Identifier key = parseId(entry);
+            if (key == null || key.getNamespace().equals(MOD_ID)
+                    || allowlist.blocks.contains(entry)) {
+                continue;
+            }
+            Item source = getItem(key);
+            if (source == null || source == Items.AIR) {
+                continue;
+            }
+            for (int tier = 1; tier <= 8; tier++) {
+                String name = compressedName(key, tier);
+                Item item = new Item(itemProperties(name));
+                event.register(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(MOD_ID, name), () -> item);
+                if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
+                    CREATIVE_TAB_HOLDERS.add(item);
+                }
+                itemCount++;
+            }
+        }
+        CompressedBlocks.LOGGER.info("Registered {} compressed items", itemCount);
+    }
+
+    private static Identifier parseId(String entry) {
+        String[] parts = entry.split(":", 2);
+        return parts.length == 2 ? Identifier.fromNamespaceAndPath(parts[0], parts[1]) : null;
     }
 
     private static Block createCompressedBlock(Block source, String name, boolean flammable, int tier) {
@@ -141,14 +170,6 @@ public class compressedblocks {
         return new CompressedBlock(props, flammable, tier);
     }
 
-    private static void registerBlockItem(Identifier key, String name, DeferredHolder<Block, Block> blockHolder, int tier) {
-        DeferredHolder<Item, Item> holder = ITEMS.register(name,
-                () -> new BlockItem(blockHolder.get(), itemProperties(name).useBlockDescriptionPrefix()));
-        if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
-            CREATIVE_TAB_HOLDERS.add(holder);
-        }
-    }
-
     private static boolean isFlammable(Block source) {
         try {
             return ((FireBlock) Blocks.FIRE).getIgniteOdds(source.defaultBlockState()) > 0;
@@ -180,8 +201,8 @@ public class compressedblocks {
                     if (!CompressedConfig.creativeTab.equals("own")) {
                         return;
                     }
-                    for (var holder : CREATIVE_TAB_HOLDERS) {
-                        output.accept(new net.minecraft.world.item.ItemStack(holder.get()));
+                    for (Item item : CREATIVE_TAB_HOLDERS) {
+                        output.accept(new net.minecraft.world.item.ItemStack(item));
                     }
                 })
                 .build();
