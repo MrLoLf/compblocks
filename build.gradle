@@ -28,6 +28,10 @@ loom {
 	}
 }
 
+repositories {
+	maven { url = 'https://maven.blamejared.com' }
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -35,6 +39,10 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// JEI: optional, client-side only. Plugin code lives in integration/jei
+	// and is only loaded when JEI is installed.
+	modCompileOnlyApi "mezz.jei:jei-${project.minecraft_version}-fabric-api:32.5.0.17"
+	modRuntimeOnly "mezz.jei:jei-${project.minecraft_version}-fabric:32.5.0.17"
 }
 
 processResources {
