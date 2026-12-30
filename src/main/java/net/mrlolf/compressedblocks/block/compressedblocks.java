@@ -25,6 +25,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -111,7 +112,7 @@ public class compressedblocks {
                 if (block == null) {
                     continue;
                 }
-                Item item = new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix());
+                Item item = new BlockItem(block, new Item.Properties());
                 event.register(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, name), () -> item);
                 if (CompressedConfig.showInCreativeTab(key.getNamespace(), key.getPath(), tier)) {
                     CREATIVE_TAB_HOLDERS.add(item);
