@@ -8,6 +8,7 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -28,12 +29,12 @@ import java.util.List;
 @JeiPlugin
 public final class CompressedBlocksJeiPlugin implements IModPlugin {
     public static final IRecipeType<CompressionChainRecipe> COMPRESSION_CHAIN =
-            IRecipeType.create(new ResourceLocation("compressedblocks", "compression_chain"),
+            IRecipeType.create(ResourceLocation.fromNamespaceAndPath("compressedblocks", "compression_chain"),
                                CompressionChainRecipe.class);
 
     @Override
-    public Identifier getPluginUid() {
-        return new ResourceLocation("compressedblocks", "jei_plugin");
+    public ResourceLocation getPluginUid() {
+        return ResourceLocation.fromNamespaceAndPath("compressedblocks", "jei_plugin");
     }
 
     @Override
@@ -51,7 +52,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
             if (!seen.add(ns + ":" + path)) {
                 continue;
             }
-            Item source = lookup(new ResourceLocation(ns, path));
+            Item source = lookup(ResourceLocation.fromNamespaceAndPath(ns, path));
             if (source == null || source == Items.AIR) {
                 continue;
             }
@@ -61,7 +62,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
                 String name = ns.equals("minecraft")
                         ? "compressed_" + path + "_x" + t
                         : "compressed_" + ns + "_" + path + "_x" + t;
-                Item item = lookup(new ResourceLocation("compressedblocks", name));
+                Item item = lookup(ResourceLocation.fromNamespaceAndPath("compressedblocks", name));
                 if (item == null || item == Items.AIR) {
                     complete = false;
                     break;
@@ -81,7 +82,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
             String name = ns.equals("minecraft")
                     ? "compressed_" + path + "_x1"
                     : "compressed_" + ns + "_" + path + "_x1";
-            Item item = lookup(new ResourceLocation("compressedblocks", name));
+            Item item = lookup(ResourceLocation.fromNamespaceAndPath("compressedblocks", name));
             if (item != null && item != Items.AIR) {
                 return new ItemStack(item);
             }
@@ -90,7 +91,7 @@ public final class CompressedBlocksJeiPlugin implements IModPlugin {
     }
 
     private static Item lookup(ResourceLocation id) {
-        return BuiltInRegistries.ITEM.get(id);
+        return BuiltInRegistries.ITEM.get(id).map(Holder.Reference::value).orElse(null);
     }
 
     private static List<String[]> loadAllowlist() {
