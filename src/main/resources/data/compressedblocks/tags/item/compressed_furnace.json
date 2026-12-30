@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_furnace_x1",
+    "compressedblocks:compressed_furnace_x2",
+    "compressedblocks:compressed_furnace_x3",
+    "compressedblocks:compressed_furnace_x4",
+    "compressedblocks:compressed_furnace_x5",
+    "compressedblocks:compressed_furnace_x6",
+    "compressedblocks:compressed_furnace_x7",
+    "compressedblocks:compressed_furnace_x8"
+  ]
+}

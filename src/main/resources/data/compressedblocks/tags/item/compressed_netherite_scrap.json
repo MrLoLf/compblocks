@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_netherite_scrap_x1",
+    "compressedblocks:compressed_netherite_scrap_x2",
+    "compressedblocks:compressed_netherite_scrap_x3",
+    "compressedblocks:compressed_netherite_scrap_x4",
+    "compressedblocks:compressed_netherite_scrap_x5",
+    "compressedblocks:compressed_netherite_scrap_x6",
+    "compressedblocks:compressed_netherite_scrap_x7",
+    "compressedblocks:compressed_netherite_scrap_x8"
+  ]
+}

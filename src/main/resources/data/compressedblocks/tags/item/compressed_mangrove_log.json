@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_mangrove_log_x1",
+    "compressedblocks:compressed_mangrove_log_x2",
+    "compressedblocks:compressed_mangrove_log_x3",
+    "compressedblocks:compressed_mangrove_log_x4",
+    "compressedblocks:compressed_mangrove_log_x5",
+    "compressedblocks:compressed_mangrove_log_x6",
+    "compressedblocks:compressed_mangrove_log_x7",
+    "compressedblocks:compressed_mangrove_log_x8"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_sculk_catalyst_x1",
+    "compressedblocks:compressed_sculk_catalyst_x2",
+    "compressedblocks:compressed_sculk_catalyst_x3",
+    "compressedblocks:compressed_sculk_catalyst_x4",
+    "compressedblocks:compressed_sculk_catalyst_x5",
+    "compressedblocks:compressed_sculk_catalyst_x6",
+    "compressedblocks:compressed_sculk_catalyst_x7",
+    "compressedblocks:compressed_sculk_catalyst_x8"
+  ]
+}

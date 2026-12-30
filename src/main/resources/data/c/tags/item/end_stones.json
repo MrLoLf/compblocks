@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "minecraft:end_stone"
+    "minecraft:end_stone",
+    "compressedblocks:compressed_end_stone_x1",
+    "compressedblocks:compressed_end_stone_x2",
+    "compressedblocks:compressed_end_stone_x3",
+    "compressedblocks:compressed_end_stone_x4",
+    "compressedblocks:compressed_end_stone_x5",
+    "compressedblocks:compressed_end_stone_x6",
+    "compressedblocks:compressed_end_stone_x7",
+    "compressedblocks:compressed_end_stone_x8"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_golden_dandelion_x1",
+    "compressedblocks:compressed_golden_dandelion_x2",
+    "compressedblocks:compressed_golden_dandelion_x3",
+    "compressedblocks:compressed_golden_dandelion_x4",
+    "compressedblocks:compressed_golden_dandelion_x5",
+    "compressedblocks:compressed_golden_dandelion_x6",
+    "compressedblocks:compressed_golden_dandelion_x7",
+    "compressedblocks:compressed_golden_dandelion_x8"
+  ]
+}

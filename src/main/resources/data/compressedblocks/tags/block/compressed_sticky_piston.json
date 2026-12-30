@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_sticky_piston_x1",
+    "compressedblocks:compressed_sticky_piston_x2",
+    "compressedblocks:compressed_sticky_piston_x3",
+    "compressedblocks:compressed_sticky_piston_x4",
+    "compressedblocks:compressed_sticky_piston_x5",
+    "compressedblocks:compressed_sticky_piston_x6",
+    "compressedblocks:compressed_sticky_piston_x7",
+    "compressedblocks:compressed_sticky_piston_x8"
+  ]
+}

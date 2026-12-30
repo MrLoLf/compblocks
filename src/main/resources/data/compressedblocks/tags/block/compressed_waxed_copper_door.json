@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_waxed_copper_door_x1",
+    "compressedblocks:compressed_waxed_copper_door_x2",
+    "compressedblocks:compressed_waxed_copper_door_x3",
+    "compressedblocks:compressed_waxed_copper_door_x4",
+    "compressedblocks:compressed_waxed_copper_door_x5",
+    "compressedblocks:compressed_waxed_copper_door_x6",
+    "compressedblocks:compressed_waxed_copper_door_x7",
+    "compressedblocks:compressed_waxed_copper_door_x8"
+  ]
+}

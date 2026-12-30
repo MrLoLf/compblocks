@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "compressedblocks:compressed_music_disc_bounce_x1",
+    "compressedblocks:compressed_music_disc_bounce_x2",
+    "compressedblocks:compressed_music_disc_bounce_x3",
+    "compressedblocks:compressed_music_disc_bounce_x4",
+    "compressedblocks:compressed_music_disc_bounce_x5",
+    "compressedblocks:compressed_music_disc_bounce_x6",
+    "compressedblocks:compressed_music_disc_bounce_x7",
+    "compressedblocks:compressed_music_disc_bounce_x8"
+  ]
+}
