@@ -27,6 +27,8 @@ public final class CompressedConfig {
     public static String creativeTab = "building_blocks";
     public static boolean gravityBlocks = true;
     public static boolean flammability = true;
+    /** Modded sources to compress at runtime, as "namespace:path". Presence-gated. */
+    public static List<String> moddedAllowlist = List.of();
     /** Source IDs hidden from the creative tab, "namespace:path" or bare "path". */
     public static List<String> creativeBlacklist = List.of();
 
@@ -36,7 +38,8 @@ public final class CompressedConfig {
               "creative_tab": "building_blocks",
               "gravity_blocks": true,
               "flammability": true,
-              "creative_blacklist": []
+              "creative_blacklist": [],
+              "modded_allowlist": []
             }
             """;
 
@@ -82,6 +85,13 @@ public final class CompressedConfig {
         }
         if (obj.has("flammability")) {
             flammability = obj.get("flammability").getAsBoolean();
+        }
+        if (obj.has("modded_allowlist") && obj.get("modded_allowlist").isJsonArray()) {
+            List<String> out = new ArrayList<>();
+            for (JsonElement e : obj.getAsJsonArray("modded_allowlist")) {
+                out.add(e.getAsString());
+            }
+            moddedAllowlist = out;
         }
         if (obj.has("creative_blacklist") && obj.get("creative_blacklist").isJsonArray()) {
             List<String> out = new ArrayList<>();
