@@ -26,6 +26,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -145,7 +146,7 @@ public class compressedblocks {
 
     private static ResourceLocation parseId(String entry) {
         String[] parts = entry.split(":", 2);
-        return parts.length == 2 ? new ResourceLocation(parts[0], parts[1]) : null;
+        return parts.length == 2 ? ResourceLocation.fromNamespaceAndPath(parts[0], parts[1]) : null;
     }
 
     private static Block createCompressedBlock(Block source, boolean flammable, int tier, BlockBehaviour.Properties props) {
