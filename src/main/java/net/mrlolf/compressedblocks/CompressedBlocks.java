@@ -2,7 +2,6 @@ package net.mrlolf.compressedblocks;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 import net.mrlolf.compressedblocks.block.compressedblocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
@@ -19,19 +18,6 @@ public class CompressedBlocks implements ModInitializer {
         CompressedConfig.load();
         compressedblocks.registerBlocks();
         ModRegistries.registerModStuffs();
-        ServerLifecycleEvents.START_DATA_PACK_RELOAD.register((server, resourceManager) -> {
-            RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
-            try {
-                var mgr = server.getDataPackManager();
-                mgr.scanPacks();
-                java.util.Collection<String> selected = new java.util.ArrayList<>(mgr.getEnabledIds());
-                if (!selected.contains("file/" + RuntimeGeneration.PACK_ID)) selected.add("file/" + RuntimeGeneration.PACK_ID);
-                mgr.setEnabledProfiles(selected);
-                LOGGER.info("Runtime generation: datapack enabled: {}", mgr.getEnabledIds().contains("file/" + RuntimeGeneration.PACK_ID));
-            } catch (Throwable t) {
-                LOGGER.warn("Runtime generation: failed to enable datapack", t);
-            }
-        });
         if (CompressedConfig.creativeTab.equals("own")) {
             compressedblocks.registerOwnTab();
         } else if (CompressedConfig.creativeTab.equals("building_blocks")) {
