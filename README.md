@@ -1,5 +1,7 @@
 # Compressed blocks mod for Fabric and NeoForge
 
+![Downloads](https://img.shields.io/modrinth/dt/LIv30E74) ![Stars](https://img.shields.io/github/stars/MrLoLf/compblocks)
+
 Fabric API required on Fabric. NeoForge builds need only NeoForge.
 
 I got inspired by [Compressed Blocks for Fabric](https://www.curseforge.com/minecraft/mc-mods/compressed-blocks-for-fabric "Compressed Blocks for Fabric") so check it out if you need this mod for an older Minecraft version.
@@ -13,6 +15,13 @@ This mod allows you to compress **every block and item in the game** into conden
 - Crafting recipes for every tier, plus uncrafting (1 → 9 of the previous tier) and recipe-unlock advancements.
 - Compressed blocks are inert storage cubes with darkened textures (darker per tier, with a darkened edge frame). Logs keep their orientation, sand/gravel keep gravity, and flammability and tool requirements are inherited from the source block. Compressed items are plain storage items.
 - Transparent blocks (glass, leaves, plants, …) stay transparent and render correctly — the block below shows through.
+
+## Compatibility
+
+- **Storage / tech mods**: AE2, Mekanism, Create, Sophisticated Storage, Storage Drawers — compressed blocks/items are ordinary blocks/items, no integration code needed.
+- **Modded content**: `modded_allowlist` config generates compressed variants at runtime (presence-gated); `blacklist` removes any variant entirely. See [MODPACK.md](MODPACK.md).
+- **Recipe browsers**: JEI (compression-chain plugin), REI, EMI — all recipes are vanilla crafting recipes.
+- **KubeJS**: recipes and tags are plain datapack content, see `examples/kubejs/`.
 
 ## Requirements
 
