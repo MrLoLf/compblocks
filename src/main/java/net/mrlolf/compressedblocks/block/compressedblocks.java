@@ -72,7 +72,8 @@ public class compressedblocks {
         int blockCount = 0;
         for (String entry : allowlist.blocks) {
             Identifier key = parseId(entry);
-            if (key == null || key.getNamespace().equals(MOD_ID)) {
+            if (key == null || key.getNamespace().equals(MOD_ID)
+                    || CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())) {
                 continue;
             }
             Block source = getBlock(key);
@@ -102,7 +103,8 @@ public class compressedblocks {
         int itemCount = 0;
         for (String entry : allowlist.blocks) {
             Identifier key = parseId(entry);
-            if (key == null || key.getNamespace().equals(MOD_ID)) {
+            if (key == null || key.getNamespace().equals(MOD_ID)
+                    || CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())) {
                 continue;
             }
             for (int tier = 1; tier <= 8; tier++) {
@@ -122,6 +124,7 @@ public class compressedblocks {
         for (String entry : allowlist.items) {
             Identifier key = parseId(entry);
             if (key == null || key.getNamespace().equals(MOD_ID)
+                    || CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())
                     || COMPRESSED_BLOCKS.containsKey(compressedName(key, 1))) {
                 continue;
             }

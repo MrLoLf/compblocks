@@ -31,12 +31,15 @@ public final class CompressedConfig {
     /** Modded sources to compress at runtime, as "namespace:path". Presence-gated.
      *  entries whose source is not registered at runtime are skipped. */
     public static List<String> moddedAllowlist = List.of();
+    /** Sources fully removed: no compressed blocks/items registered, recipes overridden. */
+    public static List<String> blacklist = List.of();
     /** Source IDs to skip, as "namespace:path" (or bare "path" for minecraft). */
 
 
     private static final ModConfigSpec.ConfigValue<Integer> CREATIVE_MAX_TIERS;
     private static final ModConfigSpec.ConfigValue<List<String>> CREATIVE_BLACKLIST;
     private static final ModConfigSpec.ConfigValue<List<String>> MODDED_ALLOWLIST;
+    private static final ModConfigSpec.ConfigValue<List<String>> BLACKLIST;
     private static final ModConfigSpec.ConfigValue<String> CREATIVE_TAB;
     private static final ModConfigSpec.ConfigValue<Boolean> GRAVITY_BLOCKS;
     private static final ModConfigSpec.ConfigValue<Boolean> FLAMMABILITY;
@@ -49,6 +52,7 @@ public final class CompressedConfig {
         CREATIVE_MAX_TIERS = builder.defineInRange("creative_max_tiers", 8, 1, 8);
         CREATIVE_BLACKLIST = builder.define("creative_blacklist", List.of());
         MODDED_ALLOWLIST = builder.define("modded_allowlist", List.of());
+        BLACKLIST = builder.define("blacklist", List.of());
         CREATIVE_TAB = builder.define("creative_tab", "building_blocks");
         GRAVITY_BLOCKS = builder.define("gravity_blocks", true);
         FLAMMABILITY = builder.define("flammability", true);
@@ -90,6 +94,7 @@ public final class CompressedConfig {
                     case "flammability" -> flammability = parseBool(v, true);
                     case "creative_blacklist" -> creativeBlacklist = parseStringList(v);
                     case "modded_allowlist" -> moddedAllowlist = parseStringList(v);
+                    case "blacklist" -> blacklist = parseStringList(v);
                     default -> { /* ignore unknown keys */ }
                 }
             }
@@ -111,6 +116,7 @@ public final class CompressedConfig {
             flammability = true
             creative_blacklist = []
             modded_allowlist = []
+            blacklist = []
             """;
 
     private static int parseInt(String v, int dflt) {
@@ -184,6 +190,10 @@ public final class CompressedConfig {
         } catch (Exception e) {
             CompressedBlocks.LOGGER.warn("Failed to read config override {}, ignoring", file, e);
         }
+    }
+
+    public static boolean isBlacklisted(String namespace, String path) {
+        return blacklist.contains(namespace + ":" + path) || blacklist.contains(path);
     }
 
     public static boolean isCreativeBlacklisted(String namespace, String path) {
