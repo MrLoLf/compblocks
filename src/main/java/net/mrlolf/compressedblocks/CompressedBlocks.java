@@ -2,7 +2,6 @@ package net.mrlolf.compressedblocks;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 import net.mrlolf.compressedblocks.block.compressedblocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
@@ -19,8 +18,6 @@ public class CompressedBlocks implements ModInitializer {
         CompressedConfig.load();
         compressedblocks.registerBlocks();
         ModRegistries.registerModStuffs();
-        ServerLifecycleEvents.START_DATA_PACK_RELOAD.register((server, resourceManager) -> {
-            RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
             try {
                 var mgr = server.getDataPackManager();
                 mgr.scanPacks();

@@ -18,6 +18,7 @@ import net.minecraft.util.Identifier;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
 import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
+import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -91,6 +92,7 @@ public class compressedblocks {
         blockItemHandled.add(fullId(key));
         if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
             HANDLED_MODDED_BLOCKS.add(fullId(key));
+            RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
         }
         return count;
     }
@@ -115,6 +117,7 @@ public class compressedblocks {
         }
         if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
             HANDLED_MODDED_ITEMS.add(fullId(key));
+            RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
         }
         return count;
     }
