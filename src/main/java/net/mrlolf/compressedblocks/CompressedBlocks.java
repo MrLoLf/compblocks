@@ -9,6 +9,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.mrlolf.compressedblocks.block.compressedblocks;
+import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -17,6 +18,7 @@ import org.apache.logging.log4j.Logger;
 public class CompressedBlocks {
     public static final String MOD_ID = "compressedblocks";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
+    private static boolean clientPackEnabled;
 
     public CompressedBlocks(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, CompressedConfig.SPEC);
@@ -28,6 +30,20 @@ public class CompressedBlocks {
             compressedblocks.TABS.register("compressedblocks", compressedblocks::createOwnTab);
             compressedblocks.TABS.register(modBus);
         }
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> {
+            if (clientPackEnabled) return;
+            clientPackEnabled = true;
+            try {
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                if (mc != null) {
+                    boolean added = mc.getResourcePackRepository().addPack("file/" + RuntimeGeneration.PACK_ID);
+                    LOGGER.info("Runtime generation: client pack added: {} selected={}", added, mc.getResourcePackRepository().getSelectedIds());
+                    mc.reloadResourcePacks();
+                }
+            } catch (Throwable t) {
+                LOGGER.warn("Runtime generation: failed to enable client resourcepack", t);
+            }
+        });
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (!CompressedConfig.creativeTab.equals("building_blocks")
                     || !event.getTabKey().equals(compressedblocks.CREATIVE_TAB)) {

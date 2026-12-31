@@ -24,6 +24,8 @@ public final class CompressedConfig {
     public static int creativeMaxTiers = 8;
     /** Source IDs hidden from the creative tab. */
     public static List<String> creativeBlacklist = List.of();
+    /** Sources fully removed: no compressed blocks/items registered, recipes overridden. */
+    public static List<String> blacklist = List.of();
     /** "building_blocks", "own", or "hidden". */
     public static String creativeTab = "building_blocks";
     public static boolean gravityBlocks = true;
@@ -33,6 +35,7 @@ public final class CompressedConfig {
 
     private static final ModConfigSpec.ConfigValue<Integer> CREATIVE_MAX_TIERS;
     private static final ModConfigSpec.ConfigValue<List<String>> CREATIVE_BLACKLIST;
+    private static final ModConfigSpec.ConfigValue<List<String>> BLACKLIST;
     private static final ModConfigSpec.ConfigValue<String> CREATIVE_TAB;
     private static final ModConfigSpec.ConfigValue<Boolean> GRAVITY_BLOCKS;
     private static final ModConfigSpec.ConfigValue<Boolean> FLAMMABILITY;
@@ -44,6 +47,7 @@ public final class CompressedConfig {
         builder.push("general");
         CREATIVE_MAX_TIERS = builder.defineInRange("creative_max_tiers", 8, 1, 8);
         CREATIVE_BLACKLIST = builder.define("creative_blacklist", List.of());
+        BLACKLIST = builder.define("blacklist", List.of());
         CREATIVE_TAB = builder.define("creative_tab", "building_blocks");
         GRAVITY_BLOCKS = builder.define("gravity_blocks", true);
         FLAMMABILITY = builder.define("flammability", true);
@@ -84,6 +88,7 @@ public final class CompressedConfig {
                     case "gravity_blocks" -> gravityBlocks = parseBool(v, true);
                     case "flammability" -> flammability = parseBool(v, true);
                     case "creative_blacklist" -> creativeBlacklist = parseStringList(v);
+                    case "blacklist" -> blacklist = parseStringList(v);
                     default -> { /* ignore unknown keys */ }
                 }
             }
@@ -104,6 +109,7 @@ public final class CompressedConfig {
             gravity_blocks = true
             flammability = true
             creative_blacklist = []
+            blacklist = []
             """;
 
     private static int parseInt(String v, int dflt) {
@@ -170,6 +176,10 @@ public final class CompressedConfig {
         } catch (Exception e) {
             CompressedBlocks.LOGGER.warn("Failed to read config override {}, ignoring", file, e);
         }
+    }
+
+    public static boolean isBlacklisted(String namespace, String path) {
+        return blacklist.contains(namespace + ":" + path) || blacklist.contains(path);
     }
 
     public static boolean isCreativeBlacklisted(String namespace, String path) {

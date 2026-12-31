@@ -21,6 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.mrlolf.compressedblocks.CompressedBlocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
+import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 import net.mrlolf.compressedblocks.util.TierData;
 
 import java.io.InputStream;
@@ -28,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -57,6 +59,10 @@ public class compressedblocks {
             ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(),
                     Identifier.fromNamespaceAndPath("minecraft", "building_blocks"));
 
+    /** Non-minecraft sources actually registered (presence-gated), for runtime datapack generation. */
+    public static final Set<String> HANDLED_MODDED_BLOCKS = new java.util.LinkedHashSet<>();
+    public static final Set<String> HANDLED_MODDED_ITEMS = new java.util.LinkedHashSet<>();
+
     private static final Pattern QUOTED = Pattern.compile("\"([^\"]+)\"");
 
     public static void onRegisterBlocks(RegisterEvent event) {
@@ -67,7 +73,8 @@ public class compressedblocks {
         int blockCount = 0;
         for (String entry : allowlist.blocks) {
             Identifier key = parseId(entry);
-            if (key == null || key.getNamespace().equals(MOD_ID)) {
+            if (key == null || key.getNamespace().equals(MOD_ID)
+                    || CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())) {
                 continue;
             }
             Block source = getBlock(key);
@@ -80,6 +87,9 @@ public class compressedblocks {
                 Block block = createCompressedBlock(source, name, flammable, tier);
                 event.register(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(MOD_ID, name), () -> block);
                 COMPRESSED_BLOCKS.put(name, block);
+                if (!key.getNamespace().equals("minecraft") && !key.getNamespace().equals(MOD_ID)) {
+                    HANDLED_MODDED_BLOCKS.add(fullId(key));
+                }
                 blockCount++;
             }
         }
@@ -94,7 +104,8 @@ public class compressedblocks {
         int itemCount = 0;
         for (String entry : allowlist.blocks) {
             Identifier key = parseId(entry);
-            if (key == null || key.getNamespace().equals(MOD_ID)) {
+            if (key == null || key.getNamespace().equals(MOD_ID)
+                    || CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())) {
                 continue;
             }
             for (int tier = 1; tier <= 8; tier++) {
@@ -114,6 +125,7 @@ public class compressedblocks {
         for (String entry : allowlist.items) {
             Identifier key = parseId(entry);
             if (key == null || key.getNamespace().equals(MOD_ID)
+                    || CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())
                     || allowlist.blocks.contains(entry)) {
                 continue;
             }
@@ -132,6 +144,20 @@ public class compressedblocks {
             }
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed items", itemCount);
+        RuntimeGeneration.generateServerDatapack(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("world").resolve("datapacks"));
+        if (isClient()) {
+            RuntimeGeneration.generateClientResourcepack(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get());
+            // Pack enablement happens on ClientTick (see CompressedBlocks).
+        }
+    }
+
+    private static boolean isClient() {
+        try {
+            Class.forName("net.minecraft.client.Minecraft", false, compressedblocks.class.getClassLoader());
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private static Identifier parseId(String entry) {
