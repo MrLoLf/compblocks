@@ -276,7 +276,7 @@ public final class RuntimeGeneration {
         }
         for (Map.Entry<String, byte[]> file : files) {
             JsonObject obj;
-            try { obj = JsonParser.parseString(new String(file.getValue(), StandardCharsets.UTF_8)).getAsJsonObject(); }
+            try { obj = GSON.fromJson(new String(file.getValue(), StandardCharsets.UTF_8), JsonObject.class); }
             catch (Exception e) { continue; }
             if (!obj.has("values") || !obj.get("values").isJsonArray()) continue;
             JsonArray filtered = new JsonArray();
