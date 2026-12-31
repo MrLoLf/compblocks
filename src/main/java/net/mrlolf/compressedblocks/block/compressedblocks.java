@@ -74,11 +74,6 @@ public class compressedblocks {
             }
         }
         CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
-        RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
-        if (net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.CLIENT) {
-            RuntimeGeneration.generateClientResourcepack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir());
-            RuntimeGeneration.enableClientPack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir());
-        }
     }
 
     private static int handleBlockEntry(Identifier key, Block source, Allowlist allowlist) {
