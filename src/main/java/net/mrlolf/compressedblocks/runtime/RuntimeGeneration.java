@@ -187,8 +187,7 @@ public final class RuntimeGeneration {
         JsonObject cond1 = new JsonObject();
         JsonArray items = new JsonArray();
         JsonObject itemEntry = new JsonObject();
-        JsonArray ids = new JsonArray(); ids.add(ingredientId);
-        itemEntry.add("items", ids);
+        itemEntry.addProperty("items", ingredientId);
         items.add(itemEntry);
         cond1.add("items", items);
         hasIngredient.add("conditions", cond1);
