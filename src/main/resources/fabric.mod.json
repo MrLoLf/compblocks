@@ -19,6 +19,9 @@
     ],
     "jei_mod_plugin": [
       "net.mrlolf.compressedblocks.integration.jei.CompressedBlocksJeiPlugin"
+    ],
+    "client": [
+      "net.mrlolf.compressedblocks.ClientInit"
     ]
   },
   "depends": {
