@@ -29,6 +29,8 @@ public final class CompressedConfig {
     public static boolean flammability = true;
     /** Modded sources to compress at runtime, as "namespace:path". Presence-gated. */
     public static List<String> moddedAllowlist = List.of();
+    /** Sources fully removed: no compressed blocks/items registered, recipes overridden. */
+    public static List<String> blacklist = List.of();
     /** Source IDs hidden from the creative tab, "namespace:path" or bare "path". */
     public static List<String> creativeBlacklist = List.of();
 
@@ -39,7 +41,8 @@ public final class CompressedConfig {
               "gravity_blocks": true,
               "flammability": true,
               "creative_blacklist": [],
-              "modded_allowlist": []
+              "modded_allowlist": [],
+              "blacklist": []
             }
             """;
 
@@ -93,6 +96,13 @@ public final class CompressedConfig {
             }
             moddedAllowlist = out;
         }
+        if (obj.has("blacklist") && obj.get("blacklist").isJsonArray()) {
+            List<String> out = new ArrayList<>();
+            for (JsonElement e : obj.getAsJsonArray("blacklist")) {
+                out.add(e.getAsString());
+            }
+            blacklist = out;
+        }
         if (obj.has("creative_blacklist") && obj.get("creative_blacklist").isJsonArray()) {
             List<String> out = new ArrayList<>();
             for (JsonElement e : obj.getAsJsonArray("creative_blacklist")) {
@@ -100,6 +110,10 @@ public final class CompressedConfig {
             }
             creativeBlacklist = out;
         }
+    }
+
+    public static boolean isBlacklisted(String namespace, String path) {
+        return blacklist.contains(namespace + ":" + path) || blacklist.contains(path);
     }
 
     public static boolean isCreativeBlacklisted(String namespace, String path) {

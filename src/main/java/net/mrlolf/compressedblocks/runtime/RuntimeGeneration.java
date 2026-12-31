@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.mrlolf.compressedblocks.CompressedBlocks;
+import net.mrlolf.compressedblocks.config.CompressedConfig;
 import net.mrlolf.compressedblocks.block.compressedblocks;
 
 import java.awt.image.BufferedImage;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.jar.JarEntry;
+import java.net.URL;
 import java.util.jar.JarFile;
 import javax.imageio.ImageIO;
 
@@ -58,7 +60,8 @@ public final class RuntimeGeneration {
 
     public static void generateServerDatapack(Path datapackDir) {
         if (compressedblocks.HANDLED_MODDED_BLOCKS.isEmpty()
-                && compressedblocks.HANDLED_MODDED_ITEMS.isEmpty()) {
+                && compressedblocks.HANDLED_MODDED_ITEMS.isEmpty()
+                && CompressedConfig.blacklist.isEmpty()) {
             CompressedBlocks.LOGGER.info("Runtime generation: no modded sources registered, skipping datapack generation");
             return;
         }
@@ -97,6 +100,23 @@ public final class RuntimeGeneration {
                             "compressedblocks:" + cid));
                 }
             }
+            Set<String> blacklistedIds = new LinkedHashSet<>();
+            for (String entry : CompressedConfig.blacklist) {
+                String[] parts = entry.contains(":") ? entry.split(":", 2) : new String[] {"minecraft", entry};
+                String ns = parts[0], base = parts[1];
+                for (int t = 1; t <= 8; t++) {
+                    String cid = cname(ns, base, t);
+                    blacklistedIds.add("compressedblocks:" + cid);
+                    writeRecipe(root, cid, disabledRecipe(ns + ":" + base));
+                    writeRecipe(root, base + "uncraftx" + t, disabledUncraftRecipe(ns, base, t));
+                    writeAdvancement(root, cid, advancement("compressedblocks:" + cid, "minecraft:air"));
+                    writeAdvancement(root, base + "uncraftx" + t, advancement("compressedblocks:" + base + "uncraftx" + t, "minecraft:air"));
+                    writeJson(root.resolve("data").resolve("compressedblocks").resolve("loot_table").resolve("blocks").resolve(cid + ".json"), emptyLoot());
+                }
+            }
+            if (!blacklistedIds.isEmpty()) {
+                writeBlacklistTagOverrides(root, blacklistedIds);
+            }
             CompressedBlocks.LOGGER.info("Runtime generation: datapack written to {}", root);
         } catch (Exception e) {
             CompressedBlocks.LOGGER.warn("Runtime datapack generation failed", e);
@@ -130,6 +150,31 @@ public final class RuntimeGeneration {
         result.addProperty("id", tier == 1 ? ns + ":" + base
                 : "compressedblocks:" + cname(ns, base, tier - 1));
         result.addProperty("count", 9);
+        o.add("result", result);
+        return o;
+    }
+
+    private static JsonObject disabledRecipe(String sourceId) {
+        return disabledShaped(sourceId, 1);
+    }
+
+    private static JsonObject disabledUncraftRecipe(String ns, String base, int tier) {
+        return disabledShaped(ns + ":" + base, 9);
+    }
+
+    // Impossible ingredient (bedrock in a shaped key): parses, never crafts.
+    private static JsonObject disabledShaped(String sourceId, int count) {
+        JsonObject o = new JsonObject();
+        o.addProperty("type", "minecraft:crafting_shaped");
+        JsonArray pattern = new JsonArray();
+        pattern.add("WWW"); pattern.add("WWW"); pattern.add("WWW");
+        o.add("pattern", pattern);
+        JsonObject key = new JsonObject();
+        key.addProperty("W", "minecraft:bedrock");
+        o.add("key", key);
+        JsonObject result = new JsonObject();
+        result.addProperty("id", sourceId);
+        result.addProperty("count", count);
         o.add("result", result);
         return o;
     }
@@ -189,6 +234,62 @@ public final class RuntimeGeneration {
         pools.add(pool);
         o.add("pools", pools);
         return o;
+    }
+
+    private static JsonObject emptyLoot() {
+        JsonObject o = new JsonObject();
+        o.addProperty("type", "minecraft:block");
+        o.add("pools", new JsonArray());
+        return o;
+    }
+
+    // Shipped tags reference compressed variants that are not registered for
+    // blacklisted sources; override any tag containing a blacklisted id with
+    // a replace:true copy minus those ids.
+    private static void writeBlacklistTagOverrides(Path root, Set<String> blacklistedIds) throws Exception {
+        List<Map.Entry<String, byte[]>> files = new ArrayList<>();
+        java.util.Enumeration<URL> roots = RuntimeGeneration.class.getClassLoader().getResources("");
+        while (roots.hasMoreElements()) {
+            URL url = roots.nextElement();
+            if (!"file".equals(url.getProtocol())) continue;
+            Path src = Path.of(url.toURI());
+            if (Files.isRegularFile(src)) {
+                try (JarFile jar = new JarFile(src.toFile())) {
+                    var entries = jar.entries();
+                    while (entries.hasMoreElements()) {
+                        JarEntry e = entries.nextElement();
+                        if (e.isDirectory() || !e.getName().startsWith("data/") || !e.getName().contains("/tags/") || !e.getName().endsWith(".json")) continue;
+                        try (InputStream in = jar.getInputStream(e)) {
+                            files.add(Map.entry(e.getName(), in.readAllBytes()));
+                        }
+                    }
+                }
+            } else if (Files.isDirectory(src)) {
+                try (var stream = Files.walk(src)) {
+                    stream.filter(f -> f.toString().contains("/data/") && f.toString().contains("/tags/") && f.toString().endsWith(".json"))
+                          .forEach(f -> {
+                              try { files.add(Map.entry(src.relativize(f).toString(), Files.readAllBytes(f))); }
+                              catch (IOException ignored) {}
+                          });
+                }
+            }
+        }
+        for (Map.Entry<String, byte[]> file : files) {
+            JsonObject obj;
+            try { obj = JsonParser.parseString(new String(file.getValue(), StandardCharsets.UTF_8)).getAsJsonObject(); }
+            catch (Exception e) { continue; }
+            if (!obj.has("values") || !obj.get("values").isJsonArray()) continue;
+            JsonArray filtered = new JsonArray();
+            boolean changed = false;
+            for (JsonElement v : obj.getAsJsonArray("values")) {
+                if (v.isJsonPrimitive() && v.getAsString().startsWith("compressedblocks:") && blacklistedIds.contains(v.getAsString())) { changed = true; continue; }
+                filtered.add(v);
+            }
+            if (!changed) continue;
+            obj.add("values", filtered);
+            obj.addProperty("replace", true);
+            writeJson(root.resolve(file.getKey()), obj);
+        }
     }
 
     private static JsonObject packMcmeta() {
