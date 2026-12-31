@@ -76,10 +76,14 @@ public class compressedblocks {
                 itemCount += handleItemEntry(key, source, allowlist);
             }
         }
+                RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
         CompressedBlocks.LOGGER.info("Registered {} compressed blocks and {} compressed items", blockCount, itemCount);
     }
 
     private static int handleBlockEntry(Identifier key, Block source, Allowlist allowlist) {
+        if (CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())) {
+            return 0;
+        }
         if (key.getNamespace().equals(MOD_ID) || !allowlist.blocks.contains(fullId(key)) || !handledBlocks.add(fullId(key))) {
             return 0;
         }
@@ -100,6 +104,9 @@ public class compressedblocks {
     }
 
     private static int handleItemEntry(Identifier key, Item source, Allowlist allowlist) {
+        if (CompressedConfig.isBlacklisted(key.getNamespace(), key.getPath())) {
+            return 0;
+        }
         if (key.getNamespace().equals(MOD_ID) || !allowlist.items.contains(fullId(key))
                 || source == Items.AIR || blockItemHandled.contains(fullId(key)) || !handledItems.add(fullId(key))) {
             return 0;
