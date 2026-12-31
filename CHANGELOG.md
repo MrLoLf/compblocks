@@ -1,3 +1,8 @@
+## 1.17.3-1.20.1 — blacklist (fully remove compressed variants)
+
+- Config `blacklist` (`namespace:path`): compressed blocks/items for listed sources are not registered at all (all 8 tiers); recipes, loot tables and advancements are neutralized and shipped tags filtered at runtime. Works for vanilla and modded sources. Restart to apply. `creative_blacklist` remains hide-only.
+- NeoForge 1.21.5–1.21.11: runtime generation (modded_allowlist / blacklist) added.
+
 ## 1.17.2-1.20.1 — runtime generation (modded_allowlist)
 
 - Config `modded_allowlist` (`namespace:path`): compressed variants for modded blocks/items are registered and generated at runtime (recipes/loot/advancements + client assets), presence-gated — no custom build needed. Restart to apply.
