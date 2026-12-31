@@ -16,7 +16,8 @@ recipe browsers). No integration code is required for most modpacks.
   "creative_tab": "building_blocks",
   "gravity_blocks": true,
   "flammability": true,
-  "creative_blacklist": []
+  "creative_blacklist": [],
+  "blacklist": []
 }
 ```
 
@@ -31,6 +32,7 @@ creative_tab = "building_blocks"
 gravity_blocks = true
 flammability = true
 creative_blacklist = []
+blacklist = []
 ```
 
 | Option | Effect |
@@ -40,6 +42,7 @@ creative_blacklist = []
 | `gravity_blocks` | `false` makes sand/gravel compressed blocks plain cubes instead of falling blocks. |
 | `flammability` | `false` disables fire inheritance from source blocks. |
 | `creative_blacklist` | Source IDs (`namespace:path` or bare `path` for minecraft) hidden from the creative tab. |
+| `blacklist` | Source IDs (`namespace:path` or bare `path` for minecraft) whose compressed variants do not exist at all — see below. |
 
 Config is read at mod initialization; restart the server to apply changes.
 
@@ -88,6 +91,16 @@ entry). Compressed variants are registered and recipes/loot/advancements
 actually installed (presence-gated). No custom build needed; restart the
 server to apply. Blocks need a blockstate plus an item definition
 (modern) or legacy item model; first-variant models must be `block/...`.
+
+## Removing compressed variants (blacklist)
+
+List sources in `blacklist` (config, `namespace:path` or bare `path` for
+minecraft) to remove their compressed variants entirely: no compressed
+blocks/items are registered for them (all 8 tiers), and recipes, loot
+tables, advancements and shipped tags are neutralized at runtime. Works
+for vanilla and modded sources (e.g. `mekanism:steel_block`); restart to
+apply. Unlike `creative_blacklist`, which only hides from the creative
+tab, blacklisted variants cannot be crafted or obtained.
 
 ## Modded content (build-time)
 
