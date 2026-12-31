@@ -310,7 +310,7 @@ public final class RuntimeGeneration {
     }
 
     private static void writeAdvancement(Path root, String id, JsonObject adv) throws IOException {
-        writeJson(root.resolve("data").resolve("compressedblocks").resolve("advancement").resolve("recipes").resolve("misc").resolve(id + ".json"), adv);
+        writeJson(root.resolve("data").resolve("compressedblocks").resolve("advancements").resolve("recipes").resolve("misc").resolve(id + ".json"), adv);
     }
 
     private static void writeLoot(Path root, String entry, String ns, String base) throws IOException {
