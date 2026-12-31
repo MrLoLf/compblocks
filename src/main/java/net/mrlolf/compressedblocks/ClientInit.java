@@ -14,8 +14,12 @@ public final class ClientInit implements ClientModInitializer {
         RuntimeGeneration.generateClientResourcepack(FabricLoader.getInstance().getGameDir());
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
             try {
-                boolean added = client.getResourcePackManager().enable("file/" + RuntimeGeneration.PACK_ID);
-                CompressedBlocks.LOGGER.info("Runtime generation: client pack enabled: {}", added);
+                var mgr = client.getResourcePackManager();
+                mgr.scanPacks();
+                java.util.Collection<String> selected = new java.util.ArrayList<>(mgr.getEnabledNames());
+                if (!selected.contains("file/" + RuntimeGeneration.PACK_ID)) selected.add("file/" + RuntimeGeneration.PACK_ID);
+                mgr.setEnabledProfiles(selected);
+                CompressedBlocks.LOGGER.info("Runtime generation: client pack enabled: {}", mgr.getEnabledNames().contains("file/" + RuntimeGeneration.PACK_ID));
                 client.reloadResources();
             } catch (Throwable t) {
                 CompressedBlocks.LOGGER.warn("Runtime generation: failed to enable client resourcepack", t);
