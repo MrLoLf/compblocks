@@ -19,18 +19,5 @@ public class CompressedBlocks implements ModInitializer {
                 : null;
         compressedblocks.registerBlocks(tab);
         ModRegistries.registerModStuffs();
-        ServerLifecycleEvents.START_DATA_PACK_RELOAD.register((server, resourceManager) -> {
-            RuntimeGeneration.generateServerDatapack(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("world").resolve("datapacks"));
-            try {
-                var mgr = server.getDataPackManager();
-                mgr.scanPacks();
-                java.util.Collection<String> selected = new java.util.ArrayList<>(mgr.getEnabledNames());
-                if (!selected.contains("file/" + RuntimeGeneration.PACK_ID)) selected.add("file/" + RuntimeGeneration.PACK_ID);
-                mgr.setEnabledProfiles(selected);
-                LOGGER.info("Runtime generation: datapack enabled: {}", mgr.getEnabledNames().contains("file/" + RuntimeGeneration.PACK_ID));
-            } catch (Throwable t) {
-                LOGGER.warn("Runtime generation: failed to enable datapack", t);
-            }
-        });
     }
 }
