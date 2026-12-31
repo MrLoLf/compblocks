@@ -27,7 +27,7 @@ public class CompressedBlocks implements ModInitializer {
                 boolean added = mgr.enable("file/" + RuntimeGeneration.PACK_ID);
                 LOGGER.info("Runtime generation: datapack enabled: {}", added);
                 if (added) {
-                    java.util.Collection<String> selected = new java.util.ArrayList<>(mgr.getEnabledNames());
+                    java.util.Collection<String> selected = new java.util.ArrayList<>(mgr.getEnabledIds());
                     if (!selected.contains("file/" + RuntimeGeneration.PACK_ID)) selected.add("file/" + RuntimeGeneration.PACK_ID);
                     server.reloadResources(selected);
                 }
