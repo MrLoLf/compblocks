@@ -102,6 +102,17 @@ for vanilla and modded sources (e.g. `mekanism:steel_block`); restart to
 apply. Unlike `creative_blacklist`, which only hides from the creative
 tab, blacklisted variants cannot be crafted or obtained.
 
+## Supported mods
+
+Tested with the runtime `modded_allowlist` / build-time `tools/modded_allowlist.txt` (sample entries included). Compressed variants are inert storage; enable per mod via `modded_allowlist` (runtime) or the build-time allowlist (extra mod jars).
+
+- **Create** (`create:`) — 643 blocks, legacy item models; 1.21.1-pinned (NeoForge).
+- **Farmer's Delight** (`farmersdelight:`) — 132 blocks, legacy item models; 1.21.1-pinned (NeoForge).
+- **Macaw's Furniture** (`mcwfurnitures:`) — 714 blocks, modern item definitions; 1.21.4+ (NeoForge) — verified end-to-end.
+- **Ars Nouveau** (`ars_nouveau:`) — 200 blocks, legacy item models (NeoForge; needs Curios/Geckolib/LambDynamicLights).
+- **Occultism** (`occultism:`) — 164 blocks, legacy item models (NeoForge; needs Curios/Geckolib/Modonomicon/SmartBrainLib).
+- **Industrial Foregoing** (`industrialforegoing:`) — 72 blocks, legacy item models (NeoForge; needs Titanium).
+
 ## Modded content (build-time)
 
 To compress blocks/items from other mods, edit
