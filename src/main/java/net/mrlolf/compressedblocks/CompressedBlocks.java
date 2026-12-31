@@ -1,7 +1,6 @@
 package net.mrlolf.compressedblocks;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.mrlolf.compressedblocks.runtime.RuntimeGeneration;
 import net.mrlolf.compressedblocks.block.compressedblocks;
 import net.mrlolf.compressedblocks.config.CompressedConfig;
