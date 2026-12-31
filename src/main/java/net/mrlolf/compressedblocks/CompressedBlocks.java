@@ -25,13 +25,11 @@ public class CompressedBlocks implements ModInitializer {
             try {
                 var mgr = server.getDataPackManager();
                 mgr.scanPacks();
-                boolean added = mgr.enable("file/" + RuntimeGeneration.PACK_ID);
-                LOGGER.info("Runtime generation: datapack enabled: {}", added);
-                if (added) {
-                    java.util.Collection<String> selected = new java.util.ArrayList<>(mgr.getEnabledNames());
-                    if (!selected.contains("file/" + RuntimeGeneration.PACK_ID)) selected.add("file/" + RuntimeGeneration.PACK_ID);
-                    server.reloadResources(selected);
-                }
+                java.util.Collection<String> selected = new java.util.ArrayList<>(mgr.getEnabledNames());
+                if (!selected.contains("file/" + RuntimeGeneration.PACK_ID)) selected.add("file/" + RuntimeGeneration.PACK_ID);
+                mgr.setEnabledProfiles(selected);
+                LOGGER.info("Runtime generation: datapack enabled: {}", mgr.getEnabledNames().contains("file/" + RuntimeGeneration.PACK_ID));
+                server.reloadResources(selected);
             } catch (Throwable t) {
                 LOGGER.warn("Runtime generation: failed to enable datapack", t);
             }
