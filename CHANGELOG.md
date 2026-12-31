@@ -1,3 +1,8 @@
+## 1.17.2-26.2 — runtime generation (modded_allowlist)
+
+- Config `modded_allowlist` (`namespace:path`): compressed variants for modded blocks/items are registered and generated at runtime (recipes/loot/advancements + client assets), presence-gated — no custom build needed. Restart to apply.
+- NeoForge: generation on item registration; Fabric: generation in registration handlers / SERVER_STARTING, datapack auto-enabled via world datapacks.
+
 ## 1.17.1-26.2 — deferred registration (late mods)
 
 - NeoForge: registration moved from constructor-time registry scan to `RegisterEvent` handlers, so blocks/items from mods that load after compressedblocks are compressed too.
