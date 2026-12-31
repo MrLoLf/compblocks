@@ -19,6 +19,9 @@
     ],
     "main": [
       "net.mrlolf.compressedblocks.CompressedBlocks"
+    ],
+    "client": [
+      "net.mrlolf.compressedblocks.ClientInit"
     ]
   },
   "depends": {
