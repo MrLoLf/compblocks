@@ -1,3 +1,8 @@
+## 1.17.4-1.20.6 — supported mods + runtime-generation fixes
+
+- Supported mods (runtime `modded_allowlist` / build-time allowlist, sample entries included): Create, Farmer's Delight, Macaw's Furniture (verified end-to-end on NeoForge 1.21.4), Ars Nouveau, Occultism, Industrial Foregoing. See MODPACK.md.
+- Fix: runtime-generated advancements are now written to `advancements/` (were failing to parse).
+
 ## 1.17.3-1.20.6 — blacklist (fully remove compressed variants)
 
 - Config `blacklist` (`namespace:path`): compressed blocks/items for listed sources are not registered at all (all 8 tiers); recipes, loot tables and advancements are neutralized and shipped tags filtered at runtime. Works for vanilla and modded sources. Restart to apply. `creative_blacklist` remains hide-only.
